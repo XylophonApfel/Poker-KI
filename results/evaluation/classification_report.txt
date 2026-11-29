@@ -1,64 +1,64 @@
-Modell: C:\Users\lanze\OneDrive\Desktop\Schule\KI\poker-ki\models\best.pt | Schwelle conf=0.4 | IoU=0.5
-Testbilder: 44 | markierte Karten: 375 | nicht erkannt: 85 | Fehlalarme: 61
-Accuracy gesamt (richtig erkannte / alle markierten Karten): 0.515
-Precision makro: 0.572 | Recall makro: 0.518 | F1 makro: 0.524
-mAP50 (test): 0.543 | mAP50-95 (test): 0.430
+Modell: C:\Users\lanze\OneDrive\Desktop\Schule\KI\poker-ki\models\best.pt | Schwelle conf=0.35 | imgsz=960 | IoU=0.5
+Testbilder: 44 | markierte Karten: 375 | nicht erkannt: 84 | Fehlalarme: 36
+Accuracy gesamt (richtig erkannte / alle markierten Karten): 0.549
+Precision makro: 0.686 | Recall makro: 0.552 | F1 makro: 0.583
+mAP50 (test): 0.583 | mAP50-95 (test): 0.422
 
               precision    recall  f1-score   support
 
-     herz_10      0.750     0.750     0.750         8
-      herz_2      0.500     0.625     0.556         8
-      herz_3      0.333     0.286     0.308         7
-      herz_4      0.667     0.667     0.667         6
+     herz_10      0.571     0.500     0.533         8
+      herz_2      1.000     0.375     0.545         8
+      herz_3      0.500     0.286     0.364         7
+      herz_4      0.800     0.667     0.727         6
       herz_5      0.429     0.500     0.462         6
-      herz_6      0.600     0.300     0.400        10
-      herz_7      0.500     0.500     0.500         6
-      herz_8      0.400     0.750     0.522         8
-      herz_9      0.500     0.556     0.526         9
-    herz_ass      0.429     0.429     0.429         7
+      herz_6      0.600     0.600     0.600        10
+      herz_7      0.667     0.667     0.667         6
+      herz_8      0.667     0.750     0.706         8
+      herz_9      0.714     0.556     0.625         9
+    herz_ass      0.750     0.429     0.545         7
    herz_bube      0.600     0.375     0.462         8
-   herz_dame      0.500     0.143     0.222         7
- herz_koenig      0.000     0.000     0.000         7
-     karo_10      0.429     0.375     0.400         8
-      karo_2      0.500     0.429     0.462         7
-      karo_3      0.667     0.250     0.364         8
-      karo_4      0.667     0.571     0.615         7
-      karo_5      0.600     0.857     0.706         7
-      karo_6      1.000     0.625     0.769         8
-      karo_7      0.333     0.143     0.200         7
-      karo_8      0.667     0.857     0.750         7
-      karo_9      0.800     0.571     0.667         7
-    karo_ass      0.444     0.500     0.471         8
-   karo_bube      1.000     0.500     0.667         8
-   karo_dame      0.429     0.429     0.429         7
- karo_koenig      0.375     0.375     0.375         8
-    kreuz_10      1.000     0.625     0.769         8
-     kreuz_2      0.500     0.500     0.500         6
-     kreuz_3      0.455     0.625     0.526         8
-     kreuz_4      0.800     0.571     0.667         7
-     kreuz_5      0.200     0.143     0.167         7
-     kreuz_6      0.800     0.667     0.727         6
-     kreuz_7      0.667     0.667     0.667         6
-     kreuz_8      0.625     0.833     0.714         6
-     kreuz_9      0.444     0.571     0.500         7
-   kreuz_ass      0.667     0.857     0.750         7
+   herz_dame      0.667     0.286     0.400         7
+ herz_koenig      0.273     0.429     0.333         7
+     karo_10      0.556     0.625     0.588         8
+      karo_2      0.500     0.143     0.222         7
+      karo_3      1.000     0.125     0.222         8
+      karo_4      0.750     0.429     0.545         7
+      karo_5      0.600     0.429     0.500         7
+      karo_6      1.000     0.875     0.933         8
+      karo_7      0.500     0.429     0.462         7
+      karo_8      0.857     0.857     0.857         7
+      karo_9      0.833     0.714     0.769         7
+    karo_ass      0.500     0.875     0.636         8
+   karo_bube      1.000     0.875     0.933         8
+   karo_dame      0.600     0.429     0.500         7
+ karo_koenig      1.000     0.375     0.545         8
+    kreuz_10      1.000     0.375     0.545         8
+     kreuz_2      0.667     0.333     0.444         6
+     kreuz_3      0.667     0.500     0.571         8
+     kreuz_4      0.833     0.714     0.769         7
+     kreuz_5      0.167     0.143     0.154         7
+     kreuz_6      0.750     1.000     0.857         6
+     kreuz_7      0.600     0.500     0.545         6
+     kreuz_8      0.714     0.833     0.769         6
+     kreuz_9      0.556     0.714     0.625         7
+   kreuz_ass      0.500     0.714     0.588         7
   kreuz_bube      0.667     0.800     0.727         5
-  kreuz_dame      0.600     0.429     0.500         7
-kreuz_koenig      0.273     0.429     0.333         7
-      pik_10      0.800     0.571     0.667         7
-       pik_2      0.538     1.000     0.700         7
-       pik_3      0.600     0.429     0.500         7
-       pik_4      0.800     0.571     0.667         7
-       pik_5      0.750     0.750     0.750         8
-       pik_6      0.667     0.333     0.444         6
-       pik_7      0.500     0.500     0.500         8
+  kreuz_dame      1.000     0.429     0.600         7
+kreuz_koenig      0.417     0.714     0.526         7
+      pik_10      0.833     0.714     0.769         7
+       pik_2      0.714     0.714     0.714         7
+       pik_3      0.375     0.429     0.400         7
+       pik_4      0.667     0.286     0.400         7
+       pik_5      1.000     0.500     0.667         8
+       pik_6      0.833     0.833     0.833         6
+       pik_7      0.250     0.625     0.357         8
        pik_8      0.833     0.625     0.714         8
        pik_9      1.000     0.714     0.833         7
-     pik_ass      0.500     0.143     0.222         7
-    pik_bube      0.429     0.429     0.429         7
-    pik_dame      0.385     0.625     0.476         8
-  pik_koenig      0.143     0.143     0.143         7
+     pik_ass      0.750     0.429     0.545         7
+    pik_bube      0.571     0.571     0.571         7
+    pik_dame      1.000     0.625     0.769         8
+  pik_koenig      0.400     0.286     0.333         7
 
-   micro avg      0.550     0.515     0.532       375
-   macro avg      0.572     0.518     0.524       375
-weighted avg      0.573     0.515     0.523       375
+   micro avg      0.630     0.549     0.587       375
+   macro avg      0.686     0.552     0.583       375
+weighted avg      0.691     0.549     0.582       375

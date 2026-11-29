@@ -13,7 +13,7 @@
 
 Aufruf:
   python src/training/evaluate.py
-  python src/training/evaluate.py --conf 0.5      # andere Sicherheitsschwelle
+  python src/training/evaluate.py --conf 0.35 --imgsz 960
 """
 import argparse
 import sys
@@ -36,6 +36,7 @@ OUT = RESULTS / "evaluation"
 TRAIN_DIR = RESULTS / "train"
 
 CONF = 0.6     # gleiche Schwelle wie spaeter in der App (Lastenheft 5.3)
+IMGSZ = 960    # passend zur Trainingsaufloesung (yolo11m_960)
 IOU = 0.5
 MISS, FP = "nicht_erkannt", "fehlalarm"
 
@@ -112,6 +113,7 @@ def plot_training():
 def main():
     ap = argparse.ArgumentParser(description="Evaluation auf den Testdaten")
     ap.add_argument("--conf", type=float, default=CONF, help="Mindest-Sicherheit einer Erkennung")
+    ap.add_argument("--imgsz", type=int, default=IMGSZ, help="Bildgroesse fuer die Vorhersage")
     ap.add_argument("--model", default=str(MODELS / "best.pt"))
     ap.add_argument("--ohne-yolo-val", action="store_true", help="Ultralytics-Auswertung (mAP) ueberspringen")
     args = ap.parse_args()
@@ -131,7 +133,7 @@ def main():
         raise SystemExit(f"Keine Testbilder in {TEST_IMG}.")
     for n, img_path in enumerate(images, 1):
         print(f"\rTestbild {n}/{len(images)}", end="", flush=True)
-        res = model.predict(str(img_path), conf=args.conf, verbose=False)[0]
+        res = model.predict(str(img_path), conf=args.conf, imgsz=args.imgsz, verbose=False)[0]
         h, w = res.orig_shape
         gt = []
         lbl = TEST_LBL / f"{img_path.stem}.txt"
@@ -163,7 +165,7 @@ def main():
 
     n_fp = sum(1 for t in y_true if t == FP)
     n_miss = sum(1 for p in y_pred if p == MISS)
-    summary = (f"Modell: {args.model} | Schwelle conf={args.conf} | IoU={IOU}\n"
+    summary = (f"Modell: {args.model} | Schwelle conf={args.conf} | imgsz={args.imgsz} | IoU={IOU}\n"
                f"Testbilder: {len(images)} | markierte Karten: {len(real)} | "
                f"nicht erkannt: {n_miss} | Fehlalarme: {n_fp}\n"
                f"Accuracy gesamt (richtig erkannte / alle markierten Karten): {acc:.3f}\n"
@@ -174,7 +176,8 @@ def main():
     if not args.ohne_yolo_val:
         try:
             m = model.val(data=str((DATASET / "data.yaml").resolve()), split="test", conf=0.001,
-                          project=str(OUT), name="yolo_test", exist_ok=True, plots=True, verbose=False)
+                          imgsz=args.imgsz, project=str(OUT), name="yolo_test", exist_ok=True,
+                          plots=True, verbose=False)
             summary += f"mAP50 (test): {m.box.map50:.3f} | mAP50-95 (test): {m.box.map:.3f}\n"
         except Exception as e:
             print(f"(Ultralytics-Auswertung uebersprungen: {e})")
