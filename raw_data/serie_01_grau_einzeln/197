@@ -1,0 +1,251 @@
+{
+  "id": 197,
+  "result": [
+    {
+      "original_width": 4284,
+      "original_height": 5712,
+      "image_rotation": 0,
+      "value": {
+        "x": 40.664,
+        "y": 58.112,
+        "width": 17.797,
+        "height": 16.986,
+        "rotation": 0,
+        "rectanglelabels": [
+          "herz_7"
+        ]
+      },
+      "id": "so3_ODEr4w",
+      "from_name": "label",
+      "to_name": "image",
+      "type": "rectanglelabels",
+      "origin": "prediction"
+    },
+    {
+      "original_width": 4284,
+      "original_height": 5712,
+      "image_rotation": 0,
+      "value": {
+        "x": 76.052,
+        "y": 43.373,
+        "width": 20.302,
+        "height": 12.623,
+        "rotation": 0,
+        "rectanglelabels": [
+          "karo_4"
+        ]
+      },
+      "id": "QplluozgFf",
+      "from_name": "label",
+      "to_name": "image",
+      "type": "rectanglelabels",
+      "origin": "prediction"
+    },
+    {
+      "original_width": 4284,
+      "original_height": 5712,
+      "image_rotation": 0,
+      "value": {
+        "x": 20.016,
+        "y": 19.917,
+        "width": 17.836,
+        "height": 8.279,
+        "rotation": 0,
+        "rectanglelabels": [
+          "kreuz_8"
+        ]
+      },
+      "id": "BiKq9i5tcz",
+      "from_name": "label",
+      "to_name": "image",
+      "type": "rectanglelabels",
+      "origin": "prediction"
+    },
+    {
+      "original_width": 4284,
+      "original_height": 5712,
+      "image_rotation": 0,
+      "value": {
+        "x": 13.632,
+        "y": 28.573,
+        "width": 19.296,
+        "height": 9.508,
+        "rotation": 0,
+        "rectanglelabels": [
+          "karo_5"
+        ]
+      },
+      "id": "SA227jWZhg",
+      "from_name": "label",
+      "to_name": "image",
+      "type": "rectanglelabels",
+      "origin": "prediction"
+    },
+    {
+      "original_width": 4284,
+      "original_height": 5712,
+      "image_rotation": 0,
+      "value": {
+        "x": 23.733,
+        "y": 63.069,
+        "width": 14.222,
+        "height": 15.952,
+        "rotation": 0,
+        "rectanglelabels": [
+          "kreuz_bube"
+        ]
+      },
+      "id": "jmUF_1Imes",
+      "from_name": "label",
+      "to_name": "image",
+      "type": "rectanglelabels",
+      "origin": "prediction"
+    },
+    {
+      "original_width": 4284,
+      "original_height": 5712,
+      "image_rotation": 0,
+      "value": {
+        "x": 79.3334807933348,
+        "y": 32.2937403229374,
+        "width": 18.579960185799607,
+        "height": 10.6171201061712,
+        "rotation": 0,
+        "rectanglelabels": [
+          "kreuz_6"
+        ]
+      },
+      "id": "Ke5Z3prwbI",
+      "from_name": "label",
+      "to_name": "image",
+      "type": "rectanglelabels",
+      "origin": "manual"
+    },
+    {
+      "original_width": 4284,
+      "original_height": 5712,
+      "image_rotation": 0,
+      "value": {
+        "x": 9.036447496716942,
+        "y": 38.787888148574005,
+        "width": 20.791860207918663,
+        "height": 10.239612813930163,
+        "rotation": 15.774308274849886,
+        "rectanglelabels": [
+          "pik_2"
+        ]
+      },
+      "id": "7Q9YFDutLM",
+      "from_name": "label",
+      "to_name": "image",
+      "type": "rectanglelabels",
+      "origin": "manual"
+    },
+    {
+      "original_width": 4284,
+      "original_height": 5712,
+      "image_rotation": 0,
+      "value": {
+        "x": 27.351423823583914,
+        "y": 11.254119090724345,
+        "width": 16.826013883027436,
+        "height": 7.34975378869943,
+        "rotation": 13.196528342625868,
+        "rectanglelabels": [
+          "herz_dame"
+        ]
+      },
+      "id": "eY1aiakAhr",
+      "from_name": "label",
+      "to_name": "image",
+      "type": "rectanglelabels",
+      "origin": "manual"
+    },
+    {
+      "original_width": 4284,
+      "original_height": 5712,
+      "image_rotation": 0,
+      "value": {
+        "x": 60.96391991266374,
+        "y": 17.72350004075062,
+        "width": 16.662980166629826,
+        "height": 7.53674960058033,
+        "rotation": 327.17131661248004,
+        "rectanglelabels": [
+          "pik_5"
+        ]
+      },
+      "id": "4DTMzHfznz",
+      "from_name": "label",
+      "to_name": "image",
+      "type": "rectanglelabels",
+      "origin": "manual"
+    },
+    {
+      "original_width": 4284,
+      "original_height": 5712,
+      "image_rotation": 0,
+      "value": {
+        "x": 50.257077150512416,
+        "y": 8.270645878218705,
+        "width": 17.990120179901183,
+        "height": 6.41690314787946,
+        "rotation": 341.1253524429212,
+        "rectanglelabels": [
+          "kreuz_dame"
+        ]
+      },
+      "id": "2-SeBUh6BV",
+      "from_name": "label",
+      "to_name": "image",
+      "type": "rectanglelabels",
+      "origin": "manual"
+    }
+  ],
+  "created_username": " ixhweiss@gmail.com, 1",
+  "created_ago": "0\u00a0minutes",
+  "completed_by": {
+    "id": 1,
+    "first_name": "",
+    "last_name": "",
+    "email": "ixhweiss@gmail.com"
+  },
+  "task": {
+    "id": 197,
+    "data": {
+      "image": "/data/local-files/?d=serie_09_poker_layout_abstand_bild/20261128_110956324_iOS.jpg"
+    },
+    "meta": {},
+    "created_at": "2026-11-28T12:52:45.181471Z",
+    "updated_at": "2026-11-28T12:52:45.181471Z",
+    "is_labeled": true,
+    "allow_skip": true,
+    "overlap": 1,
+    "inner_id": 197,
+    "total_annotations": 1,
+    "cancelled_annotations": 0,
+    "total_predictions": 1,
+    "precomputed_agreement": null,
+    "comment_count": 0,
+    "unresolved_comment_count": 0,
+    "last_comment_updated_at": null,
+    "project": 1,
+    "updated_by": null,
+    "file_upload": 144,
+    "comment_authors": []
+  },
+  "was_cancelled": false,
+  "ground_truth": false,
+  "created_at": "2026-11-29T14:43:49.709864Z",
+  "updated_at": "2026-11-29T14:43:49.709864Z",
+  "draft_created_at": "2026-11-29T14:42:43.636472Z",
+  "lead_time": 89.072,
+  "import_id": null,
+  "last_action": null,
+  "bulk_created": false,
+  "project": 1,
+  "updated_by": 1,
+  "parent_prediction": 332,
+  "parent_annotation": null,
+  "last_created_by": null
+}

@@ -1,0 +1,171 @@
+{
+  "id": 171,
+  "result": [
+    {
+      "original_width": 4284,
+      "original_height": 5712,
+      "image_rotation": 0,
+      "value": {
+        "x": 23.271,
+        "y": 9.927,
+        "width": 13.127,
+        "height": 9.72,
+        "rotation": 0,
+        "rectanglelabels": [
+          "karo_8"
+        ]
+      },
+      "id": "0-gPmNrxU9",
+      "from_name": "label",
+      "to_name": "image",
+      "type": "rectanglelabels",
+      "origin": "prediction"
+    },
+    {
+      "original_width": 4284,
+      "original_height": 5712,
+      "image_rotation": 0,
+      "value": {
+        "x": 0.234,
+        "y": 57.568,
+        "width": 32.291,
+        "height": 19.806,
+        "rotation": 0,
+        "rectanglelabels": [
+          "pik_5"
+        ]
+      },
+      "id": "Zt7R7Mftkb",
+      "from_name": "label",
+      "to_name": "image",
+      "type": "rectanglelabels",
+      "origin": "prediction"
+    },
+    {
+      "original_width": 4284,
+      "original_height": 5712,
+      "image_rotation": 0,
+      "value": {
+        "x": 32.123,
+        "y": 57.312,
+        "width": 29.039,
+        "height": 23.66,
+        "rotation": 0,
+        "rectanglelabels": [
+          "kreuz_5"
+        ]
+      },
+      "id": "rTkvzAo3gi",
+      "from_name": "label",
+      "to_name": "image",
+      "type": "rectanglelabels",
+      "origin": "prediction"
+    },
+    {
+      "original_width": 4284,
+      "original_height": 5712,
+      "image_rotation": 0,
+      "value": {
+        "x": 39.049,
+        "y": 11.195,
+        "width": 18.566,
+        "height": 11.45,
+        "rotation": 0,
+        "rectanglelabels": [
+          "pik_4"
+        ]
+      },
+      "id": "cczrL3oZ1m",
+      "from_name": "label",
+      "to_name": "image",
+      "type": "rectanglelabels",
+      "origin": "prediction"
+    },
+    {
+      "original_width": 4284,
+      "original_height": 5712,
+      "image_rotation": 0,
+      "value": {
+        "x": 70.88402270884022,
+        "y": 61.92214111922142,
+        "width": 29.11597729115978,
+        "height": 18.248175182481745,
+        "rotation": 0,
+        "rectanglelabels": [
+          "kreuz_7"
+        ]
+      },
+      "id": "6gYMfrNj-_",
+      "from_name": "label",
+      "to_name": "image",
+      "type": "rectanglelabels",
+      "origin": "manual"
+    },
+    {
+      "original_width": 4284,
+      "original_height": 5712,
+      "image_rotation": 0,
+      "value": {
+        "x": 58.231954582319545,
+        "y": 11.557177615571778,
+        "width": 20.275750202757507,
+        "height": 8.759124087591243,
+        "rotation": 0,
+        "rectanglelabels": [
+          "pik_7"
+        ]
+      },
+      "id": "hUhpmvA-27",
+      "from_name": "label",
+      "to_name": "image",
+      "type": "rectanglelabels",
+      "origin": "manual"
+    }
+  ],
+  "created_username": " ixhweiss@gmail.com, 1",
+  "created_ago": "0\u00a0minutes",
+  "completed_by": {
+    "id": 1,
+    "first_name": "",
+    "last_name": "",
+    "email": "ixhweiss@gmail.com"
+  },
+  "task": {
+    "id": 171,
+    "data": {
+      "image": "/data/local-files/?d=serie_08_abstand_karten/20261128_105724629_iOS.jpg"
+    },
+    "meta": {},
+    "created_at": "2026-11-28T12:52:45.169629Z",
+    "updated_at": "2026-11-28T12:52:45.169629Z",
+    "is_labeled": true,
+    "allow_skip": true,
+    "overlap": 1,
+    "inner_id": 171,
+    "total_annotations": 1,
+    "cancelled_annotations": 0,
+    "total_predictions": 1,
+    "precomputed_agreement": null,
+    "comment_count": 0,
+    "unresolved_comment_count": 0,
+    "last_comment_updated_at": null,
+    "project": 1,
+    "updated_by": null,
+    "file_upload": 144,
+    "comment_authors": []
+  },
+  "was_cancelled": false,
+  "ground_truth": false,
+  "created_at": "2026-11-28T15:03:40.914385Z",
+  "updated_at": "2026-11-28T15:03:40.914385Z",
+  "draft_created_at": "2026-11-28T15:03:15.563042Z",
+  "lead_time": 35.866,
+  "import_id": null,
+  "last_action": null,
+  "bulk_created": false,
+  "project": 1,
+  "updated_by": 1,
+  "parent_prediction": 306,
+  "parent_annotation": null,
+  "last_created_by": null
+}

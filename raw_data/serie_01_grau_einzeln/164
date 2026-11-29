@@ -1,0 +1,211 @@
+{
+  "id": 164,
+  "result": [
+    {
+      "original_width": 4284,
+      "original_height": 5712,
+      "image_rotation": 0,
+      "value": {
+        "x": 2.167,
+        "y": 43.767,
+        "width": 22.346,
+        "height": 16.667,
+        "rotation": 0,
+        "rectanglelabels": [
+          "herz_9"
+        ]
+      },
+      "id": "1D3ODGAcz2",
+      "from_name": "label",
+      "to_name": "image",
+      "type": "rectanglelabels",
+      "origin": "prediction"
+    },
+    {
+      "original_width": 4284,
+      "original_height": 5712,
+      "image_rotation": 0,
+      "value": {
+        "x": 19.301,
+        "y": 72.916,
+        "width": 14.372,
+        "height": 17.025,
+        "rotation": 0,
+        "rectanglelabels": [
+          "karo_7"
+        ]
+      },
+      "id": "vv4awCniau",
+      "from_name": "label",
+      "to_name": "image",
+      "type": "rectanglelabels",
+      "origin": "prediction"
+    },
+    {
+      "original_width": 4284,
+      "original_height": 5712,
+      "image_rotation": 0,
+      "value": {
+        "x": 64.691,
+        "y": 37.248,
+        "width": 23.097,
+        "height": 20.352,
+        "rotation": 0,
+        "rectanglelabels": [
+          "pik_10"
+        ]
+      },
+      "id": "v-dUSXET3C",
+      "from_name": "label",
+      "to_name": "image",
+      "type": "rectanglelabels",
+      "origin": "prediction"
+    },
+    {
+      "original_width": 4284,
+      "original_height": 5712,
+      "image_rotation": 0,
+      "value": {
+        "x": 50.928,
+        "y": 74.282,
+        "width": 23.159,
+        "height": 20.566,
+        "rotation": 0,
+        "rectanglelabels": [
+          "kreuz_bube"
+        ]
+      },
+      "id": "37bse_uDoG",
+      "from_name": "label",
+      "to_name": "image",
+      "type": "rectanglelabels",
+      "origin": "prediction"
+    },
+    {
+      "original_width": 4284,
+      "original_height": 5712,
+      "image_rotation": 0,
+      "value": {
+        "x": 33.398,
+        "y": 36.314,
+        "width": 24.067,
+        "height": 14.815,
+        "rotation": 0,
+        "rectanglelabels": [
+          "herz_10"
+        ]
+      },
+      "id": "FxPiBQ3Pgz",
+      "from_name": "label",
+      "to_name": "image",
+      "type": "rectanglelabels",
+      "origin": "prediction"
+    },
+    {
+      "original_width": 4284,
+      "original_height": 5712,
+      "image_rotation": 0,
+      "value": {
+        "x": 34.739238431500965,
+        "y": 67.20275383139723,
+        "width": 23.7470634266733,
+        "height": 13.503649635036592,
+        "rotation": 314.4506959947017,
+        "rectanglelabels": [
+          "herz_3"
+        ]
+      },
+      "id": "PlP7-AKIVG",
+      "from_name": "label",
+      "to_name": "image",
+      "type": "rectanglelabels",
+      "origin": "manual"
+    },
+    {
+      "original_width": 4284,
+      "original_height": 5712,
+      "image_rotation": 0,
+      "value": {
+        "x": 20.04360758458391,
+        "y": 16.79727411209982,
+        "width": 21.50786892875566,
+        "height": 12.36417666086102,
+        "rotation": 13.67910377986766,
+        "rectanglelabels": [
+          "herz_7"
+        ]
+      },
+      "id": "1WZlIdpKIe",
+      "from_name": "label",
+      "to_name": "image",
+      "type": "rectanglelabels",
+      "origin": "manual"
+    },
+    {
+      "original_width": 4284,
+      "original_height": 5712,
+      "image_rotation": 0,
+      "value": {
+        "x": 46.0326695279998,
+        "y": 18.50847169155653,
+        "width": 24.330900243308943,
+        "height": 12.447545886077307,
+        "rotation": 22.363772294510795,
+        "rectanglelabels": [
+          "pik_8"
+        ]
+      },
+      "id": "NTpswHyklP",
+      "from_name": "label",
+      "to_name": "image",
+      "type": "rectanglelabels",
+      "origin": "manual"
+    }
+  ],
+  "created_username": " ixhweiss@gmail.com, 1",
+  "created_ago": "0\u00a0minutes",
+  "completed_by": {
+    "id": 1,
+    "first_name": "",
+    "last_name": "",
+    "email": "ixhweiss@gmail.com"
+  },
+  "task": {
+    "id": 164,
+    "data": {
+      "image": "/data/local-files/?d=serie_07_licht_schatten/20261128_105134715_iOS.jpg"
+    },
+    "meta": {},
+    "created_at": "2026-11-28T12:52:45.169629Z",
+    "updated_at": "2026-11-28T12:52:45.169629Z",
+    "is_labeled": true,
+    "allow_skip": true,
+    "overlap": 1,
+    "inner_id": 164,
+    "total_annotations": 1,
+    "cancelled_annotations": 0,
+    "total_predictions": 1,
+    "precomputed_agreement": null,
+    "comment_count": 0,
+    "unresolved_comment_count": 0,
+    "last_comment_updated_at": null,
+    "project": 1,
+    "updated_by": null,
+    "file_upload": 144,
+    "comment_authors": []
+  },
+  "was_cancelled": false,
+  "ground_truth": false,
+  "created_at": "2026-11-28T14:48:18.780139Z",
+  "updated_at": "2026-11-28T14:48:18.780139Z",
+  "draft_created_at": "2026-11-28T14:46:23.250386Z",
+  "lead_time": 128.188,
+  "import_id": null,
+  "last_action": null,
+  "bulk_created": false,
+  "project": 1,
+  "updated_by": 1,
+  "parent_prediction": 299,
+  "parent_annotation": null,
+  "last_created_by": null
+}

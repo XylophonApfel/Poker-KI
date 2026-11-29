@@ -1,0 +1,111 @@
+{
+  "id": 122,
+  "result": [
+    {
+      "original_width": 4032,
+      "original_height": 3024,
+      "image_rotation": 0,
+      "value": {
+        "x": 24.235834831882343,
+        "y": 22.619822543014728,
+        "width": 33.77052201847937,
+        "height": 31.477176118094306,
+        "rotation": 1.530561550685377,
+        "rectanglelabels": [
+          "karo_koenig"
+        ]
+      },
+      "id": "UoknqT4qUf",
+      "from_name": "label",
+      "to_name": "image",
+      "type": "rectanglelabels",
+      "origin": "manual"
+    },
+    {
+      "original_width": 4032,
+      "original_height": 3024,
+      "image_rotation": 0,
+      "value": {
+        "x": 58.31202046035805,
+        "y": 37.851662404092075,
+        "width": 2.1099744245524334,
+        "height": 1.0230179028132937,
+        "rotation": 0,
+        "rectanglelabels": [
+          "karo_6"
+        ]
+      },
+      "id": "dSxkCCff1k",
+      "from_name": "label",
+      "to_name": "image",
+      "type": "rectanglelabels",
+      "origin": "manual"
+    },
+    {
+      "original_width": 4032,
+      "original_height": 3024,
+      "image_rotation": 0,
+      "value": {
+        "x": 26.353240401475837,
+        "y": 64.49410114487527,
+        "width": 31.124178332328245,
+        "height": 24.715330855052606,
+        "rotation": 337.9179775592064,
+        "rectanglelabels": [
+          "karo_koenig"
+        ]
+      },
+      "id": "9ex4OL3kWx",
+      "from_name": "label",
+      "to_name": "image",
+      "type": "rectanglelabels",
+      "origin": "manual"
+    }
+  ],
+  "created_username": " ixhweiss@gmail.com, 1",
+  "created_ago": "1\u00a0day, 4\u00a0hours",
+  "completed_by": {
+    "id": 1,
+    "first_name": "",
+    "last_name": "",
+    "email": "ixhweiss@gmail.com"
+  },
+  "task": {
+    "id": 122,
+    "data": {
+      "image": "/data/upload/1/f6455c6b-IMG_3886.jpeg"
+    },
+    "meta": {},
+    "created_at": "2026-11-26T11:47:00.516906Z",
+    "updated_at": "2026-11-27T07:38:27.829070Z",
+    "is_labeled": true,
+    "allow_skip": true,
+    "overlap": 1,
+    "inner_id": 122,
+    "total_annotations": 1,
+    "cancelled_annotations": 0,
+    "total_predictions": 0,
+    "precomputed_agreement": null,
+    "comment_count": 0,
+    "unresolved_comment_count": 0,
+    "last_comment_updated_at": null,
+    "project": 1,
+    "updated_by": 1,
+    "file_upload": 122,
+    "comment_authors": []
+  },
+  "was_cancelled": false,
+  "ground_truth": false,
+  "created_at": "2026-11-27T07:38:27.748096Z",
+  "updated_at": "2026-11-27T07:38:27.748146Z",
+  "draft_created_at": "2026-11-27T07:36:52.496480Z",
+  "lead_time": 111.605,
+  "import_id": null,
+  "last_action": null,
+  "bulk_created": false,
+  "project": 1,
+  "updated_by": 1,
+  "parent_prediction": null,
+  "parent_annotation": null,
+  "last_created_by": null
+}

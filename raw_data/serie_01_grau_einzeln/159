@@ -1,0 +1,191 @@
+{
+  "id": 159,
+  "result": [
+    {
+      "original_width": 5712,
+      "original_height": 4284,
+      "image_rotation": 0,
+      "value": {
+        "x": 50.369,
+        "y": 26.807,
+        "width": 19.731,
+        "height": 27.519,
+        "rotation": 0,
+        "rectanglelabels": [
+          "kreuz_8"
+        ]
+      },
+      "id": "WSyMr00xfL",
+      "from_name": "label",
+      "to_name": "image",
+      "type": "rectanglelabels",
+      "origin": "prediction"
+    },
+    {
+      "original_width": 5712,
+      "original_height": 4284,
+      "image_rotation": 0,
+      "value": {
+        "x": 14.270846386041116,
+        "y": 58.67971794024401,
+        "width": 13.119907012418135,
+        "height": 25.195287951313368,
+        "rotation": 23.756519630589196,
+        "rectanglelabels": [
+          "kreuz_6"
+        ]
+      },
+      "id": "vzhY-QHcJs",
+      "from_name": "label",
+      "to_name": "image",
+      "type": "rectanglelabels",
+      "origin": "prediction-changed"
+    },
+    {
+      "original_width": 5712,
+      "original_height": 4284,
+      "image_rotation": 0,
+      "value": {
+        "x": 20.444,
+        "y": 39.198,
+        "width": 16.767,
+        "height": 26.84,
+        "rotation": 0,
+        "rectanglelabels": [
+          "karo_6"
+        ]
+      },
+      "id": "kuIzGZ-mAa",
+      "from_name": "label",
+      "to_name": "image",
+      "type": "rectanglelabels",
+      "origin": "prediction"
+    },
+    {
+      "original_width": 5712,
+      "original_height": 4284,
+      "image_rotation": 0,
+      "value": {
+        "x": 72.448,
+        "y": 25.423,
+        "width": 21.32,
+        "height": 22.133,
+        "rotation": 0,
+        "rectanglelabels": [
+          "kreuz_5"
+        ]
+      },
+      "id": "bus9xFwxMI",
+      "from_name": "label",
+      "to_name": "image",
+      "type": "rectanglelabels",
+      "origin": "prediction"
+    },
+    {
+      "original_width": 5712,
+      "original_height": 4284,
+      "image_rotation": 0,
+      "value": {
+        "x": 24.786915705226225,
+        "y": 17.557609947122778,
+        "width": 18.53937821289956,
+        "height": 17.352243780113675,
+        "rotation": 17.311724884141825,
+        "rectanglelabels": [
+          "pik_7"
+        ]
+      },
+      "id": "YFFXQnamJK",
+      "from_name": "label",
+      "to_name": "image",
+      "type": "rectanglelabels",
+      "origin": "manual"
+    },
+    {
+      "original_width": 5712,
+      "original_height": 4284,
+      "image_rotation": 0,
+      "value": {
+        "x": 72.92257295406273,
+        "y": 68.23969943515714,
+        "width": 19.18667523595644,
+        "height": 17.994139770346877,
+        "rotation": 26.56517187701479,
+        "rectanglelabels": [
+          "pik_5"
+        ]
+      },
+      "id": "XEGVOAIfjY",
+      "from_name": "label",
+      "to_name": "image",
+      "type": "rectanglelabels",
+      "origin": "manual"
+    },
+    {
+      "original_width": 5712,
+      "original_height": 4284,
+      "image_rotation": 0,
+      "value": {
+        "x": 38.27047139917335,
+        "y": 63.92834156857871,
+        "width": 13.15831279066863,
+        "height": 25.01442954404554,
+        "rotation": 11.826150538045795,
+        "rectanglelabels": [
+          "kreuz_7"
+        ]
+      },
+      "id": "OlLEP1XUL7",
+      "from_name": "label",
+      "to_name": "image",
+      "type": "rectanglelabels",
+      "origin": "manual"
+    }
+  ],
+  "created_username": " ixhweiss@gmail.com, 1",
+  "created_ago": "0\u00a0minutes",
+  "completed_by": {
+    "id": 1,
+    "first_name": "",
+    "last_name": "",
+    "email": "ixhweiss@gmail.com"
+  },
+  "task": {
+    "id": 159,
+    "data": {
+      "image": "/data/local-files/?d=serie_07_licht_schatten/20261128_104742678_iOS.jpg"
+    },
+    "meta": {},
+    "created_at": "2026-11-28T12:52:45.169629Z",
+    "updated_at": "2026-11-28T12:52:45.169629Z",
+    "is_labeled": true,
+    "allow_skip": true,
+    "overlap": 1,
+    "inner_id": 159,
+    "total_annotations": 1,
+    "cancelled_annotations": 0,
+    "total_predictions": 1,
+    "precomputed_agreement": null,
+    "comment_count": 0,
+    "unresolved_comment_count": 0,
+    "last_comment_updated_at": null,
+    "project": 1,
+    "updated_by": null,
+    "file_upload": 144,
+    "comment_authors": []
+  },
+  "was_cancelled": false,
+  "ground_truth": false,
+  "created_at": "2026-11-28T14:29:27.945751Z",
+  "updated_at": "2026-11-28T14:29:27.945751Z",
+  "draft_created_at": "2026-11-28T14:28:11.888164Z",
+  "lead_time": 88.8,
+  "import_id": null,
+  "last_action": null,
+  "bulk_created": false,
+  "project": 1,
+  "updated_by": 1,
+  "parent_prediction": 294,
+  "parent_annotation": null,
+  "last_created_by": null
+}

@@ -1,0 +1,91 @@
+{
+  "id": 129,
+  "result": [
+    {
+      "original_width": 3024,
+      "original_height": 4032,
+      "image_rotation": 0,
+      "value": {
+        "x": 7.207188298195483,
+        "y": 32.354286790069935,
+        "width": 29.93138526758081,
+        "height": 16.507885962897685,
+        "rotation": 338.3177083867556,
+        "rectanglelabels": [
+          "kreuz_dame"
+        ]
+      },
+      "id": "HGwo_PmM9J",
+      "from_name": "label",
+      "to_name": "image",
+      "type": "rectanglelabels",
+      "origin": "manual"
+    },
+    {
+      "original_width": 3024,
+      "original_height": 4032,
+      "image_rotation": 0,
+      "value": {
+        "x": 45.16743591306903,
+        "y": 22.678797978801757,
+        "width": 34.981563976224564,
+        "height": 35.43938348239286,
+        "rotation": 11.424104910659025,
+        "rectanglelabels": [
+          "kreuz_dame"
+        ]
+      },
+      "id": "yEvTxzoAFR",
+      "from_name": "label",
+      "to_name": "image",
+      "type": "rectanglelabels",
+      "origin": "manual"
+    }
+  ],
+  "created_username": " ixhweiss@gmail.com, 1",
+  "created_ago": "1\u00a0day, 4\u00a0hours",
+  "completed_by": {
+    "id": 1,
+    "first_name": "",
+    "last_name": "",
+    "email": "ixhweiss@gmail.com"
+  },
+  "task": {
+    "id": 129,
+    "data": {
+      "image": "/data/upload/1/e15630e6-IMG_3893.jpeg"
+    },
+    "meta": {},
+    "created_at": "2026-11-26T11:47:00.519400Z",
+    "updated_at": "2026-11-27T07:48:11.842301Z",
+    "is_labeled": true,
+    "allow_skip": true,
+    "overlap": 1,
+    "inner_id": 129,
+    "total_annotations": 1,
+    "cancelled_annotations": 0,
+    "total_predictions": 0,
+    "precomputed_agreement": null,
+    "comment_count": 0,
+    "unresolved_comment_count": 0,
+    "last_comment_updated_at": null,
+    "project": 1,
+    "updated_by": 1,
+    "file_upload": 129,
+    "comment_authors": []
+  },
+  "was_cancelled": false,
+  "ground_truth": false,
+  "created_at": "2026-11-27T07:48:11.763121Z",
+  "updated_at": "2026-11-27T07:48:11.763162Z",
+  "draft_created_at": "2026-11-27T07:47:17.127083Z",
+  "lead_time": 103.101,
+  "import_id": null,
+  "last_action": null,
+  "bulk_created": false,
+  "project": 1,
+  "updated_by": 1,
+  "parent_prediction": null,
+  "parent_annotation": null,
+  "last_created_by": null
+}

@@ -1,0 +1,211 @@
+{
+  "id": 149,
+  "result": [
+    {
+      "original_width": 4284,
+      "original_height": 5712,
+      "image_rotation": 0,
+      "value": {
+        "x": 51.99211388921693,
+        "y": 40.225313256852615,
+        "width": 16.196198390342186,
+        "height": 20.037000000000123,
+        "rotation": 27.627293379718424,
+        "rectanglelabels": [
+          "kreuz_dame"
+        ]
+      },
+      "id": "BLA4x7kmZ6",
+      "from_name": "label",
+      "to_name": "image",
+      "type": "rectanglelabels",
+      "origin": "prediction-changed"
+    },
+    {
+      "original_width": 4284,
+      "original_height": 5712,
+      "image_rotation": 0,
+      "value": {
+        "x": 65.209,
+        "y": 17.48,
+        "width": 15.053,
+        "height": 11.277,
+        "rotation": 0,
+        "rectanglelabels": [
+          "herz_6"
+        ]
+      },
+      "id": "85lZ4-U5QV",
+      "from_name": "label",
+      "to_name": "image",
+      "type": "rectanglelabels",
+      "origin": "prediction"
+    },
+    {
+      "original_width": 4284,
+      "original_height": 5712,
+      "image_rotation": 0,
+      "value": {
+        "x": 0.375,
+        "y": 24.24,
+        "width": 25.748,
+        "height": 14.008,
+        "rotation": 0,
+        "rectanglelabels": [
+          "kreuz_ass"
+        ]
+      },
+      "id": "30uxAIlvrE",
+      "from_name": "label",
+      "to_name": "image",
+      "type": "rectanglelabels",
+      "origin": "prediction"
+    },
+    {
+      "original_width": 4284,
+      "original_height": 5712,
+      "image_rotation": 0,
+      "value": {
+        "x": 65.294,
+        "y": 29.501,
+        "width": 24.028,
+        "height": 10.072,
+        "rotation": 0,
+        "rectanglelabels": [
+          "herz_4"
+        ]
+      },
+      "id": "YAs0NsSEU1",
+      "from_name": "label",
+      "to_name": "image",
+      "type": "rectanglelabels",
+      "origin": "prediction"
+    },
+    {
+      "original_width": 4284,
+      "original_height": 5712,
+      "image_rotation": 0,
+      "value": {
+        "x": 27.572,
+        "y": 16.646,
+        "width": 21.118,
+        "height": 8.227,
+        "rotation": 0,
+        "rectanglelabels": [
+          "pik_4"
+        ]
+      },
+      "id": "t8fP8qrHUB",
+      "from_name": "label",
+      "to_name": "image",
+      "type": "rectanglelabels",
+      "origin": "prediction"
+    },
+    {
+      "original_width": 4284,
+      "original_height": 5712,
+      "image_rotation": 0,
+      "value": {
+        "x": 6.259595830388881,
+        "y": 42.54031587026715,
+        "width": 28.558801875351698,
+        "height": 10.274420471165703,
+        "rotation": 336.96485639689575,
+        "rectanglelabels": [
+          "herz_ass"
+        ]
+      },
+      "id": "R98BGPJLWq",
+      "from_name": "label",
+      "to_name": "image",
+      "type": "rectanglelabels",
+      "origin": "manual"
+    },
+    {
+      "original_width": 4284,
+      "original_height": 5712,
+      "image_rotation": 0,
+      "value": {
+        "x": 74.93022349160223,
+        "y": 38.04518405443108,
+        "width": 29.363363161272144,
+        "height": 13.54300107384109,
+        "rotation": 32.13739702336136,
+        "rectanglelabels": [
+          "pik_ass"
+        ]
+      },
+      "id": "3ip2ClC7WP",
+      "from_name": "label",
+      "to_name": "image",
+      "type": "rectanglelabels",
+      "origin": "manual"
+    },
+    {
+      "original_width": 4284,
+      "original_height": 5712,
+      "image_rotation": 0,
+      "value": {
+        "x": 35.76818135626557,
+        "y": 34.832147520748975,
+        "width": 22.441295827073617,
+        "height": 11.233221639417447,
+        "rotation": 313.0052380403765,
+        "rectanglelabels": [
+          "pik_ass"
+        ]
+      },
+      "id": "rpjQxjS1H5",
+      "from_name": "label",
+      "to_name": "image",
+      "type": "rectanglelabels",
+      "origin": "manual"
+    }
+  ],
+  "created_username": " ixhweiss@gmail.com, 1",
+  "created_ago": "0\u00a0minutes",
+  "completed_by": {
+    "id": 1,
+    "first_name": "",
+    "last_name": "",
+    "email": "ixhweiss@gmail.com"
+  },
+  "task": {
+    "id": 149,
+    "data": {
+      "image": "/data/local-files/?d=serie_06_tisch_schraeg/20261128_103724845_iOS.jpg"
+    },
+    "meta": {},
+    "created_at": "2026-11-28T12:52:45.169629Z",
+    "updated_at": "2026-11-28T12:52:45.169629Z",
+    "is_labeled": true,
+    "allow_skip": true,
+    "overlap": 1,
+    "inner_id": 149,
+    "total_annotations": 1,
+    "cancelled_annotations": 0,
+    "total_predictions": 1,
+    "precomputed_agreement": null,
+    "comment_count": 0,
+    "unresolved_comment_count": 0,
+    "last_comment_updated_at": null,
+    "project": 1,
+    "updated_by": null,
+    "file_upload": 144,
+    "comment_authors": []
+  },
+  "was_cancelled": false,
+  "ground_truth": false,
+  "created_at": "2026-11-28T13:12:39.286648Z",
+  "updated_at": "2026-11-28T13:12:39.286648Z",
+  "draft_created_at": "2026-11-28T13:11:01.846638Z",
+  "lead_time": 114.55,
+  "import_id": null,
+  "last_action": null,
+  "bulk_created": false,
+  "project": 1,
+  "updated_by": 1,
+  "parent_prediction": 284,
+  "parent_annotation": null,
+  "last_created_by": null
+}
