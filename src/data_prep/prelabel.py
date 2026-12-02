@@ -1,79 +1,86 @@
-"""Erzeugt Vor-Labels (prelabels.json) fuer gezielte neue Ordner in raw_data/."""
+"""Vorlabelt neue Serien mit models/best.pt (1280px) und teilt sie in 2 Label-Studio-JSONs."""
 import json
 import sys
 from pathlib import Path
-
 from ultralytics import YOLO
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-from config import CLASSES, MODELS, RAW, list_images  # noqa: E402
+from config import RAW, list_images  # noqa: E402
 
-CONF_SCHWELLE = 0.25   # bewusst niedrig, damit moeglichst alle Karten gefunden werden
-FROM_NAME = "label"    # Standardname in Label Studio (Object Detection Template)
-TO_NAME = "image"
-
-# Exakte Namen deiner neuen Unterordner in raw_data/:
-NUR_ORDNER = [
-    "serie_06_tisch_schraeg",
-    "serie_07_licht_schatten",
-    "serie_08_abstand_karten",
-    "serie_09_poker_layout_abstand_bild",
-    "serie_10_hand_nah",
+# HIER eure neuen Serien-Ordnernamen aus raw_data/ eintragen:
+NEUE_SERIEN = [
+    "serie_11_neu",
 ]
+
+MODEL_PATH = Path(__file__).resolve().parents[2] / "models" / "best.pt"
+CONF = 0.25
+IMGSZ = 1280
 
 
 def main():
-    modell_pfad = MODELS / "best.pt"
-    if not modell_pfad.exists():
-        raise SystemExit(f"Kein Modell gefunden unter {modell_pfad}")
+    model = YOLO(str(MODEL_PATH))
+    imgs = []
+    for ordner in NEUE_SERIEN:
+        pfad = RAW / ordner
+        if not pfad.exists():
+            raise SystemExit(f"Ordner nicht gefunden: {pfad}")
+        imgs.extend(list_images(pfad, recursive=True))
 
-    neue_bilder = []
-    for ordner in NUR_ORDNER:
-        ordner_pfad = RAW / ordner
-        if not ordner_pfad.exists():
-            print(f"Warnung: Ordner nicht gefunden -> {ordner_pfad}")
-            continue
-        for img in list_images(ordner_pfad, recursive=True):
-            neue_bilder.append(img)
-
-    if not neue_bilder:
-        print("Keine Bilder in den angegebenen Ordnern gefunden. Pruefe NUR_ORDNER.")
-        return
-
-    print(f"Starte Vor-Labeling fuer {len(neue_bilder)} neue Bilder ...")
-    model = YOLO(str(modell_pfad))
+    print(f"Vorlabele {len(imgs)} Bilder mit {MODEL_PATH.name} (imgsz={IMGSZ}, conf={CONF})...")
     tasks = []
 
-    for img in neue_bilder:
-        rel_pfad = img.relative_to(RAW).as_posix()
-        res = model.predict(str(img), conf=CONF_SCHWELLE, verbose=False)[0]
+    for idx, img in enumerate(imgs, 1):
+        r = model.predict(
+            str(img),
+            conf=CONF,
+            imgsz=IMGSZ,
+            agnostic_nms=True,
+            verbose=False,
+        )[0]
 
-        result_eintraege = []
-        for box in res.boxes:
-            cid = int(box.cls[0])
-            x1, y1, x2, y2 = box.xyxyn[0].tolist()
-            result_eintraege.append({
-                "from_name": FROM_NAME,
-                "to_name": TO_NAME,
+        h, w = r.orig_shape
+        results = []
+        for cls_id, box, score in zip(
+            r.boxes.cls.tolist(),
+            r.boxes.xyxy.tolist(),
+            r.boxes.conf.tolist(),
+        ):
+            x1, y1, x2, y2 = box
+            results.append({
+                "from_name": "label",
+                "to_name": "image",
                 "type": "rectanglelabels",
+                "score": round(float(score), 4),
                 "value": {
-                    "x": round(x1 * 100, 3),
-                    "y": round(y1 * 100, 3),
-                    "width": round((x2 - x1) * 100, 3),
-                    "height": round((y2 - y1) * 100, 3),
+                    "x": round(x1 / w * 100, 3),
+                    "y": round(y1 / h * 100, 3),
+                    "width": round((x2 - x1) / w * 100, 3),
+                    "height": round((y2 - y1) / h * 100, 3),
                     "rotation": 0,
-                    "rectanglelabels": [CLASSES[cid]],
+                    "rectanglelabels": [model.names[int(cls_id)]],
                 },
             })
 
-        tasks.append({
-            "data": {"image": f"/data/local-files/?d={rel_pfad}"},
-            "predictions": [{"model_version": "best_pt", "result": result_eintraege}],
-        })
+        rel = img.relative_to(RAW).as_posix()
+        task = {"data": {"image": f"/data/local-files/?d={rel}"}}
+        if results:
+            task["predictions"] = [{
+                "model_version": "yolo11m_1280",
+                "result": results,
+            }]
+        tasks.append(task)
+        print(f"\rBild {idx}/{len(imgs)} -> {len(results)} Karten erkannt", end="", flush=True)
 
-    out_pfad = RAW / "prelabels.json"
-    out_pfad.write_text(json.dumps(tasks, indent=2, ensure_ascii=False), encoding="utf-8")
-    print(f"Fertig! {len(tasks)} Bilder vorbereitet -> {out_pfad}")
+    print()
+    mitte = len(tasks) // 2
+    teil1 = RAW / "prelabel_teil1.json"
+    teil2 = RAW / "prelabel_teil2.json"
+
+    teil1.write_text(json.dumps(tasks[:mitte], indent=2, ensure_ascii=False), encoding="utf-8")
+    teil2.write_text(json.dumps(tasks[mitte:], indent=2, ensure_ascii=False), encoding="utf-8")
+
+    print(f"Fertig! Teil 1: {len(tasks[:mitte])} Bilder -> {teil1}")
+    print(f"Fertig! Teil 2: {len(tasks[mitte:])} Bilder -> {teil2}")
 
 
 if __name__ == "__main__":
