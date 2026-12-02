@@ -49,3 +49,5 @@ results/evaluation/yolo_test/
 .DS_Store
 Thumbs.db
 desktop.ini
+
+*.zip

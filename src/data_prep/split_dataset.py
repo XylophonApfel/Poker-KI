@@ -1,4 +1,4 @@
-"""Teilt die gelabelten Originalfotos nach Aufnahmeserien in train/val/test (70/10/20).
+"""Teilt die gelabelten Originalfotos nach Aufnahmeserien in train/val/test (80/10/10).
 
 Erwartet:
   raw_data/**/<foto>.jpg          Originalfotos, beliebig in Unterordnern (Dateinamen eindeutig!)
@@ -12,16 +12,16 @@ Erzeugt:
   dataset/data.yaml, dataset/split_info.csv
 
 Regeln (Drehbuch Abschnitt 5):
-  - Eine Serie landet immer komplett in genau einem Teil.
-  - Der Split passiert VOR der Augmentation.
-  - Unter allen zufaelligen Aufteilungen wird die genommen, bei der moeglichst jede
+- Eine Serie landet immer komplett in genau einem Teil.
+- Der Split passiert VOR der Augmentation.
+- Unter allen zufaelligen Aufteilungen wird die genommen, bei der moeglichst jede
     Klasse in val und test vorkommt.
 
 Ausserdem:
-  - Label Studio setzt vor Dateinamen oft '1a2b3c4d-'. Das wird entfernt.
-  - Label Studio schreibt classes.txt oft in anderer Reihenfolge. Die IDs werden auf
+- Label Studio setzt vor Dateinamen oft '1a2b3c4d-'. Das wird entfernt.
+- Label Studio schreibt classes.txt oft in anderer Reihenfolge. Die IDs werden auf
     unsere feste Reihenfolge 0 = kreuz_2 ... 51 = karo_ass umgeschrieben.
-  - Fotos werden auf hoechstens MAX_SIDE Pixel verkleinert (YOLO trainiert ohnehin mit 640).
+- Fotos werden auf hoechstens MAX_SIDE Pixel verkleinert (YOLO trainiert ohnehin mit 640).
     Das spart Platz und macht Augmentation/Training auf dem Laptop viel schneller.
     Dabei wird die Handy-Drehung (EXIF) fest ins Bild uebernommen, genau wie Label Studio
     das Foto beim Labeln angezeigt hat.
@@ -39,8 +39,8 @@ import cv2
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from config import CLASSES, DATASET, LABELS_RAW, PARTS, RAW, SERIEN_CSV, clear_folder, list_images  # noqa: E402
 
-RATIOS = {"train": 0.7, "val": 0.1, "test": 0.2}
-MIN_VAL, MIN_TEST = 1, 3       # gewuenschte Mindestanzahl Karten pro Klasse in val / test
+RATIOS = {"train": 0.8, "val": 0.1, "test": 0.1}
+MIN_VAL, MIN_TEST = 1, 1       # gewuenschte Mindestanzahl Karten pro Klasse in val / test
 TRIES = 3000                   # Anzahl zufaelliger Aufteilungen, die beste wird genommen
 SEED = 42
 MAX_SIDE = 1280                # 0 = Originalgroesse behalten
@@ -157,7 +157,7 @@ def write_data_yaml():
 
 def main():
     global MAX_SIDE
-    ap = argparse.ArgumentParser(description="Split nach Serien (70/10/20)")
+    ap = argparse.ArgumentParser(description="Split nach Serien (80/10/10)")
     ap.add_argument("--max-side", type=int, default=MAX_SIDE, help="laengste Bildseite in Pixel (0 = Original)")
     ap.add_argument("--seed", type=int, default=SEED)
     args = ap.parse_args()
