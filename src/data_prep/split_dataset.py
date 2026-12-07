@@ -1,4 +1,4 @@
-"""Teilt die gelabelten Originalfotos nach Aufnahmeserien in train/val/test (80/10/10).
+"""Teilt die gelabelten Originalfotos nach Aufnahmeserien in train/val/test (75/15/10).
 
 Erwartet:
   raw_data/**/<foto>.jpg          Originalfotos, beliebig in Unterordnern (Dateinamen eindeutig!)
@@ -15,14 +15,15 @@ Regeln (Drehbuch Abschnitt 5):
 - Eine Serie landet immer komplett in genau einem Teil.
 - Der Split passiert VOR der Augmentation.
 - Unter allen zufaelligen Aufteilungen wird die genommen, bei der moeglichst jede
-    Klasse in val und test vorkommt.
+    Klasse in val (mind. MIN_VAL) und test (mind. MIN_TEST) vorkommt.
+- Ist dataset/split_info.csv vorhanden, bleiben die bisherigen test-Serien fixiert
+    (deaktivierbar mit --neues-test), damit evaluate.py 1:1 vergleichbar bleibt.
 
 Ausserdem:
 - Label Studio setzt vor Dateinamen oft '1a2b3c4d-'. Das wird entfernt.
 - Label Studio schreibt classes.txt oft in anderer Reihenfolge. Die IDs werden auf
     unsere feste Reihenfolge 0 = kreuz_2 ... 51 = karo_ass umgeschrieben.
-- Fotos werden auf hoechstens MAX_SIDE Pixel verkleinert (YOLO trainiert ohnehin mit 640).
-    Das spart Platz und macht Augmentation/Training auf dem Laptop viel schneller.
+- Fotos werden auf hoechstens MAX_SIDE Pixel verkleinert.
     Dabei wird die Handy-Drehung (EXIF) fest ins Bild uebernommen, genau wie Label Studio
     das Foto beim Labeln angezeigt hat.
 """
@@ -39,8 +40,8 @@ import cv2
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from config import CLASSES, DATASET, LABELS_RAW, PARTS, RAW, SERIEN_CSV, clear_folder, list_images  # noqa: E402
 
-RATIOS = {"train": 0.8, "val": 0.1, "test": 0.1}
-MIN_VAL, MIN_TEST = 1, 1       # gewuenschte Mindestanzahl Karten pro Klasse in val / test
+RATIOS = {"train": 0.75, "val": 0.15, "test": 0.10}
+MIN_VAL, MIN_TEST = 2, 1       # gewuenschte Mindestanzahl Karten pro Klasse in val / test
 TRIES = 3000                   # Anzahl zufaelliger Aufteilungen, die beste wird genommen
 SEED = 42
 MAX_SIDE = 1280                # 0 = Originalgroesse behalten
@@ -134,6 +135,23 @@ def load_series(images):
     return result
 
 
+def load_fixed_test_series(available_series):
+    """Liest bisherige test-Serien aus dataset/split_info.csv, damit das Test-Set unveraendert bleibt."""
+    split_csv = DATASET / "split_info.csv"
+    if not split_csv.exists():
+        return set()
+    fixed = set()
+    with open(split_csv, encoding="utf-8-sig", newline="") as f:
+        sample = f.read(2048); f.seek(0)
+        delim = ";" if sample.count(";") >= sample.count(",") else ","
+        for row in csv.DictReader(f, delimiter=delim):
+            serie = (row.get("serie") or "").strip()
+            teil = (row.get("teil") or "").strip()
+            if teil == "test" and serie in available_series:
+                fixed.add(serie)
+    return fixed
+
+
 def copy_image(src: Path, dst: Path):
     img = cv2.imread(str(src))          # liest inkl. EXIF-Drehung
     if img is None:
@@ -157,9 +175,10 @@ def write_data_yaml():
 
 def main():
     global MAX_SIDE
-    ap = argparse.ArgumentParser(description="Split nach Serien (80/10/10)")
+    ap = argparse.ArgumentParser(description="Split nach Serien (75/15/10)")
     ap.add_argument("--max-side", type=int, default=MAX_SIDE, help="laengste Bildseite in Pixel (0 = Original)")
     ap.add_argument("--seed", type=int, default=SEED)
+    ap.add_argument("--neues-test", action="store_true", help="auch das Test-Set komplett neu mischen")
     args = ap.parse_args()
     MAX_SIDE = args.max_side
 
@@ -191,23 +210,31 @@ def main():
     n_img = {s: len(imgs) for s, imgs in series.items()}
     total = sum(n_img.values())
 
+    fixed_test = set() if args.neues_test else load_fixed_test_series(series)
+    if fixed_test:
+        print(f"Behalte bestehendes Test-Set ({len(fixed_test)} Serien) fuer 1:1-Vergleichbarkeit.")
+    movable = sorted(s for s in series if s not in fixed_test)
+    active_parts = ("train", "val") if fixed_test else tuple(RATIOS)
+
     # viele zufaellige Serien-Aufteilungen ausprobieren, die beste behalten
     rng = random.Random(args.seed)
-    names = sorted(series)
     best = None
     for _ in range(TRIES):
-        rng.shuffle(names)
-        assign, filled = {}, {k: 0 for k in RATIOS}
-        for s in names:
+        rng.shuffle(movable)
+        assign = {s: "test" for s in fixed_test}
+        filled = {k: 0 for k in RATIOS}
+        for s in fixed_test:
+            filled["test"] += n_img[s]
+        for s in movable:
             # Serie in den Teil legen, der relativ am weitesten unter seinem Ziel liegt
-            part = min(RATIOS, key=lambda k: filled[k] / (RATIOS[k] * total))
+            part = min(active_parts, key=lambda k: filled[k] / (RATIOS[k] * total))
             assign[s] = part
             filled[part] += n_img[s]
         cnt = {k: Counter() for k in RATIOS}
         for s, part in assign.items():
             cnt[part].update(sc[s])
         penalty = sum(max(0, MIN_VAL - cnt["val"][c]) + max(0, MIN_TEST - cnt["test"][c]) for c in range(52))
-        penalty += sum(abs(filled[k] / total - RATIOS[k]) for k in RATIOS) * 20
+        penalty += sum(abs(filled[k] / total - RATIOS[k]) for k in active_parts) * 20
         if best is None or penalty < best[0]:
             best = (penalty, dict(assign), cnt, dict(filled))
     _, assign, cnt, filled = best
@@ -239,7 +266,7 @@ def main():
         print(f"HINWEIS: {len(weak)} Klassen haben wenig Karten in val/test: {', '.join(weak)}")
         print("  -> Diese Karten in einer neuen Serie nachfotografieren, dann Split erneut starten.")
     else:
-        print("Alle 52 Klassen sind in val und test vertreten.")
+        print(f"Alle 52 Klassen sind in val (mind. {MIN_VAL}x) und test (mind. {MIN_TEST}x) vertreten.")
     print(f"Aufteilung: {DATASET / 'split_info.csv'}")
     print("Naechster Schritt: python src/data_prep/augment.py")
 

@@ -9,7 +9,8 @@ from config import RAW, list_images  # noqa: E402
 
 # HIER eure neuen Serien-Ordnernamen aus raw_data/ eintragen:
 NEUE_SERIEN = [
-    "serie_11_neu",
+    "serie_11_dunkle_bilder",
+    "serie_12_DUnkler_boden_verdeckt"
 ]
 
 MODEL_PATH = Path(__file__).resolve().parents[2] / "models" / "best.pt"

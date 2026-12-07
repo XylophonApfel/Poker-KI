@@ -1,5 +1,1 @@
-pik_dame -> pik_koenig: 1x
-kreuz_ass -> kreuz_3: 1x
-kreuz_2 -> kreuz_4: 1x
-karo_6 -> karo_5: 1x
-herz_5 -> herz_3: 1x
+pik_bube -> herz_bube: 1x
