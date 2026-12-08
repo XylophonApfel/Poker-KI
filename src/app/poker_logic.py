@@ -1,10 +1,22 @@
-"""Gruppiert erkannte Karten nach Abstand und berechnet Texas-Hold'em-Gewinnchancen."""
+"""Poker-Logik: Gruppierung erkannter Karten, Handbewertung & Gewinnwahrscheinlichkeit.
+
+Verarbeitet die von YOLO erkannten Spielkarten weiter (Aufgabenstellung 2.5):
+1. Gruppiert raeumlich nahe Karten automatisch zu Spielern (2 Karten) und Board (3-5 Karten).
+2. Bestimmt die aktuelle Texas-Hold'em-Spielphase (Pre-Flop, Flop, Turn, River).
+3. Ermittelt die aktuell beste 5-Karten-Pokerhand (von Hohe Karte bis Royal Flush).
+4. Berechnet die Gewinnwahrscheinlichkeit (Equity in %):
+   - Bei >= 2 erkannten Spielern: direkter Vergleich (exakt bei Turn/River, Monte-Carlo bei Pre-Flop/Flop).
+   - Bei genau 1 erkanntem Spieler: Monte-Carlo-Simulation gegen N unbekannte Gegner (Lastenheft 4.1).
+"""
+from __future__ import annotations
+
 import math
 import random
 from collections import Counter
 from itertools import combinations
 from statistics import median
 
+# Zuordnung der deutschen Kartenwerte zu numerischen Raengen (2 bis Ass = 14)
 RANK_MAP = {
     "2": 2, "3": 3, "4": 4, "5": 5, "6": 6, "7": 7, "8": 8,
     "9": 9, "10": 10, "bube": 11, "dame": 12, "koenig": 13, "ass": 14,
@@ -12,19 +24,49 @@ RANK_MAP = {
 SUITS = ("herz", "karo", "pik", "kreuz")
 FULL_DECK = [(r, s) for s in SUITS for r in range(2, 15)]
 
+# Kurzdarstellung fuer lesbare Ausgabe auf dem Bildschirm
+SUIT_PRETTY = {"herz": "Herz", "karo": "Karo", "pik": "Pik", "kreuz": "Kreuz"}
+RANK_PRETTY = {
+    "2": "2", "3": "3", "4": "4", "5": "5", "6": "6", "7": "7", "8": "8",
+    "9": "9", "10": "10", "bube": "B", "dame": "D", "koenig": "K", "ass": "A",
+}
+
 
 def parse_card(label: str) -> tuple[int, str] | None:
-    """Wandelt z. B. 'herz_koenig' in (13, 'herz') um."""
+    """Wandelt ein Klassen-Label wie 'herz_koenig' in (13, 'herz') um."""
     parts = label.split("_", 1)
     if len(parts) != 2 or parts[0] not in SUITS or parts[1] not in RANK_MAP:
         return None
     return RANK_MAP[parts[1]], parts[0]
 
 
+def format_card_label(label: str) -> str:
+    """Formatiert z. B. 'herz_koenig' lesbar als 'Herz K'."""
+    parts = label.split("_", 1)
+    if len(parts) != 2:
+        return label
+    return f"{SUIT_PRETTY.get(parts[0], parts[0])} {RANK_PRETTY.get(parts[1], parts[1])}"
+
+
+def determine_phase(board_count: int) -> str:
+    """Bestimmt die Texas-Hold'em-Spielphase anhand der Anzahl der Gemeinschaftskarten."""
+    if board_count == 0:
+        return "Pre-Flop"
+    if board_count == 3:
+        return "Flop"
+    if board_count == 4:
+        return "Turn"
+    if board_count == 5:
+        return "River"
+    return f"Unvollstaendig ({board_count} Board)"
+
+
 def _score_five(cards: list[tuple[int, str]]) -> tuple[tuple[int, ...], str]:
+    """Bewertet exakt 5 Karten und liefert (vergleichbares Score-Tupel, deutscher Handname)."""
     ranks = sorted((r for r, _ in cards), reverse=True)
     suits = [s for _, s in cards]
     counts = Counter(ranks)
+    # Erst nach Haeufigkeit (z. B. Drilling vor Paar), dann nach Kartenwert sortieren
     by_count = sorted(counts.items(), key=lambda x: (x[1], x[0]), reverse=True)
     freq = [c for _, c in by_count]
     ordered = [r for r, _ in by_count]
@@ -37,7 +79,7 @@ def _score_five(cards: list[tuple[int, str]]) -> tuple[tuple[int, ...], str]:
         if unique_ranks[0] - unique_ranks[4] == 4:
             is_straight = True
             straight_high = unique_ranks[0]
-        elif unique_ranks == [14, 5, 4, 3, 2]:  # Ass-2-3-4-5
+        elif unique_ranks == [14, 5, 4, 3, 2]:  # Sonderfall: Wheel-Strasse (Ass-2-3-4-5)
             is_straight = True
             straight_high = 5
 
@@ -67,6 +109,7 @@ def best_hand(cards: list[tuple[int, str]]) -> tuple[tuple[int, ...], str]:
     if not cards:
         return (-1,), "Keine Karten"
 
+    # Vor dem Flop (< 5 Karten) sind nur Paar/Drilling/Vierling/Hohe Karte moeglich
     if len(cards) < 5:
         ranks = sorted((r for r, _ in cards), reverse=True)
         counts = sorted(Counter(ranks).items(), key=lambda x: (x[1], x[0]), reverse=True)
@@ -82,7 +125,9 @@ def best_hand(cards: list[tuple[int, str]]) -> tuple[tuple[int, ...], str]:
             return (1, *ordered), "Ein Paar"
         return (0, *ranks), "Hohe Karte"
 
-    best_score, best_name = (-1,), ""
+    # Bei 5 bis 7 Karten alle 5er-Kombinationen (maximal 21) vergleichen
+    best_score: tuple[int, ...] = (-1,)
+    best_name = ""
     for combo in combinations(cards, 5):
         score, name = _score_five(list(combo))
         if score > best_score:
@@ -91,13 +136,14 @@ def best_hand(cards: list[tuple[int, str]]) -> tuple[tuple[int, ...], str]:
 
 
 def _box_gap(b1: tuple[int, int, int, int], b2: tuple[int, int, int, int]) -> float:
-    """Kuerzester Abstand zwischen zwei Box-Kanten (0 wenn sie sich beruehren/ueberlappen)."""
+    """Kuerzester euklidischer Abstand zwischen zwei Bounding-Box-Kanten (0 bei Ueberlappung)."""
     dx = max(0, max(b1[0] - b2[2], b2[0] - b1[2]))
     dy = max(0, max(b1[1] - b2[3], b2[1] - b1[3]))
     return math.hypot(dx, dy)
 
 
 def _group_bounds(dets: list[dict]) -> tuple[int, int, int, int]:
+    """Berechnet die gemeinsame umschliessende Box fuer eine Kartengruppe."""
     x1 = min(d["box"][0] for d in dets)
     y1 = min(d["box"][1] for d in dets)
     x2 = max(d["box"][2] for d in dets)
@@ -105,34 +151,81 @@ def _group_bounds(dets: list[dict]) -> tuple[int, int, int, int]:
     return (x1, y1, x2, y2)
 
 
+def _simulate_solo_equity(
+    hero_cards: list[tuple[int, str]],
+    board_cards: list[tuple[int, str]],
+    opponents: int,
+    simulations: int,
+) -> float | None:
+    """Monte-Carlo-Simulation fuer genau 1 erkannten Spieler gegen N zufaellige Gegner."""
+    opponents = max(1, min(8, opponents))
+    known = set(hero_cards) | set(board_cards)
+    deck = [c for c in FULL_DECK if c not in known]
+    missing_board = max(0, 5 - len(board_cards))
+    needed = missing_board + 2 * opponents
+    if len(deck) < needed or simulations <= 0:
+        return None
+
+    win_share = 0.0
+    for _ in range(simulations):
+        drawn = random.sample(deck, needed)
+        full_board = board_cards + drawn[:missing_board]
+        hero_score = best_hand(hero_cards + full_board)[0]
+
+        # Gegnerhaende aus den gezogenen Karten bilden und mit Hero vergleichen
+        beaten = False
+        ties = 1
+        offset = missing_board
+        for _ in range(opponents):
+            opp_cards = drawn[offset : offset + 2]
+            offset += 2
+            opp_score = best_hand(opp_cards + full_board)[0]
+            if opp_score > hero_score:
+                beaten = True
+                break
+            if opp_score == hero_score:
+                ties += 1
+        if not beaten:
+            win_share += 1.0 / ties
+
+    return round((win_share / simulations) * 100.0, 1)
+
+
 def group_and_evaluate(
     detections: list[dict],
     distance_factor: float = 0.80,
     simulations: int = 300,
+    opponents: int = 1,
 ) -> dict:
-    """
-    Gruppiert Karten nach Abstand in Spieler (2 Karten) und Board (3-5 Karten)
-    und berechnet die Gewinnwahrscheinlichkeit (Equity in %) pro Spieler.
+    """Gruppiert Karten nach Abstand in Spieler (2 Karten) und Board (3-5 Karten)
+    und berechnet Spielphase, aktuelle Pokerhand und Gewinnwahrscheinlichkeit (Equity in %).
     """
     valid = [d for d in detections if parse_card(d["label"]) is not None]
     if not valid:
-        return {"board": None, "players": [], "other": []}
+        return {
+            "board": None,
+            "players": [],
+            "other": [],
+            "phase": "Warte auf Karten",
+            "mode": "waiting",
+            "opponents": opponents,
+        }
 
-    # Referenzgroesse = Median der kleineren Kartenseite (unabhaengig vom Kameraabstand)
+    # Referenzgroesse = Median der kleineren Kartenseite (skaliert automatisch mit Kameraabstand)
     card_sizes = [min(d["box"][2] - d["box"][0], d["box"][3] - d["box"][1]) for d in valid]
     ref_size = max(20.0, float(median(card_sizes)))
     max_gap = ref_size * distance_factor
 
-    # Zusammenhaengende Gruppen (Connected Components) bilden
+    # Zusammenhaengende Kartengruppen (Connected Components) bilden
     n = len(valid)
     visited = [False] * n
-    clusters = []
+    clusters: list[list[dict]] = []
     for i in range(n):
         if visited[i]:
             continue
         queue = [i]
         visited[i] = True
-        comp = []
+        comp: list[dict] = []
         while queue:
             cur = queue.pop()
             comp.append(valid[cur])
@@ -142,12 +235,12 @@ def group_and_evaluate(
                     queue.append(j)
         clusters.append(comp)
 
-    # Rollen zuweisen: 3-5 Karten = Board, 2 Karten = Spieler, Rest = Sonstige
+    # Rollen zuweisen: 3-5 Karten = Board (groesste Gruppe), 2 Karten = Spieler, Rest = Sonstige
     board_candidates = [c for c in clusters if 3 <= len(c) <= 5]
     board_dets = max(board_candidates, key=len) if board_candidates else None
 
-    player_clusters = []
-    other_clusters = []
+    player_clusters: list[list[dict]] = []
+    other_clusters: list[list[dict]] = []
     for c in clusters:
         if c is board_dets:
             continue
@@ -156,7 +249,7 @@ def group_and_evaluate(
         else:
             other_clusters.append(c)
 
-    # Spieler stabil von links nach rechts sortieren
+    # Spieler stabil von links nach rechts sortieren (fuer konstante Spielernummern)
     player_clusters.sort(key=lambda c: sum((d["box"][0] + d["box"][2]) / 2 for d in c) / len(c))
 
     board_cards = [parse_card(d["label"]) for d in board_dets] if board_dets else []
@@ -165,24 +258,30 @@ def group_and_evaluate(
         if board_dets
         else None
     )
+    phase = determine_phase(len(board_cards))
 
-    players = []
+    players: list[dict] = []
     for idx, p_dets in enumerate(player_clusters, start=1):
         p_cards = [parse_card(d["label"]) for d in p_dets]
         _, hand_name = best_hand(p_cards + board_cards)
-        players.append({
-            "id": idx,
-            "name": f"Spieler {idx}",
-            "detections": p_dets,
-            "box": _group_bounds(p_dets),
-            "cards": p_cards,
-            "hand": hand_name,
-            "equity": None,
-            "is_leader": False,
-        })
+        players.append(
+            {
+                "id": idx,
+                "name": f"Spieler {idx}",
+                "detections": p_dets,
+                "box": _group_bounds(p_dets),
+                "cards": p_cards,
+                "hand": hand_name,
+                "equity": None,
+                "is_leader": False,
+            }
+        )
 
-    # Gewinnchancen nur berechnen, wenn mindestens 2 Spieler erkannt wurden
+    mode = "waiting"
+
     if len(players) >= 2:
+        # Mehrspieler-Modus: bekannte Spielerhaende direkt gegeneinander auswerten
+        mode = "multi"
         known = set(board_cards)
         for p in players:
             known.update(p["cards"])
@@ -192,7 +291,7 @@ def group_and_evaluate(
         wins = [0.0] * len(players)
 
         if missing == 0:
-            # River liegt komplett: exakt 1 Auswertung
+            # River liegt komplett: exakt 1 Auswertung ohne Zufall
             scores = [best_hand(p["cards"] + board_cards)[0] for p in players]
             best = max(scores)
             winners = [i for i, s in enumerate(scores) if s == best]
@@ -210,7 +309,7 @@ def group_and_evaluate(
                     wins[i] += share
             wins = [w / len(deck) * 100.0 for w in wins]
         elif len(deck) >= missing:
-            # Preflop / Flop: Monte-Carlo-Simulation
+            # Pre-Flop / Flop: Monte-Carlo-Simulation ueber zufaellige Board-Runouts
             for _ in range(simulations):
                 runout = random.sample(deck, missing)
                 full_board = board_cards + runout
@@ -227,5 +326,24 @@ def group_and_evaluate(
             p["equity"] = round(wins[i], 1)
             p["is_leader"] = wins[i] == max_eq and max_eq > 0
 
+    elif len(players) == 1:
+        # Solo-Modus (Lastenheft 4.1): 1 erkannter Spieler gegen N unbekannte Gegner
+        mode = "solo"
+        eq = _simulate_solo_equity(
+            hero_cards=players[0]["cards"],
+            board_cards=board_cards,
+            opponents=opponents,
+            simulations=simulations,
+        )
+        players[0]["equity"] = eq
+        players[0]["is_leader"] = eq is not None and eq >= 50.0
+
     others = [{"detections": c, "box": _group_bounds(c)} for c in other_clusters]
-    return {"board": board_info, "players": players, "other": others}
+    return {
+        "board": board_info,
+        "players": players,
+        "other": others,
+        "phase": phase,
+        "mode": mode,
+        "opponents": opponents,
+    }

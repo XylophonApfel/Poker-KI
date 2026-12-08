@@ -62,8 +62,8 @@ def karten_aus_train_ausschneiden():
     karten_pro_klasse = defaultdict(list)
 
     for img_pfad in list_images(train_img_dir):
-        # Keine bereits augmentierten oder synthetischen Bilder verwenden
-        if img_pfad.stem.startswith(("aug_", "syn_")):
+        # Keine bereits augmentierten (*_aug* / aug_*) oder synthetischen (syn_*) Bilder verwenden
+        if "_aug" in img_pfad.stem or img_pfad.stem.startswith(("aug_", "syn_")):
             continue
         lbl_pfad = train_lbl_dir / f"{img_pfad.stem}.txt"
         if not lbl_pfad.exists():

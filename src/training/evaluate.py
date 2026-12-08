@@ -35,8 +35,8 @@ TEST_LBL = DATASET / "labels" / "test"
 OUT = RESULTS / "evaluation"
 TRAIN_DIR = RESULTS / "train"
 
-CONF = 0.6     # gleiche Schwelle wie spaeter in der App (Lastenheft 5.3)
-IMGSZ = 960    # passend zur Trainingsaufloesung (yolo11m_960)
+CONF = 0.25    # Standard-Schwelle passend zur Live-App (optimiert auf yolo11m_1280_v2)
+IMGSZ = 1280   # passend zur finalen Trainingsaufloesung (yolo11m_1280_v2)
 IOU = 0.5
 MISS, FP = "nicht_erkannt", "fehlalarm"
 
@@ -102,10 +102,10 @@ def plot_training():
     if acc is not None and len(acc):
         ax[2].plot(acc["epoch"], acc["val_accuracy"], label="Accuracy", lw=2.2, color="black")
     for col, lab in [("metrics/precision(B)", "Precision"), ("metrics/recall(B)", "Recall"),
-                     ("metrics/mAP50(B)", "mAP50")]:
+                     ("metrics/mAP50(B)", "mAP50"), ("metrics/mAP50-95(B)", "mAP50-95")]:
         if col in df:
             ax[2].plot(df["epoch"], df[col], label=lab)
-    ax[2].set_title("Validierung: Accuracy / Precision / Recall / mAP50"); ax[2].set_xlabel("Epoche")
+    ax[2].set_title("Validierung: Precision / Recall / mAP50 / mAP50-95"); ax[2].set_xlabel("Epoche")
     ax[2].set_ylim(0, 1); ax[2].legend(); ax[2].grid(alpha=0.3)
     plt.tight_layout(); plt.savefig(OUT / "trainingsverlauf.png", dpi=150); plt.close()
 
@@ -115,6 +115,8 @@ def main():
     ap.add_argument("--conf", type=float, default=CONF, help="Mindest-Sicherheit einer Erkennung")
     ap.add_argument("--imgsz", type=int, default=IMGSZ, help="Bildgroesse fuer die Vorhersage")
     ap.add_argument("--model", default=str(MODELS / "best.pt"))
+    ap.add_argument("--ohne-agnostic-nms", action="store_true",
+                    help="Klassenuebergreifendes NMS deaktivieren (erlaubt Doppelboxen pro Karte)")
     ap.add_argument("--ohne-yolo-val", action="store_true", help="Ultralytics-Auswertung (mAP) ueberspringen")
     args = ap.parse_args()
 
@@ -124,8 +126,9 @@ def main():
     if not Path(args.model).exists():
         raise SystemExit(f"{args.model} fehlt. Erst trainieren (src/training/train.py).")
     model = YOLO(args.model)
-    names = model.names                      # {0: 'kreuz_2', ...}
+    names = model.names                      # {0: 'herz_10', ...}
     classes = [names[i] for i in range(len(names))]
+    agnostic = not args.ohne_agnostic_nms
 
     y_true, y_pred = [], []
     images = list_images(TEST_IMG)
@@ -133,7 +136,10 @@ def main():
         raise SystemExit(f"Keine Testbilder in {TEST_IMG}.")
     for n, img_path in enumerate(images, 1):
         print(f"\rTestbild {n}/{len(images)}", end="", flush=True)
-        res = model.predict(str(img_path), conf=args.conf, imgsz=args.imgsz, verbose=False)[0]
+        res = model.predict(
+            str(img_path), conf=args.conf, imgsz=args.imgsz,
+            agnostic_nms=agnostic, verbose=False,
+        )[0]
         h, w = res.orig_shape
         gt = []
         lbl = TEST_LBL / f"{img_path.stem}.txt"
@@ -165,7 +171,8 @@ def main():
 
     n_fp = sum(1 for t in y_true if t == FP)
     n_miss = sum(1 for p in y_pred if p == MISS)
-    summary = (f"Modell: {args.model} | Schwelle conf={args.conf} | imgsz={args.imgsz} | IoU={IOU}\n"
+    summary = (f"Modell: {args.model} | Schwelle conf={args.conf} | imgsz={args.imgsz} | "
+               f"IoU={IOU} | agnostic_nms={agnostic}\n"
                f"Testbilder: {len(images)} | markierte Karten: {len(real)} | "
                f"nicht erkannt: {n_miss} | Fehlalarme: {n_fp}\n"
                f"Accuracy gesamt (richtig erkannte / alle markierten Karten): {acc:.3f}\n"
