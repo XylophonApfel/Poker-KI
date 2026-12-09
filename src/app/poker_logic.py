@@ -52,6 +52,8 @@ def determine_phase(board_count: int) -> str:
     """Bestimmt die Texas-Hold'em-Spielphase anhand der Anzahl der Gemeinschaftskarten."""
     if board_count == 0:
         return "Pre-Flop"
+    if board_count in (1, 2):
+        return f"Flop ({board_count}/3)"
     if board_count == 3:
         return "Flop"
     if board_count == 4:
@@ -191,14 +193,46 @@ def _simulate_solo_equity(
     return round((win_share / simulations) * 100.0, 1)
 
 
+def _cluster_by_gap(dets: list[dict], max_gap: float) -> list[list[dict]]:
+    """Fasst raeumlich benachbarte Karten (Connected Components) zu Gruppen zusammen."""
+    n = len(dets)
+    visited = [False] * n
+    clusters: list[list[dict]] = []
+    for i in range(n):
+        if visited[i]:
+            continue
+        queue = [i]
+        visited[i] = True
+        comp: list[dict] = []
+        while queue:
+            cur = queue.pop()
+            comp.append(dets[cur])
+            for j in range(n):
+                if not visited[j] and _box_gap(dets[cur]["box"], dets[j]["box"]) <= max_gap:
+                    visited[j] = True
+                    queue.append(j)
+        clusters.append(comp)
+    return clusters
+
+
 def group_and_evaluate(
     detections: list[dict],
-    distance_factor: float = 0.80,
+    distance_factor: float = 0.35,
     simulations: int = 300,
     opponents: int = 1,
+    zone_mode: bool = False,
+    zone_split_y: float | None = None,
 ) -> dict:
-    """Gruppiert Karten nach Abstand in Spieler (2 Karten) und Board (3-5 Karten)
+    """Gruppiert Karten in Spieler (2 Karten) und Board (Gemeinschaftskarten)
     und berechnet Spielphase, aktuelle Pokerhand und Gewinnwahrscheinlichkeit (Equity in %).
+
+    Modi:
+      - Freier Modus (zone_mode=False): Gruppierung rein ueber Kartenabstand
+        (groesste 3-5er-Gruppe = Board, 2er-Gruppen = Spieler).
+      - Zonen-Modus (zone_mode=True, mit zone_split_y):
+        Obere Bildzone (Kartenmitte < zone_split_y) = IMMER Board (1 bis 5 Karten,
+        wird niemals als Spieler fehlinterpretiert, auch wenn 1 Karte kurz fehlt).
+        Untere Bildzone (Kartenmitte >= zone_split_y) = Spieler-Zone (2er-Gruppen = Spieler).
     """
     valid = [d for d in detections if parse_card(d["label"]) is not None]
     if not valid:
@@ -216,38 +250,47 @@ def group_and_evaluate(
     ref_size = max(20.0, float(median(card_sizes)))
     max_gap = ref_size * distance_factor
 
-    # Zusammenhaengende Kartengruppen (Connected Components) bilden
-    n = len(valid)
-    visited = [False] * n
-    clusters: list[list[dict]] = []
-    for i in range(n):
-        if visited[i]:
-            continue
-        queue = [i]
-        visited[i] = True
-        comp: list[dict] = []
-        while queue:
-            cur = queue.pop()
-            comp.append(valid[cur])
-            for j in range(n):
-                if not visited[j] and _box_gap(valid[cur]["box"], valid[j]["box"]) <= max_gap:
-                    visited[j] = True
-                    queue.append(j)
-        clusters.append(comp)
-
-    # Rollen zuweisen: 3-5 Karten = Board (groesste Gruppe), 2 Karten = Spieler, Rest = Sonstige
-    board_candidates = [c for c in clusters if 3 <= len(c) <= 5]
-    board_dets = max(board_candidates, key=len) if board_candidates else None
-
     player_clusters: list[list[dict]] = []
     other_clusters: list[list[dict]] = []
-    for c in clusters:
-        if c is board_dets:
-            continue
-        if len(c) == 2:
-            player_clusters.append(c)
-        else:
-            other_clusters.append(c)
+    board_dets: list[dict] | None = None
+
+    if zone_mode and zone_split_y is not None:
+        # Zonen-Modus: Oben = immer Board, Unten = immer Spieler
+        top_dets: list[dict] = []
+        bottom_dets: list[dict] = []
+        for d in valid:
+            cy = (d["box"][1] + d["box"][3]) / 2.0
+            if cy < zone_split_y:
+                top_dets.append(d)
+            else:
+                bottom_dets.append(d)
+
+        if top_dets:
+            # Maximal 5 sicherste Karten im oberen Bereich bilden das Board (von links nach rechts)
+            top_sorted = sorted(top_dets, key=lambda d: d["conf"], reverse=True)
+            board_dets = sorted(top_sorted[:5], key=lambda d: d["box"][0])
+            if len(top_sorted) > 5:
+                other_clusters.append(top_sorted[5:])
+
+        # Untere Karten nach Abstand in 2er-Spielerhaende gruppieren
+        for c in _cluster_by_gap(bottom_dets, max_gap):
+            if len(c) == 2:
+                player_clusters.append(c)
+            else:
+                other_clusters.append(c)
+    else:
+        # Freier Modus: Zusammenhaengende Kartengruppen im gesamten Bild suchen
+        clusters = _cluster_by_gap(valid, max_gap)
+        board_candidates = [c for c in clusters if 3 <= len(c) <= 5]
+        board_dets = max(board_candidates, key=len) if board_candidates else None
+
+        for c in clusters:
+            if c is board_dets:
+                continue
+            if len(c) == 2:
+                player_clusters.append(c)
+            else:
+                other_clusters.append(c)
 
     # Spieler stabil von links nach rechts sortieren (fuer konstante Spielernummern)
     player_clusters.sort(key=lambda c: sum((d["box"][0] + d["box"][2]) / 2 for d in c) / len(c))

@@ -25,6 +25,7 @@ Poker-KI/
 ├── src/
 │   ├── config.py               # Zentrale Pfade und Laden der 52 Klassen
 │   ├── data_prep/
+│   │   ├── capture_photos.py   # Nimmt rohe Trainingsfotos mit der Webcam auf (ohne Rahmen)
 │   │   ├── split_dataset.py    # Serienbasierter Split in train / val / test (ohne Leakage)
 │   │   ├── augment.py          # Data Augmentation via Albumentations (nur train)
 │   │   ├── generate_synthetic.py # Synthetische Copy-Paste-Trainingsbilder (nur train)
@@ -36,6 +37,7 @@ Poker-KI/
 │       ├── detector.py         # Offline-Modell-Loader, Agnostic-NMS & Duplikatprüfung
 │       ├── perspective.py      # 4-Eck-Perspektivkorrektur (Vogelperspektive)
 │       ├── poker_logic.py      # Gruppierung, Spielphase, Handbewertung & Equity-Berechnung
+│       ├── ui.py               # Modernes UI-Rendering (Segoe UI, Kartensymbole, freie Kamerasicht)
 │       └── main.py             # Hauptprogramm (Live-Webcam & Einzelbild-Analyse)
 └── requirements.txt
 ```
@@ -76,6 +78,8 @@ python src/app/main.py --opponents 3
 | :--- | :--- |
 | **`[1]` / `[2]` / `[3]`** | Inferenz-Auflösung umschalten (`640 px` schnell auf CPU / `960 px` / `1280 px` maximale Schärfe) |
 | **`[Leertaste]`** | 1280-px-Hochauflösungs-Snapshot einfrieren bzw. wieder fortsetzen |
+| **`[Z]`** | **Zonen-Modus** an/aus (Standard: AN → obere Bildhälfte = immer Board, untere = Spieler) |
+| **`[W]`** | Zwischen angeschlossenen Webcams wechseln (z. B. USB-Webcam ↔ interne/virtuelle Kamera) |
 | **`[B]`** | Lokale Bilddatei (JPG/PNG) über Dateidialog laden und analysieren |
 | **`[C]`** | Zurück in den Live-Webcam-Modus wechseln |
 | **`[K]`** | 4-Eck-Perspektivkorrektur starten (4 Tischecken anklicken: OL → OR → UR → UL) bzw. zurücksetzen |
@@ -92,6 +96,9 @@ python src/app/main.py --opponents 3
 ## Daten- & Evaluations-Pipeline reproduzieren
 
 ```powershell
+# 0. Optional: Neue rohe Trainingsfotos per Webcam aufnehmen (100 % ohne Rahmen)
+python src/data_prep/capture_photos.py --serie serie_15_webcam
+
 # 1. Datensatz nach Aufnahmeserien aufteilen
 python src/data_prep/split_dataset.py
 

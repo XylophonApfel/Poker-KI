@@ -1,0 +1,2154 @@
+[
+  {
+    "data": {
+      "image": "/data/local-files/?d=serie_15_webcam/serie_15_webcam_20261209_122520_062.jpg"
+    },
+    "predictions": [
+      {
+        "model_version": "yolo11m_1280_v2",
+        "result": [
+          {
+            "from_name": "label",
+            "to_name": "image",
+            "type": "rectanglelabels",
+            "score": 0.8155,
+            "value": {
+              "x": 23.968,
+              "y": 23.733,
+              "width": 11.812,
+              "height": 15.807,
+              "rotation": 0,
+              "rectanglelabels": [
+                "herz_9"
+              ]
+            }
+          },
+          {
+            "from_name": "label",
+            "to_name": "image",
+            "type": "rectanglelabels",
+            "score": 0.5207,
+            "value": {
+              "x": 37.307,
+              "y": 32.6,
+              "width": 10.901,
+              "height": 18.744,
+              "rotation": 0,
+              "rectanglelabels": [
+                "herz_6"
+              ]
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "data": {
+      "image": "/data/local-files/?d=serie_15_webcam/serie_15_webcam_20261209_122535_575.jpg"
+    },
+    "predictions": [
+      {
+        "model_version": "yolo11m_1280_v2",
+        "result": [
+          {
+            "from_name": "label",
+            "to_name": "image",
+            "type": "rectanglelabels",
+            "score": 0.831,
+            "value": {
+              "x": 24.014,
+              "y": 24.375,
+              "width": 11.979,
+              "height": 15.904,
+              "rotation": 0,
+              "rectanglelabels": [
+                "herz_9"
+              ]
+            }
+          },
+          {
+            "from_name": "label",
+            "to_name": "image",
+            "type": "rectanglelabels",
+            "score": 0.4433,
+            "value": {
+              "x": 37.189,
+              "y": 32.496,
+              "width": 11.075,
+              "height": 18.852,
+              "rotation": 0,
+              "rectanglelabels": [
+                "herz_6"
+              ]
+            }
+          },
+          {
+            "from_name": "label",
+            "to_name": "image",
+            "type": "rectanglelabels",
+            "score": 0.33,
+            "value": {
+              "x": 41.236,
+              "y": 29.088,
+              "width": 9.104,
+              "height": 18.713,
+              "rotation": 0,
+              "rectanglelabels": [
+                "herz_6"
+              ]
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "data": {
+      "image": "/data/local-files/?d=serie_15_webcam/serie_15_webcam_20261209_122535_702.jpg"
+    },
+    "predictions": [
+      {
+        "model_version": "yolo11m_1280_v2",
+        "result": [
+          {
+            "from_name": "label",
+            "to_name": "image",
+            "type": "rectanglelabels",
+            "score": 0.8053,
+            "value": {
+              "x": 23.954,
+              "y": 23.863,
+              "width": 12.022,
+              "height": 16.692,
+              "rotation": 0,
+              "rectanglelabels": [
+                "herz_9"
+              ]
+            }
+          },
+          {
+            "from_name": "label",
+            "to_name": "image",
+            "type": "rectanglelabels",
+            "score": 0.4204,
+            "value": {
+              "x": 37.033,
+              "y": 32.861,
+              "width": 11.301,
+              "height": 18.534,
+              "rotation": 0,
+              "rectanglelabels": [
+                "herz_6"
+              ]
+            }
+          },
+          {
+            "from_name": "label",
+            "to_name": "image",
+            "type": "rectanglelabels",
+            "score": 0.3635,
+            "value": {
+              "x": 26.579,
+              "y": 20.316,
+              "width": 10.942,
+              "height": 14.772,
+              "rotation": 0,
+              "rectanglelabels": [
+                "herz_9"
+              ]
+            }
+          },
+          {
+            "from_name": "label",
+            "to_name": "image",
+            "type": "rectanglelabels",
+            "score": 0.2873,
+            "value": {
+              "x": 41.319,
+              "y": 28.877,
+              "width": 9.263,
+              "height": 18.83,
+              "rotation": 0,
+              "rectanglelabels": [
+                "herz_6"
+              ]
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "data": {
+      "image": "/data/local-files/?d=serie_15_webcam/serie_15_webcam_20261209_122602_577.jpg"
+    },
+    "predictions": [
+      {
+        "model_version": "yolo11m_1280_v2",
+        "result": [
+          {
+            "from_name": "label",
+            "to_name": "image",
+            "type": "rectanglelabels",
+            "score": 0.861,
+            "value": {
+              "x": 24.073,
+              "y": 23.804,
+              "width": 12.009,
+              "height": 15.561,
+              "rotation": 0,
+              "rectanglelabels": [
+                "herz_9"
+              ]
+            }
+          },
+          {
+            "from_name": "label",
+            "to_name": "image",
+            "type": "rectanglelabels",
+            "score": 0.7874,
+            "value": {
+              "x": 44.068,
+              "y": 41.333,
+              "width": 11.648,
+              "height": 18.324,
+              "rotation": 0,
+              "rectanglelabels": [
+                "karo_6"
+              ]
+            }
+          },
+          {
+            "from_name": "label",
+            "to_name": "image",
+            "type": "rectanglelabels",
+            "score": 0.7241,
+            "value": {
+              "x": 37.114,
+              "y": 31.684,
+              "width": 10.892,
+              "height": 19.119,
+              "rotation": 0,
+              "rectanglelabels": [
+                "herz_6"
+              ]
+            }
+          },
+          {
+            "from_name": "label",
+            "to_name": "image",
+            "type": "rectanglelabels",
+            "score": 0.3544,
+            "value": {
+              "x": 18.237,
+              "y": 74.639,
+              "width": 14.15,
+              "height": 23.433,
+              "rotation": 0,
+              "rectanglelabels": [
+                "pik_3"
+              ]
+            }
+          },
+          {
+            "from_name": "label",
+            "to_name": "image",
+            "type": "rectanglelabels",
+            "score": 0.3263,
+            "value": {
+              "x": 43.257,
+              "y": 61.513,
+              "width": 12.18,
+              "height": 23.161,
+              "rotation": 0,
+              "rectanglelabels": [
+                "karo_10"
+              ]
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "data": {
+      "image": "/data/local-files/?d=serie_15_webcam/serie_15_webcam_20261209_122624_609.jpg"
+    },
+    "predictions": [
+      {
+        "model_version": "yolo11m_1280_v2",
+        "result": [
+          {
+            "from_name": "label",
+            "to_name": "image",
+            "type": "rectanglelabels",
+            "score": 0.9131,
+            "value": {
+              "x": 38.557,
+              "y": 73.589,
+              "width": 10.172,
+              "height": 22.644,
+              "rotation": 0,
+              "rectanglelabels": [
+                "kreuz_10"
+              ]
+            }
+          },
+          {
+            "from_name": "label",
+            "to_name": "image",
+            "type": "rectanglelabels",
+            "score": 0.7031,
+            "value": {
+              "x": 49.112,
+              "y": 52.56,
+              "width": 12.173,
+              "height": 21.849,
+              "rotation": 0,
+              "rectanglelabels": [
+                "kreuz_6"
+              ]
+            }
+          },
+          {
+            "from_name": "label",
+            "to_name": "image",
+            "type": "rectanglelabels",
+            "score": 0.5074,
+            "value": {
+              "x": 15.817,
+              "y": 28.617,
+              "width": 11.516,
+              "height": 22.596,
+              "rotation": 0,
+              "rectanglelabels": [
+                "karo_koenig"
+              ]
+            }
+          },
+          {
+            "from_name": "label",
+            "to_name": "image",
+            "type": "rectanglelabels",
+            "score": 0.462,
+            "value": {
+              "x": 37.828,
+              "y": 34.554,
+              "width": 11.081,
+              "height": 13.859,
+              "rotation": 0,
+              "rectanglelabels": [
+                "karo_2"
+              ]
+            }
+          },
+          {
+            "from_name": "label",
+            "to_name": "image",
+            "type": "rectanglelabels",
+            "score": 0.254,
+            "value": {
+              "x": 23.094,
+              "y": 51.406,
+              "width": 9.784,
+              "height": 20.238,
+              "rotation": 0,
+              "rectanglelabels": [
+                "pik_10"
+              ]
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "data": {
+      "image": "/data/local-files/?d=serie_15_webcam/serie_15_webcam_20261209_122625_638.jpg"
+    },
+    "predictions": [
+      {
+        "model_version": "yolo11m_1280_v2",
+        "result": [
+          {
+            "from_name": "label",
+            "to_name": "image",
+            "type": "rectanglelabels",
+            "score": 0.91,
+            "value": {
+              "x": 38.527,
+              "y": 73.639,
+              "width": 10.206,
+              "height": 22.737,
+              "rotation": 0,
+              "rectanglelabels": [
+                "kreuz_10"
+              ]
+            }
+          },
+          {
+            "from_name": "label",
+            "to_name": "image",
+            "type": "rectanglelabels",
+            "score": 0.6408,
+            "value": {
+              "x": 49.089,
+              "y": 52.268,
+              "width": 12.302,
+              "height": 22.61,
+              "rotation": 0,
+              "rectanglelabels": [
+                "kreuz_6"
+              ]
+            }
+          },
+          {
+            "from_name": "label",
+            "to_name": "image",
+            "type": "rectanglelabels",
+            "score": 0.4576,
+            "value": {
+              "x": 35.123,
+              "y": 48.494,
+              "width": 12.078,
+              "height": 26.88,
+              "rotation": 0,
+              "rectanglelabels": [
+                "pik_dame"
+              ]
+            }
+          },
+          {
+            "from_name": "label",
+            "to_name": "image",
+            "type": "rectanglelabels",
+            "score": 0.4003,
+            "value": {
+              "x": 37.797,
+              "y": 34.543,
+              "width": 11.196,
+              "height": 14.874,
+              "rotation": 0,
+              "rectanglelabels": [
+                "karo_2"
+              ]
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "data": {
+      "image": "/data/local-files/?d=serie_15_webcam/serie_15_webcam_20261209_122627_704.jpg"
+    },
+    "predictions": [
+      {
+        "model_version": "yolo11m_1280_v2",
+        "result": [
+          {
+            "from_name": "label",
+            "to_name": "image",
+            "type": "rectanglelabels",
+            "score": 0.8907,
+            "value": {
+              "x": 38.504,
+              "y": 74.001,
+              "width": 10.327,
+              "height": 22.325,
+              "rotation": 0,
+              "rectanglelabels": [
+                "kreuz_10"
+              ]
+            }
+          },
+          {
+            "from_name": "label",
+            "to_name": "image",
+            "type": "rectanglelabels",
+            "score": 0.6813,
+            "value": {
+              "x": 49.073,
+              "y": 52.641,
+              "width": 12.228,
+              "height": 22.115,
+              "rotation": 0,
+              "rectanglelabels": [
+                "kreuz_6"
+              ]
+            }
+          },
+          {
+            "from_name": "label",
+            "to_name": "image",
+            "type": "rectanglelabels",
+            "score": 0.6384,
+            "value": {
+              "x": 22.925,
+              "y": 51.612,
+              "width": 12.321,
+              "height": 20.547,
+              "rotation": 0,
+              "rectanglelabels": [
+                "pik_10"
+              ]
+            }
+          },
+          {
+            "from_name": "label",
+            "to_name": "image",
+            "type": "rectanglelabels",
+            "score": 0.3881,
+            "value": {
+              "x": 37.783,
+              "y": 34.195,
+              "width": 11.136,
+              "height": 14.913,
+              "rotation": 0,
+              "rectanglelabels": [
+                "karo_2"
+              ]
+            }
+          },
+          {
+            "from_name": "label",
+            "to_name": "image",
+            "type": "rectanglelabels",
+            "score": 0.3037,
+            "value": {
+              "x": 34.251,
+              "y": 51.469,
+              "width": 12.802,
+              "height": 25.815,
+              "rotation": 0,
+              "rectanglelabels": [
+                "pik_dame"
+              ]
+            }
+          },
+          {
+            "from_name": "label",
+            "to_name": "image",
+            "type": "rectanglelabels",
+            "score": 0.2872,
+            "value": {
+              "x": 13.417,
+              "y": 64.055,
+              "width": 12.173,
+              "height": 24.703,
+              "rotation": 0,
+              "rectanglelabels": [
+                "herz_8"
+              ]
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "data": {
+      "image": "/data/local-files/?d=serie_15_webcam/serie_15_webcam_20261209_122631_938.jpg"
+    },
+    "predictions": [
+      {
+        "model_version": "yolo11m_1280_v2",
+        "result": [
+          {
+            "from_name": "label",
+            "to_name": "image",
+            "type": "rectanglelabels",
+            "score": 0.9218,
+            "value": {
+              "x": 28.916,
+              "y": 82.488,
+              "width": 10.046,
+              "height": 17.512,
+              "rotation": 0,
+              "rectanglelabels": [
+                "pik_6"
+              ]
+            }
+          },
+          {
+            "from_name": "label",
+            "to_name": "image",
+            "type": "rectanglelabels",
+            "score": 0.9117,
+            "value": {
+              "x": 38.376,
+              "y": 73.699,
+              "width": 10.317,
+              "height": 22.731,
+              "rotation": 0,
+              "rectanglelabels": [
+                "kreuz_10"
+              ]
+            }
+          },
+          {
+            "from_name": "label",
+            "to_name": "image",
+            "type": "rectanglelabels",
+            "score": 0.5751,
+            "value": {
+              "x": 49.065,
+              "y": 52.23,
+              "width": 12.233,
+              "height": 22.073,
+              "rotation": 0,
+              "rectanglelabels": [
+                "kreuz_6"
+              ]
+            }
+          },
+          {
+            "from_name": "label",
+            "to_name": "image",
+            "type": "rectanglelabels",
+            "score": 0.4022,
+            "value": {
+              "x": 22.841,
+              "y": 51.249,
+              "width": 12.376,
+              "height": 21.054,
+              "rotation": 0,
+              "rectanglelabels": [
+                "pik_10"
+              ]
+            }
+          },
+          {
+            "from_name": "label",
+            "to_name": "image",
+            "type": "rectanglelabels",
+            "score": 0.38,
+            "value": {
+              "x": 37.768,
+              "y": 34.523,
+              "width": 11.148,
+              "height": 14.787,
+              "rotation": 0,
+              "rectanglelabels": [
+                "karo_2"
+              ]
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "data": {
+      "image": "/data/local-files/?d=serie_15_webcam/serie_15_webcam_20261209_122705_267.jpg"
+    },
+    "predictions": [
+      {
+        "model_version": "yolo11m_1280_v2",
+        "result": [
+          {
+            "from_name": "label",
+            "to_name": "image",
+            "type": "rectanglelabels",
+            "score": 0.8754,
+            "value": {
+              "x": 34.945,
+              "y": 25.626,
+              "width": 9.857,
+              "height": 21.413,
+              "rotation": 0,
+              "rectanglelabels": [
+                "pik_dame"
+              ]
+            }
+          },
+          {
+            "from_name": "label",
+            "to_name": "image",
+            "type": "rectanglelabels",
+            "score": 0.8678,
+            "value": {
+              "x": 50.927,
+              "y": 51.382,
+              "width": 11.713,
+              "height": 21.844,
+              "rotation": 0,
+              "rectanglelabels": [
+                "kreuz_9"
+              ]
+            }
+          },
+          {
+            "from_name": "label",
+            "to_name": "image",
+            "type": "rectanglelabels",
+            "score": 0.8066,
+            "value": {
+              "x": 10.308,
+              "y": 34.421,
+              "width": 8.457,
+              "height": 18.756,
+              "rotation": 0,
+              "rectanglelabels": [
+                "herz_5"
+              ]
+            }
+          },
+          {
+            "from_name": "label",
+            "to_name": "image",
+            "type": "rectanglelabels",
+            "score": 0.589,
+            "value": {
+              "x": 18.725,
+              "y": 52.01,
+              "width": 9.24,
+              "height": 21.32,
+              "rotation": 0,
+              "rectanglelabels": [
+                "karo_3"
+              ]
+            }
+          },
+          {
+            "from_name": "label",
+            "to_name": "image",
+            "type": "rectanglelabels",
+            "score": 0.4944,
+            "value": {
+              "x": 27.856,
+              "y": 78.827,
+              "width": 12.085,
+              "height": 17.085,
+              "rotation": 0,
+              "rectanglelabels": [
+                "herz_ass"
+              ]
+            }
+          },
+          {
+            "from_name": "label",
+            "to_name": "image",
+            "type": "rectanglelabels",
+            "score": 0.2572,
+            "value": {
+              "x": 19.121,
+              "y": 29.55,
+              "width": 8.009,
+              "height": 19.762,
+              "rotation": 0,
+              "rectanglelabels": [
+                "pik_bube"
+              ]
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "data": {
+      "image": "/data/local-files/?d=serie_15_webcam/serie_15_webcam_20261209_122720_721.jpg"
+    },
+    "predictions": [
+      {
+        "model_version": "yolo11m_1280_v2",
+        "result": [
+          {
+            "from_name": "label",
+            "to_name": "image",
+            "type": "rectanglelabels",
+            "score": 0.8334,
+            "value": {
+              "x": 26.239,
+              "y": 20.576,
+              "width": 9.721,
+              "height": 17.592,
+              "rotation": 0,
+              "rectanglelabels": [
+                "herz_koenig"
+              ]
+            }
+          },
+          {
+            "from_name": "label",
+            "to_name": "image",
+            "type": "rectanglelabels",
+            "score": 0.8241,
+            "value": {
+              "x": 39.576,
+              "y": 38.28,
+              "width": 12.055,
+              "height": 16.913,
+              "rotation": 0,
+              "rectanglelabels": [
+                "karo_9"
+              ]
+            }
+          },
+          {
+            "from_name": "label",
+            "to_name": "image",
+            "type": "rectanglelabels",
+            "score": 0.7032,
+            "value": {
+              "x": 18.641,
+              "y": 65.406,
+              "width": 10.397,
+              "height": 20.171,
+              "rotation": 0,
+              "rectanglelabels": [
+                "karo_7"
+              ]
+            }
+          },
+          {
+            "from_name": "label",
+            "to_name": "image",
+            "type": "rectanglelabels",
+            "score": 0.694,
+            "value": {
+              "x": 51.005,
+              "y": 42.039,
+              "width": 10.942,
+              "height": 20.653,
+              "rotation": 0,
+              "rectanglelabels": [
+                "herz_10"
+              ]
+            }
+          },
+          {
+            "from_name": "label",
+            "to_name": "image",
+            "type": "rectanglelabels",
+            "score": 0.4523,
+            "value": {
+              "x": 36.767,
+              "y": 19.017,
+              "width": 10.97,
+              "height": 17.713,
+              "rotation": 0,
+              "rectanglelabels": [
+                "kreuz_2"
+              ]
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "data": {
+      "image": "/data/local-files/?d=serie_15_webcam/serie_15_webcam_20261209_122722_000.jpg"
+    },
+    "predictions": [
+      {
+        "model_version": "yolo11m_1280_v2",
+        "result": [
+          {
+            "from_name": "label",
+            "to_name": "image",
+            "type": "rectanglelabels",
+            "score": 0.835,
+            "value": {
+              "x": 26.226,
+              "y": 20.417,
+              "width": 9.635,
+              "height": 17.577,
+              "rotation": 0,
+              "rectanglelabels": [
+                "herz_koenig"
+              ]
+            }
+          },
+          {
+            "from_name": "label",
+            "to_name": "image",
+            "type": "rectanglelabels",
+            "score": 0.7677,
+            "value": {
+              "x": 39.751,
+              "y": 38.698,
+              "width": 11.811,
+              "height": 16.45,
+              "rotation": 0,
+              "rectanglelabels": [
+                "karo_9"
+              ]
+            }
+          },
+          {
+            "from_name": "label",
+            "to_name": "image",
+            "type": "rectanglelabels",
+            "score": 0.7287,
+            "value": {
+              "x": 50.999,
+              "y": 41.807,
+              "width": 11.143,
+              "height": 20.872,
+              "rotation": 0,
+              "rectanglelabels": [
+                "herz_10"
+              ]
+            }
+          },
+          {
+            "from_name": "label",
+            "to_name": "image",
+            "type": "rectanglelabels",
+            "score": 0.681,
+            "value": {
+              "x": 18.769,
+              "y": 65.655,
+              "width": 10.089,
+              "height": 20.258,
+              "rotation": 0,
+              "rectanglelabels": [
+                "karo_7"
+              ]
+            }
+          },
+          {
+            "from_name": "label",
+            "to_name": "image",
+            "type": "rectanglelabels",
+            "score": 0.2971,
+            "value": {
+              "x": 42.16,
+              "y": 61.809,
+              "width": 10.706,
+              "height": 21.443,
+              "rotation": 0,
+              "rectanglelabels": [
+                "kreuz_koenig"
+              ]
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "data": {
+      "image": "/data/local-files/?d=serie_15_webcam/serie_15_webcam_20261209_122740_110.jpg"
+    },
+    "predictions": [
+      {
+        "model_version": "yolo11m_1280_v2",
+        "result": [
+          {
+            "from_name": "label",
+            "to_name": "image",
+            "type": "rectanglelabels",
+            "score": 0.742,
+            "value": {
+              "x": 31.059,
+              "y": 79.825,
+              "width": 13.17,
+              "height": 16.803,
+              "rotation": 0,
+              "rectanglelabels": [
+                "herz_dame"
+              ]
+            }
+          },
+          {
+            "from_name": "label",
+            "to_name": "image",
+            "type": "rectanglelabels",
+            "score": 0.6092,
+            "value": {
+              "x": 22.53,
+              "y": 46.725,
+              "width": 12.058,
+              "height": 15.106,
+              "rotation": 0,
+              "rectanglelabels": [
+                "kreuz_dame"
+              ]
+            }
+          },
+          {
+            "from_name": "label",
+            "to_name": "image",
+            "type": "rectanglelabels",
+            "score": 0.5075,
+            "value": {
+              "x": 45.308,
+              "y": 49.266,
+              "width": 11.864,
+              "height": 22.41,
+              "rotation": 0,
+              "rectanglelabels": [
+                "kreuz_5"
+              ]
+            }
+          },
+          {
+            "from_name": "label",
+            "to_name": "image",
+            "type": "rectanglelabels",
+            "score": 0.433,
+            "value": {
+              "x": 54.02,
+              "y": 13.338,
+              "width": 9.476,
+              "height": 19.352,
+              "rotation": 0,
+              "rectanglelabels": [
+                "pik_dame"
+              ]
+            }
+          },
+          {
+            "from_name": "label",
+            "to_name": "image",
+            "type": "rectanglelabels",
+            "score": 0.379,
+            "value": {
+              "x": 57.472,
+              "y": 47.057,
+              "width": 11.216,
+              "height": 14.399,
+              "rotation": 0,
+              "rectanglelabels": [
+                "pik_2"
+              ]
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "data": {
+      "image": "/data/local-files/?d=serie_15_webcam/serie_15_webcam_20261209_122743_072.jpg"
+    },
+    "predictions": [
+      {
+        "model_version": "yolo11m_1280_v2",
+        "result": [
+          {
+            "from_name": "label",
+            "to_name": "image",
+            "type": "rectanglelabels",
+            "score": 0.7023,
+            "value": {
+              "x": 31.096,
+              "y": 79.611,
+              "width": 13.264,
+              "height": 16.907,
+              "rotation": 0,
+              "rectanglelabels": [
+                "herz_dame"
+              ]
+            }
+          },
+          {
+            "from_name": "label",
+            "to_name": "image",
+            "type": "rectanglelabels",
+            "score": 0.6687,
+            "value": {
+              "x": 22.511,
+              "y": 45.903,
+              "width": 12.205,
+              "height": 15.545,
+              "rotation": 0,
+              "rectanglelabels": [
+                "kreuz_dame"
+              ]
+            }
+          },
+          {
+            "from_name": "label",
+            "to_name": "image",
+            "type": "rectanglelabels",
+            "score": 0.4445,
+            "value": {
+              "x": 45.13,
+              "y": 49.113,
+              "width": 12.341,
+              "height": 22.405,
+              "rotation": 0,
+              "rectanglelabels": [
+                "kreuz_5"
+              ]
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "data": {
+      "image": "/data/local-files/?d=serie_15_webcam/serie_15_webcam_20261209_122755_172.jpg"
+    },
+    "predictions": [
+      {
+        "model_version": "yolo11m_1280_v2",
+        "result": [
+          {
+            "from_name": "label",
+            "to_name": "image",
+            "type": "rectanglelabels",
+            "score": 0.928,
+            "value": {
+              "x": 26.673,
+              "y": 35.357,
+              "width": 9.655,
+              "height": 19.871,
+              "rotation": 0,
+              "rectanglelabels": [
+                "kreuz_8"
+              ]
+            }
+          },
+          {
+            "from_name": "label",
+            "to_name": "image",
+            "type": "rectanglelabels",
+            "score": 0.8934,
+            "value": {
+              "x": 18.336,
+              "y": 50.137,
+              "width": 9.368,
+              "height": 19.619,
+              "rotation": 0,
+              "rectanglelabels": [
+                "karo_5"
+              ]
+            }
+          },
+          {
+            "from_name": "label",
+            "to_name": "image",
+            "type": "rectanglelabels",
+            "score": 0.8,
+            "value": {
+              "x": 57.478,
+              "y": 19.809,
+              "width": 8.164,
+              "height": 17.964,
+              "rotation": 0,
+              "rectanglelabels": [
+                "pik_6"
+              ]
+            }
+          },
+          {
+            "from_name": "label",
+            "to_name": "image",
+            "type": "rectanglelabels",
+            "score": 0.6394,
+            "value": {
+              "x": 41.558,
+              "y": 35.342,
+              "width": 9.441,
+              "height": 19.821,
+              "rotation": 0,
+              "rectanglelabels": [
+                "herz_dame"
+              ]
+            }
+          },
+          {
+            "from_name": "label",
+            "to_name": "image",
+            "type": "rectanglelabels",
+            "score": 0.5192,
+            "value": {
+              "x": 32.937,
+              "y": 79.572,
+              "width": 12.503,
+              "height": 14.294,
+              "rotation": 0,
+              "rectanglelabels": [
+                "karo_8"
+              ]
+            }
+          },
+          {
+            "from_name": "label",
+            "to_name": "image",
+            "type": "rectanglelabels",
+            "score": 0.3014,
+            "value": {
+              "x": 32.663,
+              "y": 65.322,
+              "width": 13.263,
+              "height": 15.924,
+              "rotation": 0,
+              "rectanglelabels": [
+                "karo_8"
+              ]
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "data": {
+      "image": "/data/local-files/?d=serie_15_webcam/serie_15_webcam_20261209_122757_142.jpg"
+    },
+    "predictions": [
+      {
+        "model_version": "yolo11m_1280_v2",
+        "result": [
+          {
+            "from_name": "label",
+            "to_name": "image",
+            "type": "rectanglelabels",
+            "score": 0.9202,
+            "value": {
+              "x": 26.507,
+              "y": 35.201,
+              "width": 10.101,
+              "height": 20.133,
+              "rotation": 0,
+              "rectanglelabels": [
+                "kreuz_8"
+              ]
+            }
+          },
+          {
+            "from_name": "label",
+            "to_name": "image",
+            "type": "rectanglelabels",
+            "score": 0.901,
+            "value": {
+              "x": 18.418,
+              "y": 49.771,
+              "width": 9.413,
+              "height": 19.903,
+              "rotation": 0,
+              "rectanglelabels": [
+                "karo_5"
+              ]
+            }
+          },
+          {
+            "from_name": "label",
+            "to_name": "image",
+            "type": "rectanglelabels",
+            "score": 0.6739,
+            "value": {
+              "x": 42.41,
+              "y": 35.301,
+              "width": 8.226,
+              "height": 19.764,
+              "rotation": 0,
+              "rectanglelabels": [
+                "herz_dame"
+              ]
+            }
+          },
+          {
+            "from_name": "label",
+            "to_name": "image",
+            "type": "rectanglelabels",
+            "score": 0.6549,
+            "value": {
+              "x": 33.654,
+              "y": 18.805,
+              "width": 9.426,
+              "height": 18.216,
+              "rotation": 0,
+              "rectanglelabels": [
+                "pik_4"
+              ]
+            }
+          },
+          {
+            "from_name": "label",
+            "to_name": "image",
+            "type": "rectanglelabels",
+            "score": 0.6389,
+            "value": {
+              "x": 57.737,
+              "y": 20.542,
+              "width": 8.246,
+              "height": 17.418,
+              "rotation": 0,
+              "rectanglelabels": [
+                "pik_6"
+              ]
+            }
+          },
+          {
+            "from_name": "label",
+            "to_name": "image",
+            "type": "rectanglelabels",
+            "score": 0.5183,
+            "value": {
+              "x": 32.835,
+              "y": 79.487,
+              "width": 12.276,
+              "height": 15.018,
+              "rotation": 0,
+              "rectanglelabels": [
+                "karo_8"
+              ]
+            }
+          },
+          {
+            "from_name": "label",
+            "to_name": "image",
+            "type": "rectanglelabels",
+            "score": 0.2764,
+            "value": {
+              "x": 47.902,
+              "y": 50.347,
+              "width": 13.085,
+              "height": 20.818,
+              "rotation": 0,
+              "rectanglelabels": [
+                "karo_4"
+              ]
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "data": {
+      "image": "/data/local-files/?d=serie_15_webcam/serie_15_webcam_20261209_122811_109.jpg"
+    },
+    "predictions": [
+      {
+        "model_version": "yolo11m_1280_v2",
+        "result": [
+          {
+            "from_name": "label",
+            "to_name": "image",
+            "type": "rectanglelabels",
+            "score": 0.8368,
+            "value": {
+              "x": 46.004,
+              "y": 55.144,
+              "width": 12.374,
+              "height": 16.963,
+              "rotation": 0,
+              "rectanglelabels": [
+                "pik_9"
+              ]
+            }
+          },
+          {
+            "from_name": "label",
+            "to_name": "image",
+            "type": "rectanglelabels",
+            "score": 0.797,
+            "value": {
+              "x": 41.464,
+              "y": 41.559,
+              "width": 10.977,
+              "height": 15.447,
+              "rotation": 0,
+              "rectanglelabels": [
+                "kreuz_ass"
+              ]
+            }
+          },
+          {
+            "from_name": "label",
+            "to_name": "image",
+            "type": "rectanglelabels",
+            "score": 0.441,
+            "value": {
+              "x": 22.986,
+              "y": 44.064,
+              "width": 12.348,
+              "height": 16.091,
+              "rotation": 0,
+              "rectanglelabels": [
+                "pik_7"
+              ]
+            }
+          },
+          {
+            "from_name": "label",
+            "to_name": "image",
+            "type": "rectanglelabels",
+            "score": 0.4327,
+            "value": {
+              "x": 27.538,
+              "y": 61.912,
+              "width": 16.409,
+              "height": 20.211,
+              "rotation": 0,
+              "rectanglelabels": [
+                "pik_dame"
+              ]
+            }
+          },
+          {
+            "from_name": "label",
+            "to_name": "image",
+            "type": "rectanglelabels",
+            "score": 0.3058,
+            "value": {
+              "x": 57.491,
+              "y": 46.207,
+              "width": 11.09,
+              "height": 14.131,
+              "rotation": 0,
+              "rectanglelabels": [
+                "herz_4"
+              ]
+            }
+          },
+          {
+            "from_name": "label",
+            "to_name": "image",
+            "type": "rectanglelabels",
+            "score": 0.2805,
+            "value": {
+              "x": 35.815,
+              "y": 11.603,
+              "width": 11.423,
+              "height": 18.116,
+              "rotation": 0,
+              "rectanglelabels": [
+                "herz_7"
+              ]
+            }
+          },
+          {
+            "from_name": "label",
+            "to_name": "image",
+            "type": "rectanglelabels",
+            "score": 0.2772,
+            "value": {
+              "x": 55.397,
+              "y": 16.268,
+              "width": 8.502,
+              "height": 17.08,
+              "rotation": 0,
+              "rectanglelabels": [
+                "pik_8"
+              ]
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "data": {
+      "image": "/data/local-files/?d=serie_15_webcam/serie_15_webcam_20261209_122811_695.jpg"
+    },
+    "predictions": [
+      {
+        "model_version": "yolo11m_1280_v2",
+        "result": [
+          {
+            "from_name": "label",
+            "to_name": "image",
+            "type": "rectanglelabels",
+            "score": 0.8463,
+            "value": {
+              "x": 41.532,
+              "y": 42.111,
+              "width": 10.671,
+              "height": 14.621,
+              "rotation": 0,
+              "rectanglelabels": [
+                "kreuz_ass"
+              ]
+            }
+          },
+          {
+            "from_name": "label",
+            "to_name": "image",
+            "type": "rectanglelabels",
+            "score": 0.8371,
+            "value": {
+              "x": 46.041,
+              "y": 55.116,
+              "width": 12.279,
+              "height": 16.973,
+              "rotation": 0,
+              "rectanglelabels": [
+                "pik_9"
+              ]
+            }
+          },
+          {
+            "from_name": "label",
+            "to_name": "image",
+            "type": "rectanglelabels",
+            "score": 0.8352,
+            "value": {
+              "x": 55.254,
+              "y": 16.656,
+              "width": 8.628,
+              "height": 16.63,
+              "rotation": 0,
+              "rectanglelabels": [
+                "pik_8"
+              ]
+            }
+          },
+          {
+            "from_name": "label",
+            "to_name": "image",
+            "type": "rectanglelabels",
+            "score": 0.4739,
+            "value": {
+              "x": 23.333,
+              "y": 44.275,
+              "width": 11.958,
+              "height": 15.727,
+              "rotation": 0,
+              "rectanglelabels": [
+                "pik_7"
+              ]
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "data": {
+      "image": "/data/local-files/?d=serie_15_webcam/serie_15_webcam_20261209_122853_953.jpg"
+    },
+    "predictions": [
+      {
+        "model_version": "yolo11m_1280_v2",
+        "result": [
+          {
+            "from_name": "label",
+            "to_name": "image",
+            "type": "rectanglelabels",
+            "score": 0.9088,
+            "value": {
+              "x": 44.293,
+              "y": 62.593,
+              "width": 9.24,
+              "height": 21.094,
+              "rotation": 0,
+              "rectanglelabels": [
+                "pik_10"
+              ]
+            }
+          },
+          {
+            "from_name": "label",
+            "to_name": "image",
+            "type": "rectanglelabels",
+            "score": 0.8747,
+            "value": {
+              "x": 31.049,
+              "y": 48.856,
+              "width": 13.04,
+              "height": 22.017,
+              "rotation": 0,
+              "rectanglelabels": [
+                "kreuz_3"
+              ]
+            }
+          },
+          {
+            "from_name": "label",
+            "to_name": "image",
+            "type": "rectanglelabels",
+            "score": 0.8298,
+            "value": {
+              "x": 23.217,
+              "y": 25.19,
+              "width": 12.424,
+              "height": 21.023,
+              "rotation": 0,
+              "rectanglelabels": [
+                "pik_6"
+              ]
+            }
+          },
+          {
+            "from_name": "label",
+            "to_name": "image",
+            "type": "rectanglelabels",
+            "score": 0.7686,
+            "value": {
+              "x": 16.236,
+              "y": 45.757,
+              "width": 10.384,
+              "height": 19.089,
+              "rotation": 0,
+              "rectanglelabels": [
+                "kreuz_10"
+              ]
+            }
+          },
+          {
+            "from_name": "label",
+            "to_name": "image",
+            "type": "rectanglelabels",
+            "score": 0.6587,
+            "value": {
+              "x": 23.702,
+              "y": 62.19,
+              "width": 8.79,
+              "height": 21.314,
+              "rotation": 0,
+              "rectanglelabels": [
+                "herz_7"
+              ]
+            }
+          },
+          {
+            "from_name": "label",
+            "to_name": "image",
+            "type": "rectanglelabels",
+            "score": 0.6501,
+            "value": {
+              "x": 33.4,
+              "y": 72.987,
+              "width": 13.272,
+              "height": 25.106,
+              "rotation": 0,
+              "rectanglelabels": [
+                "pik_5"
+              ]
+            }
+          },
+          {
+            "from_name": "label",
+            "to_name": "image",
+            "type": "rectanglelabels",
+            "score": 0.5774,
+            "value": {
+              "x": 34.936,
+              "y": 33.832,
+              "width": 12.654,
+              "height": 19.607,
+              "rotation": 0,
+              "rectanglelabels": [
+                "kreuz_6"
+              ]
+            }
+          },
+          {
+            "from_name": "label",
+            "to_name": "image",
+            "type": "rectanglelabels",
+            "score": 0.4571,
+            "value": {
+              "x": 52.865,
+              "y": 41.828,
+              "width": 10.475,
+              "height": 15.69,
+              "rotation": 0,
+              "rectanglelabels": [
+                "herz_2"
+              ]
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "data": {
+      "image": "/data/local-files/?d=serie_15_webcam/serie_15_webcam_20261209_122913_044.jpg"
+    },
+    "predictions": [
+      {
+        "model_version": "yolo11m_1280_v2",
+        "result": [
+          {
+            "from_name": "label",
+            "to_name": "image",
+            "type": "rectanglelabels",
+            "score": 0.7699,
+            "value": {
+              "x": 46.034,
+              "y": 54.251,
+              "width": 9.709,
+              "height": 21.102,
+              "rotation": 0,
+              "rectanglelabels": [
+                "karo_2"
+              ]
+            }
+          },
+          {
+            "from_name": "label",
+            "to_name": "image",
+            "type": "rectanglelabels",
+            "score": 0.7329,
+            "value": {
+              "x": 21.344,
+              "y": 38.979,
+              "width": 12.991,
+              "height": 21.685,
+              "rotation": 0,
+              "rectanglelabels": [
+                "herz_9"
+              ]
+            }
+          },
+          {
+            "from_name": "label",
+            "to_name": "image",
+            "type": "rectanglelabels",
+            "score": 0.7191,
+            "value": {
+              "x": 22.951,
+              "y": 67.657,
+              "width": 10.698,
+              "height": 23.577,
+              "rotation": 0,
+              "rectanglelabels": [
+                "pik_ass"
+              ]
+            }
+          },
+          {
+            "from_name": "label",
+            "to_name": "image",
+            "type": "rectanglelabels",
+            "score": 0.6447,
+            "value": {
+              "x": 51.552,
+              "y": 35.476,
+              "width": 9.704,
+              "height": 20.305,
+              "rotation": 0,
+              "rectanglelabels": [
+                "herz_6"
+              ]
+            }
+          },
+          {
+            "from_name": "label",
+            "to_name": "image",
+            "type": "rectanglelabels",
+            "score": 0.4448,
+            "value": {
+              "x": 32.828,
+              "y": 40.001,
+              "width": 12.732,
+              "height": 19.427,
+              "rotation": 0,
+              "rectanglelabels": [
+                "karo_bube"
+              ]
+            }
+          },
+          {
+            "from_name": "label",
+            "to_name": "image",
+            "type": "rectanglelabels",
+            "score": 0.3836,
+            "value": {
+              "x": 40.835,
+              "y": 80.96,
+              "width": 12.433,
+              "height": 19.04,
+              "rotation": 0,
+              "rectanglelabels": [
+                "herz_3"
+              ]
+            }
+          },
+          {
+            "from_name": "label",
+            "to_name": "image",
+            "type": "rectanglelabels",
+            "score": 0.3383,
+            "value": {
+              "x": 50.033,
+              "y": 61.125,
+              "width": 7.27,
+              "height": 13.037,
+              "rotation": 0,
+              "rectanglelabels": [
+                "karo_2"
+              ]
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "data": {
+      "image": "/data/local-files/?d=serie_15_webcam/serie_15_webcam_20261209_122916_267.jpg"
+    },
+    "predictions": [
+      {
+        "model_version": "yolo11m_1280_v2",
+        "result": [
+          {
+            "from_name": "label",
+            "to_name": "image",
+            "type": "rectanglelabels",
+            "score": 0.7859,
+            "value": {
+              "x": 45.9,
+              "y": 54.487,
+              "width": 9.571,
+              "height": 20.889,
+              "rotation": 0,
+              "rectanglelabels": [
+                "karo_2"
+              ]
+            }
+          },
+          {
+            "from_name": "label",
+            "to_name": "image",
+            "type": "rectanglelabels",
+            "score": 0.725,
+            "value": {
+              "x": 51.633,
+              "y": 35.651,
+              "width": 9.545,
+              "height": 19.85,
+              "rotation": 0,
+              "rectanglelabels": [
+                "herz_6"
+              ]
+            }
+          },
+          {
+            "from_name": "label",
+            "to_name": "image",
+            "type": "rectanglelabels",
+            "score": 0.6433,
+            "value": {
+              "x": 39.904,
+              "y": 77.713,
+              "width": 11.788,
+              "height": 18.137,
+              "rotation": 0,
+              "rectanglelabels": [
+                "herz_3"
+              ]
+            }
+          },
+          {
+            "from_name": "label",
+            "to_name": "image",
+            "type": "rectanglelabels",
+            "score": 0.6255,
+            "value": {
+              "x": 22.858,
+              "y": 68.034,
+              "width": 10.635,
+              "height": 23.559,
+              "rotation": 0,
+              "rectanglelabels": [
+                "pik_ass"
+              ]
+            }
+          },
+          {
+            "from_name": "label",
+            "to_name": "image",
+            "type": "rectanglelabels",
+            "score": 0.5458,
+            "value": {
+              "x": 49.82,
+              "y": 59.747,
+              "width": 7.636,
+              "height": 14.734,
+              "rotation": 0,
+              "rectanglelabels": [
+                "karo_2"
+              ]
+            }
+          },
+          {
+            "from_name": "label",
+            "to_name": "image",
+            "type": "rectanglelabels",
+            "score": 0.4883,
+            "value": {
+              "x": 21.332,
+              "y": 39.132,
+              "width": 12.983,
+              "height": 21.508,
+              "rotation": 0,
+              "rectanglelabels": [
+                "herz_9"
+              ]
+            }
+          },
+          {
+            "from_name": "label",
+            "to_name": "image",
+            "type": "rectanglelabels",
+            "score": 0.4174,
+            "value": {
+              "x": 32.851,
+              "y": 40.294,
+              "width": 12.497,
+              "height": 19.059,
+              "rotation": 0,
+              "rectanglelabels": [
+                "karo_bube"
+              ]
+            }
+          },
+          {
+            "from_name": "label",
+            "to_name": "image",
+            "type": "rectanglelabels",
+            "score": 0.3842,
+            "value": {
+              "x": 33.223,
+              "y": 34.105,
+              "width": 11.419,
+              "height": 19.073,
+              "rotation": 0,
+              "rectanglelabels": [
+                "karo_bube"
+              ]
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "data": {
+      "image": "/data/local-files/?d=serie_15_webcam/serie_15_webcam_20261209_122929_572.jpg"
+    },
+    "predictions": [
+      {
+        "model_version": "yolo11m_1280_v2",
+        "result": [
+          {
+            "from_name": "label",
+            "to_name": "image",
+            "type": "rectanglelabels",
+            "score": 0.959,
+            "value": {
+              "x": 35.052,
+              "y": 62.925,
+              "width": 9.121,
+              "height": 22.059,
+              "rotation": 0,
+              "rectanglelabels": [
+                "karo_10"
+              ]
+            }
+          },
+          {
+            "from_name": "label",
+            "to_name": "image",
+            "type": "rectanglelabels",
+            "score": 0.9023,
+            "value": {
+              "x": 38.844,
+              "y": 46.761,
+              "width": 9.864,
+              "height": 21.722,
+              "rotation": 0,
+              "rectanglelabels": [
+                "pik_dame"
+              ]
+            }
+          },
+          {
+            "from_name": "label",
+            "to_name": "image",
+            "type": "rectanglelabels",
+            "score": 0.8699,
+            "value": {
+              "x": 22.571,
+              "y": 64.135,
+              "width": 11.148,
+              "height": 22.364,
+              "rotation": 0,
+              "rectanglelabels": [
+                "karo_3"
+              ]
+            }
+          },
+          {
+            "from_name": "label",
+            "to_name": "image",
+            "type": "rectanglelabels",
+            "score": 0.8618,
+            "value": {
+              "x": 48.393,
+              "y": 68.667,
+              "width": 12.252,
+              "height": 23.148,
+              "rotation": 0,
+              "rectanglelabels": [
+                "kreuz_9"
+              ]
+            }
+          },
+          {
+            "from_name": "label",
+            "to_name": "image",
+            "type": "rectanglelabels",
+            "score": 0.8212,
+            "value": {
+              "x": 50.222,
+              "y": 44.964,
+              "width": 12.925,
+              "height": 21.501,
+              "rotation": 0,
+              "rectanglelabels": [
+                "karo_6"
+              ]
+            }
+          },
+          {
+            "from_name": "label",
+            "to_name": "image",
+            "type": "rectanglelabels",
+            "score": 0.7908,
+            "value": {
+              "x": 14.324,
+              "y": 45.346,
+              "width": 12.804,
+              "height": 22.698,
+              "rotation": 0,
+              "rectanglelabels": [
+                "kreuz_7"
+              ]
+            }
+          },
+          {
+            "from_name": "label",
+            "to_name": "image",
+            "type": "rectanglelabels",
+            "score": 0.3767,
+            "value": {
+              "x": 25.316,
+              "y": 31.95,
+              "width": 13.714,
+              "height": 19.102,
+              "rotation": 0,
+              "rectanglelabels": [
+                "pik_3"
+              ]
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "data": {
+      "image": "/data/local-files/?d=serie_15_webcam/serie_15_webcam_20261209_122931_358.jpg"
+    },
+    "predictions": [
+      {
+        "model_version": "yolo11m_1280_v2",
+        "result": [
+          {
+            "from_name": "label",
+            "to_name": "image",
+            "type": "rectanglelabels",
+            "score": 0.9588,
+            "value": {
+              "x": 35.039,
+              "y": 63.258,
+              "width": 9.179,
+              "height": 21.665,
+              "rotation": 0,
+              "rectanglelabels": [
+                "karo_10"
+              ]
+            }
+          },
+          {
+            "from_name": "label",
+            "to_name": "image",
+            "type": "rectanglelabels",
+            "score": 0.9051,
+            "value": {
+              "x": 38.895,
+              "y": 47.094,
+              "width": 9.76,
+              "height": 21.313,
+              "rotation": 0,
+              "rectanglelabels": [
+                "pik_dame"
+              ]
+            }
+          },
+          {
+            "from_name": "label",
+            "to_name": "image",
+            "type": "rectanglelabels",
+            "score": 0.874,
+            "value": {
+              "x": 22.251,
+              "y": 63.768,
+              "width": 11.562,
+              "height": 22.787,
+              "rotation": 0,
+              "rectanglelabels": [
+                "karo_3"
+              ]
+            }
+          },
+          {
+            "from_name": "label",
+            "to_name": "image",
+            "type": "rectanglelabels",
+            "score": 0.8695,
+            "value": {
+              "x": 48.43,
+              "y": 68.668,
+              "width": 12.218,
+              "height": 23.322,
+              "rotation": 0,
+              "rectanglelabels": [
+                "kreuz_9"
+              ]
+            }
+          },
+          {
+            "from_name": "label",
+            "to_name": "image",
+            "type": "rectanglelabels",
+            "score": 0.8237,
+            "value": {
+              "x": 50.255,
+              "y": 45.757,
+              "width": 12.787,
+              "height": 20.822,
+              "rotation": 0,
+              "rectanglelabels": [
+                "karo_6"
+              ]
+            }
+          },
+          {
+            "from_name": "label",
+            "to_name": "image",
+            "type": "rectanglelabels",
+            "score": 0.7704,
+            "value": {
+              "x": 14.205,
+              "y": 45.683,
+              "width": 12.622,
+              "height": 22.585,
+              "rotation": 0,
+              "rectanglelabels": [
+                "kreuz_7"
+              ]
+            }
+          }
+        ]
+      }
+    ]
+  }
+]
