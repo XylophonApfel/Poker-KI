@@ -78,6 +78,8 @@ python src/app/main.py --opponents 3
 | :--- | :--- |
 | **`[1]` / `[2]` / `[3]`** | Inferenz-Auflösung umschalten (`640 px` schnell auf CPU / `960 px` / `1280 px` maximale Schärfe) |
 | **`[Leertaste]`** | 1280-px-Hochauflösungs-Snapshot einfrieren bzw. wieder fortsetzen |
+| **`[M]`** *(oder Dropdown)* | **KI-Modell live wechseln** (z. B. `V1 YOLOv8n` ↔ `Final YOLO11m` für den Marktplatz-Vergleich) |
+| **`[F]`** | Vollbildmodus umschalten |
 | **`[Z]`** | **Zonen-Modus** an/aus (Standard: AN → obere Bildhälfte = immer Board, untere = Spieler) |
 | **`[W]`** | Zwischen angeschlossenen Webcams wechseln (z. B. USB-Webcam ↔ interne/virtuelle Kamera) |
 | **`[B]`** | Lokale Bilddatei (JPG/PNG) über Dateidialog laden und analysieren |

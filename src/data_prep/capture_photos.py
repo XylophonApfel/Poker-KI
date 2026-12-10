@@ -197,6 +197,10 @@ def main() -> None:
             cv2.imshow(WINDOW, preview)
             key = cv2.waitKey(1) & 0xFF
 
+            # Pruefen, ob das Fenster ueber das [X]-Kreuz geschlossen wurde
+            if cv2.getWindowProperty(WINDOW, cv2.WND_PROP_VISIBLE) < 1:
+                break
+
             if key in (ord("q"), 27):
                 break
             elif key in (ord(" "), ord("s")):

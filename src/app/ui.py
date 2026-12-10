@@ -19,27 +19,27 @@ from perspective import PerspectiveCalibrator
 from poker_logic import RANK_PRETTY
 
 # Layout-Konstanten (Kamerabild bleibt 100 % frei!)
-HEADER_H = 62
-FOOTER_H = 30
-SIDEBAR_W = 284
+HEADER_H = 68
+FOOTER_H = 36
+SIDEBAR_W = 336
 ZONE_SPLIT_RATIO = 0.48  # Trennlinie im Zonen-Modus: obere 48 % = Board, untere 52 % = Spieler
 
-# Moderne Dark-Slate-Farbpalette (RGB / RGBA fuer Pillow)
+# Moderne Dark-Slate-Farbpalette (hoher Kontrast fuer gestochen scharfe Lesbarkeit)
 C_BG_BAR = (15, 19, 27)
 C_BG_SIDE = (18, 23, 33)
-C_CARD_BG = (24, 30, 43, 255)
-C_BORDER = (41, 50, 68)
-C_BORDER_HI = (71, 85, 105)
-C_CHIP_BG = (30, 38, 52, 255)
-C_BTN_BG = (30, 38, 52, 255)
-C_BTN_HOVER = (42, 53, 72, 255)
-C_GLASS = (15, 19, 27, 224)
-C_GLASS_SOFT = (15, 19, 27, 180)
-C_TRACK_BG = (42, 51, 68, 255)
+C_CARD_BG = (26, 33, 47, 255)
+C_BORDER = (48, 59, 80)
+C_BORDER_HI = (82, 98, 126)
+C_CHIP_BG = (32, 41, 56, 255)
+C_BTN_BG = (32, 41, 56, 255)
+C_BTN_HOVER = (46, 58, 80, 255)
+C_GLASS = (15, 19, 27, 232)
+C_GLASS_SOFT = (15, 19, 27, 195)
+C_TRACK_BG = (48, 59, 80, 255)
 
-C_TEXT = (241, 245, 249, 255)
-C_MUTED = (148, 163, 184, 255)
-C_DIM = (100, 116, 139, 255)
+C_TEXT = (248, 250, 252, 255)
+C_MUTED = (203, 213, 225, 255)   # Deutlich heller fuer klare Lesbarkeit
+C_DIM = (148, 163, 184, 255)     # Gut lesbare Abschnitts-Ueberschriften
 C_GREEN = (34, 197, 94)        # Hohe Gewinnchance (>= 55 %) / Favorit
 C_AMBER = (245, 158, 11)       # Mittlere Gewinnchance (35-54 %) / weitere Spieler
 C_RED = (244, 63, 94)          # Niedrige Gewinnchance (< 35 %) / rote Karten (Herz/Karo)
@@ -52,29 +52,30 @@ C_GRAY = (148, 163, 184)       # Unvollstaendige Gruppe
 SUIT_SYMBOL = {"herz": "♥", "karo": "♦", "pik": "♠", "kreuz": "♣"}
 
 
-def _load_font(bold: bool, size: int) -> ImageFont.FreeTypeFont | ImageFont.ImageFont:
-    """Laedt Windows Segoe UI (mit Umlauten & Kartensymbolen) mit sicherem Fallback."""
-    candidates = (
-        ["C:/Windows/Fonts/segoeuib.ttf", "C:/Windows/Fonts/arialbd.ttf"]
-        if bold
-        else ["C:/Windows/Fonts/segoeui.ttf", "C:/Windows/Fonts/arial.ttf"]
-    )
+def _load_font(weight: str, size: int) -> ImageFont.FreeTypeFont | ImageFont.ImageFont:
+    """Laedt Windows Segoe UI (Bold/Semibold/Regular) fuer maximale Schaerfe & Umlaute."""
+    if weight == "bold":
+        candidates = ["C:/Windows/Fonts/segoeuib.ttf", "C:/Windows/Fonts/arialbd.ttf"]
+    elif weight == "semibold":
+        candidates = ["C:/Windows/Fonts/seguisb.ttf", "C:/Windows/Fonts/segoeuib.ttf", "C:/Windows/Fonts/arialbd.ttf"]
+    else:
+        candidates = ["C:/Windows/Fonts/segoeui.ttf", "C:/Windows/Fonts/arial.ttf"]
     for path in candidates:
         if Path(path).exists():
             return ImageFont.truetype(path, size)
     return ImageFont.load_default()
 
 
-# Schriftarten einmalig laden
-FONT_TITLE = _load_font(True, 18)
-FONT_PHASE = _load_font(True, 13)
-FONT_SECTION = _load_font(True, 11)
-FONT_GROUP = _load_font(True, 14)
-FONT_CARD = _load_font(True, 13)
-FONT_BTN = _load_font(True, 12)
-FONT_LABEL = _load_font(False, 12)
-FONT_VAL = _load_font(True, 12)
-FONT_SMALL = _load_font(False, 11)
+# Groessere, kraeftigere Schriftarten (Semibold/Bold) gegen Verschwimmen bei Skalierung
+FONT_TITLE = _load_font("bold", 21)
+FONT_PHASE = _load_font("bold", 15)
+FONT_SECTION = _load_font("bold", 13)
+FONT_GROUP = _load_font("bold", 16)
+FONT_CARD = _load_font("bold", 15)
+FONT_BTN = _load_font("semibold", 14)
+FONT_LABEL = _load_font("semibold", 14)
+FONT_VAL = _load_font("bold", 14)
+FONT_SMALL = _load_font("semibold", 13)
 
 
 @dataclass
@@ -92,20 +93,35 @@ class SliderSpec:
 
 @dataclass
 class UIInteraction:
-    """Verwaltet Maus-Interaktionen (Slider-Ziehen, Button-Klicks, Hover-Effekte)."""
+    """Verwaltet Maus-Interaktionen (Dropdown, Slider-Ziehen, Button-Klicks, Hover-Effekte)."""
     sliders: list[SliderSpec] = field(default_factory=list)
     buttons: list[tuple[str, tuple[int, int, int, int]]] = field(default_factory=list)
+    dropdown_open: bool = False
+    dropdown_rect: tuple[int, int, int, int] | None = None
+    dropdown_items: list[tuple[int, tuple[int, int, int, int]]] = field(default_factory=list)
     active_slider: SliderSpec | None = None
     hover_id: str | None = None
     pending_actions: list[str] = field(default_factory=list)
+    cam_x0: int = 0
+    cam_y0: int = HEADER_H
     cam_w: int = 1280
     cam_h: int = 720
+    orig_w: int = 1280
+    orig_h: int = 720
 
-    def reset_hitboxes(self, cam_w: int, cam_h: int) -> None:
+    def reset_hitboxes(
+        self, cam_x0: int, cam_y0: int, cam_w: int, cam_h: int, orig_w: int, orig_h: int
+    ) -> None:
         self.sliders.clear()
         self.buttons.clear()
+        self.dropdown_rect = None
+        self.dropdown_items.clear()
+        self.cam_x0 = cam_x0
+        self.cam_y0 = cam_y0
         self.cam_w = cam_w
         self.cam_h = cam_h
+        self.orig_w = orig_w
+        self.orig_h = orig_h
 
     def _apply_slider(self, spec: SliderSpec, mx: int, state: dict) -> None:
         ratio = (mx - spec.x1) / max(1, (spec.x2 - spec.x1))
@@ -114,25 +130,51 @@ class UIInteraction:
         state[spec.key] = int(round(val)) if spec.is_int else round(val, 2)
 
     def handle_mouse(self, event: int, x: int, y: int, state: dict, calibrator: PerspectiveCalibrator) -> None:
-        """OpenCV-Maus-Callback fuer Slider, Buttons und 4-Eck-Kalibrierung."""
-        # 1) Kalibrierungsklicks direkt im Kamerabereich abfangen
+        """OpenCV-Maus-Callback fuer Dropdown, Slider, Buttons und 4-Eck-Kalibrierung."""
+        # 0) Wenn das Modell-Dropdown offen ist, hat es oberste Prioritaet (keine Durchklicks!)
+        if self.dropdown_open:
+            if event == cv2.EVENT_MOUSEMOVE:
+                hovered = None
+                for idx, (ix1, iy1, ix2, iy2) in self.dropdown_items:
+                    if ix1 <= x <= ix2 and iy1 <= y <= iy2:
+                        hovered = f"model_item_{idx}"
+                        break
+                self.hover_id = hovered
+                return
+            if event == cv2.EVENT_LBUTTONDOWN:
+                for idx, (ix1, iy1, ix2, iy2) in self.dropdown_items:
+                    if ix1 <= x <= ix2 and iy1 <= y <= iy2:
+                        self.pending_actions.append(f"select_model:{idx}")
+                        break
+                self.dropdown_open = False
+                self.hover_id = None
+                return
+            return
+
+        # 1) Kalibrierungsklicks direkt im Kamerabereich abfangen (exakt auf Originalbild umgerechnet)
         if event == cv2.EVENT_LBUTTONDOWN and calibrator.calibrating:
-            if 0 <= x < self.cam_w and HEADER_H <= y < HEADER_H + self.cam_h:
-                if calibrator.add_point(x, y - HEADER_H):
+            if self.cam_x0 <= x < self.cam_x0 + self.cam_w and self.cam_y0 <= y < self.cam_y0 + self.cam_h:
+                ox = int(round((x - self.cam_x0) * self.orig_w / max(1, self.cam_w)))
+                oy = int(round((y - self.cam_y0) * self.orig_h / max(1, self.cam_h)))
+                if calibrator.add_point(ox, oy):
                     print("Perspektivkalibrierung abgeschlossen (Vogelperspektive aktiv).")
                 return
 
-        # 2) Aktiven Slider ziehen
+        # 2) Aktiven Slider ziehen / Hover aktualisieren
         if event == cv2.EVENT_MOUSEMOVE:
             if self.active_slider is not None:
                 self._apply_slider(self.active_slider, x, state)
                 return
-            # Hover-Status fuer Buttons aktualisieren
             hovered = None
-            for act_id, (bx1, by1, bx2, by2) in self.buttons:
-                if bx1 <= x <= bx2 and by1 <= y <= by2:
-                    hovered = act_id
-                    break
+            if self.dropdown_rect is not None:
+                dx1, dy1, dx2, dy2 = self.dropdown_rect
+                if dx1 <= x <= dx2 and dy1 <= y <= dy2:
+                    hovered = "model_dropdown"
+            if hovered is None:
+                for act_id, (bx1, by1, bx2, by2) in self.buttons:
+                    if bx1 <= x <= bx2 and by1 <= y <= by2:
+                        hovered = act_id
+                        break
             self.hover_id = hovered
             return
 
@@ -141,14 +183,21 @@ class UIInteraction:
             return
 
         if event == cv2.EVENT_LBUTTONDOWN:
-            # Zuerst Slider pruefen (mit grosszuegiger Klickflaeche oben/unten)
+            # Dropdown-Button pruefen
+            if self.dropdown_rect is not None:
+                dx1, dy1, dx2, dy2 = self.dropdown_rect
+                if dx1 <= x <= dx2 and dy1 <= y <= dy2:
+                    self.dropdown_open = True
+                    return
+
+            # Slider pruefen (mit grosszuegiger Klickflaeche oben/unten)
             for spec in self.sliders:
                 if spec.x1 - 8 <= x <= spec.x2 + 8 and spec.y1 - 10 <= y <= spec.y2 + 10:
                     self.active_slider = spec
                     self._apply_slider(spec, x, state)
                     return
 
-            # Danach Buttons pruefen
+            # Buttons pruefen
             for act_id, (bx1, by1, bx2, by2) in self.buttons:
                 if bx1 <= x <= bx2 and by1 <= y <= by2:
                     self.pending_actions.append(act_id)
@@ -280,7 +329,7 @@ def _draw_button(
     else:
         bg = C_BTN_HOVER if is_hover else C_BTN_BG
         border = (*(C_BORDER_HI if is_hover else C_BORDER), 255)
-        fg = C_TEXT if is_hover else C_MUTED
+        fg = C_TEXT
 
     draw.rounded_rectangle(rect, radius=7, fill=bg, outline=border, width=1)
     tw, th = _text_size(draw, label, FONT_BTN)
@@ -310,8 +359,8 @@ def _draw_slider(
     vw, _ = _text_size(draw, value_str, FONT_VAL)
     draw.text((x + width - vw, y), value_str, font=FONT_VAL, fill=C_TEXT)
 
-    ty = y + 23
-    track_h = 6
+    ty = y + 25
+    track_h = 7
     draw.rounded_rectangle((x, ty, x + width, ty + track_h), radius=3, fill=C_TRACK_BG)
 
     ratio = max(0.0, min(1.0, (value - vmin) / max(1e-6, vmax - vmin)))
@@ -320,14 +369,58 @@ def _draw_slider(
         draw.rounded_rectangle((x, ty, fill_x, ty + track_h), radius=3, fill=(*accent, 255))
 
     # Moderner runder Slider-Knopf mit hellem Kern
-    r = 8
+    r = 9
     cy = ty + track_h // 2
-    draw.ellipse((fill_x - r, cy - r, fill_x + r, cy + r), fill=(*accent, 255), outline=(241, 245, 249, 255), width=2)
+    draw.ellipse((fill_x - r, cy - r, fill_x + r, cy + r), fill=(*accent, 255), outline=(248, 250, 252, 255), width=2)
 
     if ui is not None:
         ui.sliders.append(SliderSpec(key=key, x1=x, y1=ty, x2=x + width, y2=ty + track_h, vmin=vmin, vmax=vmax, is_int=is_int))
 
     return y + 44
+
+
+def _draw_dropdown_menu(
+    draw: ImageDraw.ImageDraw,
+    ui: UIInteraction,
+    x: int,
+    y: int,
+    w: int,
+    models: list[dict],
+    active_idx: int,
+) -> None:
+    """Zeichnet das geoeffnete Modell-Auswahlmenue ueber den anderen Sidebar-Elementen."""
+    item_h = 46
+    menu_h = len(models) * item_h + 8
+    # Leichter Schatten fuer Tiefenwirkung
+    draw.rounded_rectangle((x + 4, y + 5, x + w + 4, y + menu_h + 5), radius=9, fill=(5, 7, 11, 185))
+    draw.rounded_rectangle((x, y, x + w, y + menu_h), radius=9, fill=(20, 26, 38, 250), outline=(*C_BORDER_HI, 255), width=2)
+
+    iy = y + 4
+    for idx, m in enumerate(models):
+        rect = (x + 4, iy, x + w - 4, iy + item_h - 2)
+        is_active = idx == active_idx
+        is_hover = ui.hover_id == f"model_item_{idx}"
+        if is_active:
+            bg = (29, 54, 98, 255)
+            border = (*C_BLUE, 255)
+        elif is_hover:
+            bg = C_BTN_HOVER
+            border = (*C_BORDER_HI, 255)
+        else:
+            bg = (24, 31, 45, 255)
+            border = None
+        draw.rounded_rectangle(rect, radius=6, fill=bg, outline=border, width=1 if border else 0)
+
+        dot_col = C_GREEN if m.get("filename") == "best.pt" else (C_BLUE if is_active else C_GRAY)
+        draw.ellipse((x + 13, iy + 11, x + 21, iy + 19), fill=(*dot_col[:3], 255))
+        draw.text((x + 28, iy + 5), m["label"], font=FONT_VAL, fill=C_TEXT)
+        sub = m.get("subtitle", m.get("filename", ""))
+        if len(sub) > 42:
+            sub = sub[:41] + "…"
+        draw.text((x + 28, iy + 24), sub, font=_load_font("regular", 11), fill=C_MUTED)
+
+        ui.dropdown_items.append((idx, rect))
+        iy += item_h
 
 
 def _draw_sidebar(
@@ -339,16 +432,49 @@ def _draw_sidebar(
     state: dict,
     game: dict,
     calibrator: PerspectiveCalibrator | None,
+    models: list[dict] | None = None,
+    active_model_idx: int = 0,
 ) -> None:
-    """Zeichnet die moderne rechte Steuerungs-Sidebar (Regler, Modus, Aktionen, Karten)."""
-    pad = 16
+    """Zeichnet die moderne rechte Steuerungs-Sidebar (Modell-Dropdown, Regler, Modi, Aktionen)."""
+    pad = 18
     x = sx + pad
     w = SIDEBAR_W - 2 * pad
-    y = sy + 14
+    y = sy + 12
+    dropdown_anchor: tuple[int, int] | None = None
+
+    # --- Abschnitt 0: KI-Modell-Auswahl (Dropdown fuer Marktplatz-Vergleich) ---
+    if models:
+        draw.text((x, y), "KI-MODELL (VERGLEICH)", font=FONT_SECTION, fill=C_DIM)
+        y += 20
+        cur_m = models[max(0, min(active_model_idx, len(models) - 1))]
+        dd_rect = (x, y, x + w, y + 36)
+        is_open = ui is not None and ui.dropdown_open
+        is_hover = ui is not None and ui.hover_id == "model_dropdown"
+        dd_bg = C_BTN_HOVER if (is_open or is_hover) else C_CARD_BG
+        dd_border = (*C_BLUE, 255) if is_open else (*(C_BORDER_HI if is_hover else C_BORDER), 255)
+        draw.rounded_rectangle(dd_rect, radius=7, fill=dd_bg, outline=dd_border, width=2 if is_open else 1)
+
+        # Farbpunkt (Gruen fuer Finalmodell, Amber fuer fruehere Vergleichsmodelle)
+        dot_col = C_GREEN if cur_m.get("filename") == "best.pt" else C_AMBER
+        draw.ellipse((x + 11, y + 14, x + 19, y + 22), fill=(*dot_col, 255))
+        lbl = cur_m["label"]
+        if len(lbl) > 25:
+            lbl = lbl[:24] + "…"
+        draw.text((x + 26, y + 9), lbl, font=FONT_VAL, fill=C_TEXT)
+        arrow = "▲" if is_open else "▼"
+        aw, _ = _text_size(draw, arrow, FONT_SMALL)
+        draw.text((x + w - aw - 11, y + 10), arrow, font=FONT_SMALL, fill=C_MUTED)
+
+        if ui is not None:
+            ui.dropdown_rect = dd_rect
+        dropdown_anchor = (x, y + 40)
+        y += 42
+        draw.line([(x, y + 2), (x + w, y + 2)], fill=(*C_BORDER, 255), width=1)
+        y += 12
 
     # --- Abschnitt 1: Schieberegler ---
     draw.text((x, y), "ERKENNUNG & GRUPPIERUNG", font=FONT_SECTION, fill=C_DIM)
-    y += 20
+    y += 21
 
     y = _draw_slider(
         draw, ui, x, y, w,
@@ -382,35 +508,35 @@ def _draw_sidebar(
 
     # --- Abschnitt 2: Aufloesung & Modi ---
     draw.text((x, y), "AUFLÖSUNG & MODUS", font=FONT_SECTION, fill=C_DIM)
-    y += 19
+    y += 22
 
     # 3er Segmented Control: 640 / 960 / 1280
-    gap = 6
+    gap = 7
     bw3 = (w - 2 * gap) // 3
     for idx, res in enumerate((640, 960, 1280)):
         bx = x + idx * (bw3 + gap)
-        _draw_button(draw, ui, f"res_{res}", (bx, y, bx + bw3, y + 28), f"{res}px", active=(state["imgsz"] == res), accent=C_BLUE)
-    y += 36
+        _draw_button(draw, ui, f"res_{res}", (bx, y, bx + bw3, y + 32), f"{res}px", active=(state["imgsz"] == res), accent=C_BLUE)
+    y += 40
 
     # Zonen-Modus + Agnostic-NMS
     bw2 = (w - gap) // 2
-    _draw_button(draw, ui, "toggle_zone", (x, y, x + bw2, y + 28),
+    _draw_button(draw, ui, "toggle_zone", (x, y, x + bw2, y + 32),
                  f"Zonen: {'AN' if state.get('zone_mode') else 'AUS'}",
                  active=bool(state.get("zone_mode")), accent=C_SKY)
-    _draw_button(draw, ui, "toggle_agnostic", (x + bw2 + gap, y, x + w, y + 28),
+    _draw_button(draw, ui, "toggle_agnostic", (x + bw2 + gap, y, x + w, y + 32),
                  f"Agnostic: {'AN' if state['agnostic_nms'] else 'AUS'}",
                  active=bool(state["agnostic_nms"]), accent=C_INDIGO)
-    y += 35
+    y += 40
 
     # Solo-Gegner Stepper
-    draw.rounded_rectangle((x, y, x + w, y + 30), radius=7, fill=C_CARD_BG, outline=(*C_BORDER, 255), width=1)
-    draw.text((x + 10, y + 7), "Gegner (Solo):", font=FONT_LABEL, fill=C_MUTED)
-    _draw_button(draw, ui, "opp_minus", (x + w - 84, y + 3, x + w - 58, y + 27), "-")
+    draw.rounded_rectangle((x, y, x + w, y + 34), radius=7, fill=C_CARD_BG, outline=(*C_BORDER, 255), width=1)
+    draw.text((x + 12, y + 7), "Gegner (Solo):", font=FONT_LABEL, fill=C_TEXT)
+    _draw_button(draw, ui, "opp_minus", (x + w - 92, y + 4, x + w - 62, y + 30), "-")
     opp_txt = str(state["opponents"])
     ow, _ = _text_size(draw, opp_txt, FONT_VAL)
-    draw.text((x + w - 45 - ow // 2, y + 7), opp_txt, font=FONT_VAL, fill=C_TEXT)
-    _draw_button(draw, ui, "opp_plus", (x + w - 30, y + 3, x + w - 4, y + 27), "+")
-    y += 40
+    draw.text((x + w - 48 - ow // 2, y + 7), opp_txt, font=FONT_VAL, fill=C_TEXT)
+    _draw_button(draw, ui, "opp_plus", (x + w - 34, y + 4, x + w - 4, y + 30), "+")
+    y += 44
 
     # Trennlinie
     draw.line([(x, y), (x + w, y)], fill=(*C_BORDER, 255), width=1)
@@ -418,49 +544,53 @@ def _draw_sidebar(
 
     # --- Abschnitt 3: Aktionen ---
     draw.text((x, y), "AKTIONEN", font=FONT_SECTION, fill=C_DIM)
-    y += 19
+    y += 22
 
-    _draw_button(draw, ui, "scan", (x, y, x + w, y + 32), "1280px Scan / Pause [Space]", primary=True, accent=C_BLUE)
-    y += 39
+    _draw_button(draw, ui, "scan", (x, y, x + w, y + 36), "1280px Scan / Pause [Space]", primary=True, accent=C_BLUE)
+    y += 44
 
-    _draw_button(draw, ui, "load_img", (x, y, x + bw2, y + 28), "Bild laden [B]")
-    _draw_button(draw, ui, "live_cam", (x + bw2 + gap, y, x + w, y + 28), "Live-Kamera [C]")
-    y += 34
+    _draw_button(draw, ui, "load_img", (x, y, x + bw2, y + 32), "Bild laden [B]")
+    _draw_button(draw, ui, "live_cam", (x + bw2 + gap, y, x + w, y + 32), "Live-Kamera [C]")
+    y += 38
 
-    _draw_button(draw, ui, "switch_cam", (x, y, x + bw2, y + 28), "Webcam [W]")
+    _draw_button(draw, ui, "switch_cam", (x, y, x + bw2, y + 32), "Webcam [W]")
     warp_on = calibrator is not None and (calibrator.is_active or calibrator.calibrating)
-    _draw_button(draw, ui, "toggle_warp", (x + bw2 + gap, y, x + w, y + 28),
+    _draw_button(draw, ui, "toggle_warp", (x + bw2 + gap, y, x + w, y + 32),
                  "Warp AUS [K]" if warp_on else "4-Eck-Warp [K]", active=warp_on, accent=C_INDIGO)
-    y += 34
+    y += 38
 
-    _draw_button(draw, ui, "screenshot", (x, y, x + bw2, y + 28), "Screenshot [S]")
-    _draw_button(draw, ui, "reset", (x + bw2 + gap, y, x + w, y + 28), "Reset [R]")
-    y += 40
+    _draw_button(draw, ui, "screenshot", (x, y, x + bw2, y + 32), "Screenshot [S]")
+    _draw_button(draw, ui, "reset", (x + bw2 + gap, y, x + w, y + 32), "Reset [R]")
+    y += 44
 
     # --- Abschnitt 4: Kompakte Live-Uebersicht (falls noch Platz in der Sidebar) ---
-    if y + 70 <= sy + cam_h:
+    if y + 58 <= sy + cam_h:
         draw.line([(x, y), (x + w, y)], fill=(*C_BORDER, 255), width=1)
         y += 12
         draw.text((x, y), "ERKANNTE HÄNDE", font=FONT_SECTION, fill=C_DIM)
-        y += 19
+        y += 22
 
         if game.get("board"):
             b_cards = "  ".join(format_card_symbol(d["label"]) for d in game["board"]["detections"])
-            draw.rounded_rectangle((x, y, x + w, y + 28), radius=6, fill=C_CARD_BG, outline=(*C_BORDER, 255), width=1)
-            draw.text((x + 8, y + 6), f"Board: {b_cards}", font=FONT_SMALL, fill=C_TEXT)
-            y += 33
+            draw.rounded_rectangle((x, y, x + w, y + 30), radius=6, fill=C_CARD_BG, outline=(*C_BORDER, 255), width=1)
+            draw.text((x + 10, y + 6), f"Board: {b_cards}", font=FONT_SMALL, fill=C_TEXT)
+            y += 35
 
         for p in game.get("players", [])[:3]:
-            if y + 30 > sy + cam_h - 6:
+            if y + 32 > sy + cam_h - 4:
                 break
             p_cards = " ".join(format_card_symbol(d["label"]) for d in p["detections"])
             eq_txt = f"{p['equity']:.0f}%" if p["equity"] is not None else "--"
             col = equity_color_rgb(p["equity"]) if game.get("mode") == "solo" else (C_GREEN if p["is_leader"] else C_AMBER)
-            draw.rounded_rectangle((x, y, x + w, y + 28), radius=6, fill=C_CARD_BG, outline=(*col, 190), width=1)
-            draw.text((x + 8, y + 6), f"{p['name']}: {p_cards}", font=FONT_SMALL, fill=C_TEXT)
+            draw.rounded_rectangle((x, y, x + w, y + 30), radius=6, fill=C_CARD_BG, outline=(*col, 210), width=1)
+            draw.text((x + 10, y + 6), f"{p['name']}: {p_cards}", font=FONT_SMALL, fill=C_TEXT)
             ew, _ = _text_size(draw, eq_txt, FONT_VAL)
-            draw.text((x + w - ew - 8, y + 6), eq_txt, font=FONT_VAL, fill=(*col, 255))
-            y += 33
+            draw.text((x + w - ew - 10, y + 6), eq_txt, font=FONT_VAL, fill=(*col, 255))
+            y += 35
+
+    # Offenes Modell-Dropdown ganz zum Schluss (als Overlay ueber den Reglern) zeichnen
+    if ui is not None and ui.dropdown_open and models and dropdown_anchor is not None:
+        _draw_dropdown_menu(draw, ui, dropdown_anchor[0], dropdown_anchor[1], w, models, active_model_idx)
 
 
 def draw_overlay(
@@ -473,33 +603,61 @@ def draw_overlay(
     duplicates: list[str] | None = None,
     calibrator: PerspectiveCalibrator | None = None,
     ui: UIInteraction | None = None,
+    target_size: tuple[int, int] | None = None,
+    models: list[dict] | None = None,
+    active_model_idx: int = 0,
 ) -> np.ndarray:
-    """Rendert das komplette moderne Poker-KI-Dashboard mit 100 % unverdeckter Kamerasicht."""
-    cam_h, cam_w = frame.shape[:2]
-    total_w = cam_w + SIDEBAR_W
-    total_h = HEADER_H + cam_h + FOOTER_H
+    """Rendert das komplette moderne Poker-KI-Dashboard exakt in Fenster-Groesse (1:1 scharf)."""
+    orig_h, orig_w = frame.shape[:2]
     duplicates = duplicates or []
 
+    # Zielgroesse = aktuelle Fenstergroesse (fuellt den gesamten Screen 1:1 ohne graue Raender!)
+    if target_size is not None and target_size[0] >= SIDEBAR_W + 400 and target_size[1] >= HEADER_H + FOOTER_H + 300:
+        total_w, total_h = int(target_size[0]), int(target_size[1])
+    else:
+        total_w = min(orig_w, 1280) + SIDEBAR_W
+        total_h = min(orig_h, 720) + HEADER_H + FOOTER_H
+
+    view_w = total_w - SIDEBAR_W
+    view_h = total_h - HEADER_H - FOOTER_H
+
+    # Kamerabild seitenverhaeltnistreu in den verfuegbaren Viewport einpassen
+    scale = min(view_w / max(1, orig_w), view_h / max(1, orig_h))
+    cam_w = max(1, int(round(orig_w * scale)))
+    cam_h = max(1, int(round(orig_h * scale)))
+    interp = cv2.INTER_AREA if scale < 1.0 else cv2.INTER_LINEAR
+    cam_bgr_raw = calibrator.draw_points(frame) if (calibrator is not None and calibrator.calibrating) else frame
+    cam_bgr = cv2.resize(cam_bgr_raw, (cam_w, cam_h), interpolation=interp) if abs(scale - 1.0) > 1e-3 else cam_bgr_raw
+
+    # Kamera zentriert in den linken Viewport setzen (ohne Rand-Abschnitt)
+    cam_x0 = (view_w - cam_w) // 2
+    cam_y0 = HEADER_H + (view_h - cam_h) // 2
+
+    def _sbox(b: tuple[int, int, int, int]) -> tuple[int, int, int, int]:
+        return (
+            cam_x0 + int(round(b[0] * scale)),
+            cam_y0 + int(round(b[1] * scale)),
+            cam_x0 + int(round(b[2] * scale)),
+            cam_y0 + int(round(b[3] * scale)),
+        )
+
     if ui is not None:
-        ui.reset_hitboxes(cam_w, cam_h)
+        ui.reset_hitboxes(cam_x0, cam_y0, cam_w, cam_h, orig_w, orig_h)
 
-    # 1) Kalibrierungspunkte direkt auf eine Kopie des Kamerabildes zeichnen
-    cam_bgr = calibrator.draw_points(frame) if (calibrator is not None and calibrator.calibrating) else frame
-
-    # 2) Gesamtleinwand (Header + 100 % freies Kamerabild + Sidebar rechts + Footer)
-    canvas_rgb = np.empty((total_h, total_w, 3), dtype=np.uint8)
+    # Gesamtleinwand aufbauen (Header + dunkler Viewport mit Kamera + Sidebar rechts + Footer)
+    canvas_rgb = np.full((total_h, total_w, 3), (10, 13, 19), dtype=np.uint8)
     canvas_rgb[:HEADER_H, :] = C_BG_BAR
-    canvas_rgb[HEADER_H + cam_h :, :] = C_BG_BAR
-    canvas_rgb[HEADER_H : HEADER_H + cam_h, :cam_w] = cv2.cvtColor(cam_bgr, cv2.COLOR_BGR2RGB)
-    canvas_rgb[HEADER_H : HEADER_H + cam_h, cam_w:] = C_BG_SIDE
+    canvas_rgb[HEADER_H + view_h :, :] = C_BG_BAR
+    canvas_rgb[HEADER_H : HEADER_H + view_h, view_w:] = C_BG_SIDE
+    canvas_rgb[cam_y0 : cam_y0 + cam_h, cam_x0 : cam_x0 + cam_w] = cv2.cvtColor(cam_bgr, cv2.COLOR_BGR2RGB)
 
     pil_img = Image.fromarray(canvas_rgb)
     draw = ImageDraw.Draw(pil_img, "RGBA")
 
     # Feine Trennlinien zwischen den Bereichen
     draw.line([(0, HEADER_H - 1), (total_w, HEADER_H - 1)], fill=(*C_BORDER, 255), width=1)
-    draw.line([(0, HEADER_H + cam_h), (total_w, HEADER_H + cam_h)], fill=(*C_BORDER, 255), width=1)
-    draw.line([(cam_w, HEADER_H), (cam_w, HEADER_H + cam_h)], fill=(*C_BORDER, 255), width=1)
+    draw.line([(0, HEADER_H + view_h), (total_w, HEADER_H + view_h)], fill=(*C_BORDER, 255), width=1)
+    draw.line([(view_w, HEADER_H), (view_w, HEADER_H + view_h)], fill=(*C_BORDER, 255), width=1)
 
     # ------------------------------------------------------------------
     # KOPFZEILE (0 .. HEADER_H)
@@ -540,6 +698,10 @@ def draw_overlay(
         (f"{mode_label}", C_CHIP_BG, C_GREEN if is_live else C_AMBER),
         (f"{state['imgsz']}px · {infer_ms:.0f} ms", C_CHIP_BG, None),
     ]
+    if models:
+        cur_m = models[max(0, min(active_model_idx, len(models) - 1))]
+        m_dot = C_GREEN if cur_m.get("filename") == "best.pt" else C_AMBER
+        right_chips.append((cur_m["label"], (26, 36, 56, 255), m_dot))
     if calibrator is not None and calibrator.is_active:
         right_chips.append(("Warp AN", (49, 46, 129, 255), (129, 140, 248)))
 
@@ -553,19 +715,18 @@ def draw_overlay(
             rx -= 8
 
     # ------------------------------------------------------------------
-    # KAMERABEREICH (x = 0..cam_w, y = HEADER_H..HEADER_H+cam_h)
+    # KAMERABEREICH (x = cam_x0..cam_x0+cam_w, y = cam_y0..cam_y0+cam_h)
     # ------------------------------------------------------------------
-    y_off = HEADER_H
-    cam_top = y_off + 6
-    cam_bot = y_off + cam_h - 6
+    cam_top = HEADER_H + 6
+    cam_bot = HEADER_H + view_h - 6
     occupied: list[tuple[int, int, int, int]] = []
 
-    toast_y = y_off + 10
+    toast_y = HEADER_H + 10
     if calibrator is not None and calibrator.calibrating:
         step = len(calibrator.points) + 1
         msg = f"Kalibrierung ({step}/4): Ecke {step} im Kamerabild anklicken (OL → OR → UR → UL)"
         tw, _ = _text_size(draw, msg, FONT_GROUP)
-        tx = max(12, (cam_w - tw - 28) // 2)
+        tx = max(12, (view_w - tw - 28) // 2)
         w_t = _draw_chip(draw, tx, toast_y, msg, bg=(30, 64, 175, 232), border=(*C_SKY, 255), font=FONT_GROUP, pad_x=14, height=30)
         occupied.append((tx, toast_y, tx + w_t, toast_y + 30))
         toast_y += 36
@@ -574,20 +735,20 @@ def draw_overlay(
         dup_names = ", ".join(format_card_symbol(c) for c in duplicates[:4])
         msg = f"Warnung: Doppelte Karte erkannt ({dup_names}) — nur sicherste Erkennung aktiv"
         tw, _ = _text_size(draw, msg, FONT_GROUP)
-        tx = max(12, (cam_w - tw - 28) // 2)
+        tx = max(12, (view_w - tw - 28) // 2)
         w_t = _draw_chip(draw, tx, toast_y, msg, bg=(159, 18, 57, 232), border=(*C_RED, 255), font=FONT_GROUP, pad_x=14, height=30)
         occupied.append((tx, toast_y, tx + w_t, toast_y + 30))
 
-    # Gestrichelte Zonen-Trennlinie
+    # Gestrichelte Zonen-Trennlinie (exakt bezogen auf das Kamerabild)
     if state.get("zone_mode", False):
-        split_y = y_off + int(cam_h * ZONE_SPLIT_RATIO)
-        for x in range(16, cam_w - 16, 26):
-            draw.line([(x, split_y), (min(cam_w - 16, x + 13), split_y)], fill=(*C_SKY, 145), width=2)
-        for label_txt, ly in (("▲ BOARD", split_y - 24), ("▼ SPIELER", split_y + 6)):
+        split_y = cam_y0 + int(cam_h * ZONE_SPLIT_RATIO)
+        for x in range(cam_x0 + 16, cam_x0 + cam_w - 16, 26):
+            draw.line([(x, split_y), (min(cam_x0 + cam_w - 16, x + 13), split_y)], fill=(*C_SKY, 145), width=2)
+        for label_txt, ly in (("▲ BOARD", split_y - 26), ("▼ SPIELER", split_y + 6)):
             tw, _ = _text_size(draw, label_txt, FONT_BTN)
-            zx = cam_w - tw - 26
-            zw = _draw_chip(draw, zx, ly, label_txt, bg=C_GLASS_SOFT, fg=(*C_SKY, 240), font=FONT_BTN, pad_x=8, height=20)
-            occupied.append((zx, ly, zx + zw, ly + 20))
+            zx = cam_x0 + cam_w - tw - 26
+            zw = _draw_chip(draw, zx, ly, label_txt, bg=C_GLASS_SOFT, fg=(*C_SKY, 240), font=FONT_BTN, pad_x=8, height=22)
+            occupied.append((zx, ly, zx + zw, ly + 22))
 
     # Gruppen-Rahmen
     group_specs: list[tuple[tuple[int, int, int, int], str, tuple[int, int, int], int, float | None]] = []
@@ -616,25 +777,26 @@ def draw_overlay(
 
     padded_groups: list[tuple[tuple[int, int, int, int], str, tuple[int, int, int], float | None]] = []
     for box, title, g_col, thick, eq in group_specs:
+        sx1, sy1, sx2, sy2 = _sbox(box)
         pad = 10
-        gx1 = max(4, box[0] - pad)
-        gy1 = max(cam_top, box[1] + y_off - pad)
-        gx2 = min(cam_w - 5, box[2] + pad)
-        gy2 = min(cam_bot, box[3] + y_off + pad)
+        gx1 = max(4, sx1 - pad)
+        gy1 = max(cam_top, sy1 - pad)
+        gx2 = min(view_w - 5, sx2 + pad)
+        gy2 = min(cam_bot, sy2 + pad)
         draw.rounded_rectangle((gx1, gy1, gx2, gy2), radius=12, outline=(*g_col, 235), width=thick)
         padded_groups.append(((gx1, gy1, gx2, gy2), title, g_col, eq))
 
     # Einzelne Kartenboxen
     for d in detections:
-        x1, y1, x2, y2 = d["box"]
+        x1, y1, x2, y2 = _sbox(d["box"])
         is_red = d["label"].startswith(("herz_", "karo_"))
         col = C_RED if is_red else C_SKY
-        draw.rounded_rectangle((x1, y1 + y_off, x2, y2 + y_off), radius=8, outline=(*col, 240), width=2)
+        draw.rounded_rectangle((x1, y1, x2, y2), radius=8, outline=(*col, 240), width=2)
 
     # Karten-Vorhersagen ZUERST kollisionsfrei platzieren
     sorted_dets = sorted(detections, key=lambda d: (d["box"][1], d["box"][0]))
     for d in sorted_dets:
-        x1, y1, x2, y2 = d["box"][0], d["box"][1] + y_off, d["box"][2], d["box"][3] + y_off
+        x1, y1, x2, y2 = _sbox(d["box"])
         is_red = d["label"].startswith(("herz_", "karo_"))
         col = C_RED if is_red else C_SKY
         text = f"{format_card_symbol(d['label'])}  {d['conf']:.0%}"
@@ -648,7 +810,7 @@ def draw_overlay(
             (x2 - lw, y2 + 3),
             (x1 + 4, y2 - lh - 4),
         ]
-        lx1, ly1, lx2, ly2 = _place_label_rect(candidates, lw, lh, cam_w, cam_top, cam_bot, occupied)
+        lx1, ly1, lx2, ly2 = _place_label_rect(candidates, lw, lh, view_w, cam_top, cam_bot, occupied)
         draw.rounded_rectangle((lx1, ly1, lx2, ly2), radius=6, fill=C_GLASS, outline=(*col, 235), width=2)
         draw.text((lx1 + 8, ly1 + (lh - th) // 2 - 1), text, font=FONT_CARD, fill=C_TEXT)
 
@@ -664,7 +826,7 @@ def draw_overlay(
             (gx2 - gw, gy1 - gh - 5),
             (gx1, gy1 - gh - 30),
         ]
-        bx1, by1, bx2, by2 = _place_label_rect(g_candidates, gw, gh, cam_w, cam_top, cam_bot, occupied)
+        bx1, by1, bx2, by2 = _place_label_rect(g_candidates, gw, gh, view_w, cam_top, cam_bot, occupied)
         draw.rounded_rectangle((bx1, by1, bx2, by2), radius=8, fill=C_GLASS, outline=(*g_col, 245), width=2)
         draw.text((bx1 + 10, by1 + 4), title, font=FONT_GROUP, fill=C_TEXT)
 
@@ -676,15 +838,15 @@ def draw_overlay(
             draw.rounded_rectangle((bar_x1, bar_y1, bar_x1 + fill_w, bar_y2), radius=2, fill=(*g_col, 255))
 
     # ------------------------------------------------------------------
-    # RECHTE SIDEBAR (x = cam_w..total_w)
+    # RECHTE SIDEBAR (x = view_w..total_w)
     # ------------------------------------------------------------------
-    _draw_sidebar(draw, ui, cam_w, HEADER_H, cam_h, state, game, calibrator)
+    _draw_sidebar(draw, ui, view_w, HEADER_H, view_h, state, game, calibrator, models=models, active_model_idx=active_model_idx)
 
     # ------------------------------------------------------------------
     # FUSSZEILE (kompakte Tastenkuerzel-Hinweiszeile)
     # ------------------------------------------------------------------
-    fy = HEADER_H + cam_h + 7
-    footer_left = "Poker-KI · Offline-Betrieb  |  Alle Regler & Buttons rechts per Maus bedienbar — Tastenkürzel: [1/2/3] [Z] [W] [B] [C] [K] [+/-] [Space] [S] [Q]"
+    fy = HEADER_H + view_h + 8
+    footer_left = "Poker-KI · Offline-Betrieb  |  Regler, Modell-Dropdown & Buttons rechts per Maus — Tasten: [M] Modell [1/2/3] [Z] [W] [B] [C] [K] [F] Vollbild [Space] [S] [Q]"
     draw.text((14, fy), footer_left, font=FONT_SMALL, fill=C_DIM)
 
     return cv2.cvtColor(np.array(pil_img), cv2.COLOR_RGB2BGR)

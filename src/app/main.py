@@ -12,6 +12,7 @@ Startbeispiele:
 from __future__ import annotations
 
 import argparse
+import ctypes
 import threading
 import time
 from collections import defaultdict, deque
@@ -20,7 +21,16 @@ from pathlib import Path
 import cv2
 import numpy as np
 
-from detector import CardDetector, DEFAULT_MODEL, ROOT
+# Windows DPI-Skalierung aktivieren, damit Schriftarten 1:1 gestochen scharf bleiben
+try:
+    ctypes.windll.shcore.SetProcessDpiAwareness(2)
+except Exception:
+    try:
+        ctypes.windll.user32.SetProcessDPIAware()
+    except Exception:
+        pass
+
+from detector import CardDetector, DEFAULT_MODEL, MODELS_DIR, ROOT, discover_models
 from perspective import PerspectiveCalibrator
 from poker_logic import group_and_evaluate
 from ui import UIInteraction, ZONE_SPLIT_RATIO, draw_overlay
@@ -179,11 +189,21 @@ def main() -> None:
     args = ap.parse_args()
 
     print("Lade lokales KI-Modell...")
-    detector = CardDetector(args.model)
+    available_models = discover_models(MODELS_DIR, ensure_path=args.model)
+    active_model_idx = 0
+    for i, m in enumerate(available_models):
+        if m["path"].resolve() == args.model.resolve():
+            active_model_idx = i
+            break
+    detector = CardDetector(available_models[active_model_idx]["path"] if available_models else args.model)
     is_gpu = detector.device != "cpu"
     default_imgsz = 1280 if is_gpu else 640
     default_stabil = 3 if is_gpu else 2
-    print(f"Modell geladen auf: {detector.device.upper()} (Start: {default_imgsz}px, Stabil={default_stabil})")
+    print(
+        f"Modell geladen auf: {detector.device.upper()} | Aktiv: "
+        f"{available_models[active_model_idx]['label'] if available_models else args.model.name} "
+        f"({len(available_models)} Modelle im Dropdown verfuegbar)"
+    )
 
     # Verfuegbare Kameras ermitteln und automatisch die erste aktive Kamera (z. B. USB-Webcam) waehlen
     available_cams, active_cams = discover_cameras(max_index=5)
@@ -224,8 +244,15 @@ def main() -> None:
     calibrator = PerspectiveCalibrator(out_width=1280, out_height=720)
     ui = UIInteraction()
 
+    # Fenster direkt maximiert starten und Bild 1:1 in exakter Fenstergroesse rendern
     cv2.namedWindow(WINDOW, cv2.WINDOW_NORMAL)
-    cv2.resizeWindow(WINDOW, 1360, 720)
+    try:
+        hwnd = ctypes.windll.user32.FindWindowW(None, WINDOW)
+        if hwnd:
+            ctypes.windll.user32.ShowWindow(hwnd, 3)  # SW_MAXIMIZE
+    except Exception:
+        pass
+    is_fullscreen = False
 
     # Maus-Callback fuer moderne Sidebar-Regler, Buttons und 4-Eck-Kalibrierung
     def on_mouse(event, x, y, _flags, _param):
@@ -321,16 +348,23 @@ def main() -> None:
         shared["infer_ms"] = ms
         last_static_params = (
             state["conf"], state["iou"], state["dist"],
-            state["opponents"], state["zone_mode"], calibrator.is_active,
+            state["opponents"], state["zone_mode"], calibrator.is_active, active_model_idx,
         )
 
     try:
         while True:
+            # Aktuelle Fenstergroesse abfragen, damit UI immer 1:1 den gesamten Bildschirm fuellt
+            try:
+                _, _, win_w, win_h = cv2.getWindowImageRect(WINDOW)
+                target_size = (win_w, win_h) if (win_w >= 800 and win_h >= 500) else None
+            except Exception:
+                target_size = None
+
             if static_raw is not None:
-                # Bei Parameteraenderung (Conf/IoU/Abstand/Gegner/Zonen/Warp) Einzelbild neu auswerten
+                # Bei Parameter- oder Modellwechsel Einzelbild sofort neu auswerten
                 cur_params = (
                     state["conf"], state["iou"], state["dist"],
-                    state["opponents"], state["zone_mode"], calibrator.is_active,
+                    state["opponents"], state["zone_mode"], calibrator.is_active, active_model_idx,
                 )
                 if cur_params != last_static_params:
                     static_view, static_dets, static_dups, static_game, ms = analyze_static_image(
@@ -348,6 +382,9 @@ def main() -> None:
                     duplicates=static_dups,
                     calibrator=calibrator,
                     ui=ui,
+                    target_size=target_size,
+                    models=available_models,
+                    active_model_idx=active_model_idx,
                 )
             else:
                 ok, raw_frame = cap.read()
@@ -370,10 +407,17 @@ def main() -> None:
                     duplicates=dups,
                     calibrator=calibrator,
                     ui=ui,
+                    target_size=target_size,
+                    models=available_models,
+                    active_model_idx=active_model_idx,
                 )
 
             cv2.imshow(WINDOW, display)
             key = cv2.waitKey(1) & 0xFF
+
+            # Pruefen, ob das Fenster ueber das [X]-Kreuz geschlossen wurde
+            if cv2.getWindowProperty(WINDOW, cv2.WND_PROP_VISIBLE) < 1:
+                break
 
             # Tastatureingaben und Maus-Button-Klicks einheitlich als Aktionen verarbeiten
             actions: list[str] = list(ui.pending_actions)
@@ -388,6 +432,7 @@ def main() -> None:
                 ord("-"): "opp_minus", ord("_"): "opp_minus",
                 ord("k"): "toggle_warp", ord("b"): "load_img",
                 ord("w"): "switch_cam", ord("c"): "live_cam",
+                ord("f"): "toggle_fullscreen", ord("m"): "next_model",
                 ord("r"): "reset", ord(" "): "scan", ord("s"): "screenshot",
             }
             if key in key_map:
@@ -457,6 +502,27 @@ def main() -> None:
                         shared["paused"] = False
                         with lock:
                             shared["reset_smoother"] = True
+                elif act == "toggle_fullscreen":
+                    is_fullscreen = not is_fullscreen
+                    prop = cv2.WINDOW_FULLSCREEN if is_fullscreen else cv2.WINDOW_NORMAL
+                    cv2.setWindowProperty(WINDOW, cv2.WND_PROP_FULLSCREEN, prop)
+                elif act == "next_model" or act.startswith("select_model:"):
+                    if available_models:
+                        if act == "next_model":
+                            new_idx = (active_model_idx + 1) % len(available_models)
+                        else:
+                            new_idx = int(act.split(":", 1)[1])
+                        if 0 <= new_idx < len(available_models) and new_idx != active_model_idx:
+                            chosen = available_models[new_idx]
+                            print(f"Wechsle KI-Modell -> {chosen['label']} ({chosen['filename']})...")
+                            detector.switch_model(chosen["path"])
+                            active_model_idx = new_idx
+                            with lock:
+                                shared["reset_smoother"] = True
+                                shared["detections"] = []
+                                shared["duplicates"] = []
+                                shared["game"] = empty_game
+                            print(f"Aktiv: {chosen['label']}")
                 elif act == "reset":
                     with lock:
                         shared["reset_smoother"] = True
