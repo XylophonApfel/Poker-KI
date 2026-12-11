@@ -38,9 +38,9 @@ dataset/labels/**
 dataset/split_info.csv
 dataset/**/*.cache
 
-# Modelle und Trainingslaeufe
-models/*.pt
+# Modelle und Trainingslaeufe (models/*.pt fuer GitHub freigegeben)
 *.pt
+!models/*.pt
 results/train/
 results/augment_preview/
 results/evaluation/yolo_test/
