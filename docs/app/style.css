@@ -1,0 +1,88 @@
+:root {
+  --felt: #0f5132;
+  --felt-dark: #0a3622;
+  --gold: #f5c542;
+  --text: #f1f5f2;
+  --muted: #a9c3b5;
+  --red: #e0475b;
+  --card: #fdfdfb;
+  --radius: 14px;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html, body { margin: 0; }
+body {
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  background: radial-gradient(circle at 50% 0%, #17734a, var(--felt-dark) 70%) fixed;
+  color: var(--text);
+  min-height: 100dvh;
+  padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+}
+header {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 12px 16px;
+}
+h1 { font-size: 1.3rem; margin: 0; letter-spacing: .5px; }
+.status { font-size: .8rem; color: var(--muted); text-align: right; }
+main { max-width: 720px; margin: 0 auto; padding: 0 12px 24px; }
+
+.stage {
+  position: relative; background: #000; border-radius: var(--radius);
+  overflow: hidden; aspect-ratio: 3 / 4; max-height: 62dvh; width: 100%;
+  display: flex; align-items: center; justify-content: center;
+}
+.stage video { position: absolute; width: 1px; height: 1px; opacity: 0; pointer-events: none; }
+.stage canvas { max-width: 100%; max-height: 100%; display: block; }
+.placeholder { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; color: var(--muted); text-align: center; padding: 20px; }
+.busy {
+  position: absolute; bottom: 10px; left: 50%; transform: translateX(-50%);
+  background: rgba(0,0,0,.7); padding: 6px 14px; border-radius: 99px; font-size: .9rem;
+}
+
+.controls { display: flex; gap: 8px; margin-top: 10px; flex-wrap: wrap; }
+.controls.small { align-items: center; justify-content: space-between; font-size: .9rem; }
+.btn {
+  flex: 1 1 0; min-width: 100px; text-align: center; cursor: pointer;
+  background: rgba(255,255,255,.1); color: var(--text); border: 1px solid rgba(255,255,255,.2);
+  border-radius: 12px; padding: 12px 10px; font-size: 1rem; font-weight: 600;
+  -webkit-tap-highlight-color: transparent;
+}
+.btn:active { transform: scale(.98); }
+.btn.primary { background: var(--gold); color: #222; border-color: var(--gold); }
+.btn:disabled { opacity: .4; cursor: default; }
+.toggle { display: flex; align-items: center; gap: 6px; }
+.toggle input { width: 20px; height: 20px; }
+.slider { display: flex; flex-direction: column; gap: 2px; flex: 1; min-width: 180px; }
+.slider input { width: 100%; accent-color: var(--gold); }
+
+.result { margin-top: 14px; background: rgba(0,0,0,.25); border-radius: var(--radius); padding: 12px 14px; }
+.result h2 { font-size: 1rem; margin: 0 0 8px; color: var(--gold); }
+.result .hand { font-size: 1.35rem; font-weight: 700; margin: 2px 0 10px; }
+.group { margin: 8px 0; }
+.group-title { font-size: .85rem; color: var(--muted); margin-bottom: 4px; }
+.cards { display: flex; flex-wrap: wrap; gap: 6px; }
+.pc {
+  background: var(--card); color: #111; border-radius: 6px; padding: 4px 7px; min-width: 42px;
+  font-weight: 700; text-align: center; box-shadow: 0 1px 3px rgba(0,0,0,.4); line-height: 1.1;
+}
+.pc.red { color: var(--red); }
+.pc small { display: block; font-weight: 400; font-size: .65rem; color: #666; }
+.warn { color: #ffcf6e; font-size: .9rem; }
+.muted { color: var(--muted); }
+
+.loader {
+  position: fixed; inset: 0; z-index: 10; background: rgba(10,54,34,.96);
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; padding: 30px;
+  text-align: center;
+}
+.loader[hidden] { display: none; }
+.loader-text { font-size: 1.1rem; font-weight: 600; }
+.bar { width: min(320px, 80vw); height: 10px; background: rgba(255,255,255,.15); border-radius: 99px; overflow: hidden; }
+#bar-fill { height: 100%; width: 0; background: var(--gold); transition: width .2s; }
+.hint { color: var(--muted); font-size: .85rem; max-width: 340px; }
+.error { color: #ffb3b3; }
+
+.install { margin-top: 14px; border: 1px dashed rgba(255,255,255,.3); border-radius: var(--radius); padding: 10px 14px; font-size: .9rem; }
+.install button { margin-top: 8px; }
+footer { margin-top: 16px; display: flex; flex-direction: column; gap: 4px; font-size: .75rem; color: var(--muted); text-align: center; }

@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Poker-KI</title>
+  <meta name="description" content="Erkennt Spielkarten mit unserem YOLO-Modell direkt auf dem Handy, auch offline.">
+  <meta name="theme-color" content="#0f5132">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/icon-192.png">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Poker-KI">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>♠ Poker-KI</h1>
+    <span id="status" class="status">Startet …</span>
+  </header>
+
+  <div id="loader" class="loader">
+    <div class="loader-text" id="loader-text">Modell wird geladen …</div>
+    <div class="bar"><div id="bar-fill"></div></div>
+    <div class="hint" id="loader-hint">Beim ersten Öffnen wird das Modell einmal heruntergeladen. Danach funktioniert die App offline.</div>
+  </div>
+
+  <main>
+    <div class="stage">
+      <video id="video" playsinline muted></video>
+      <canvas id="view"></canvas>
+      <div id="placeholder" class="placeholder">
+        <p>Kamera starten oder ein Foto auswählen.</p>
+      </div>
+      <div id="busy" class="busy" hidden>KI rechnet …</div>
+    </div>
+
+    <div class="controls">
+      <button id="btn-camera" class="btn">📷 Kamera</button>
+      <button id="btn-shot" class="btn primary" disabled>Foto auswerten</button>
+      <label class="btn" for="file">🖼 Bild wählen</label>
+      <input id="file" type="file" accept="image/*" hidden>
+    </div>
+
+    <div class="controls small">
+      <label class="toggle"><input id="live" type="checkbox"> Live-Erkennung</label>
+      <label class="slider">Mindest-Sicherheit <b id="conf-val">25 %</b>
+        <input id="conf" type="range" min="0.05" max="0.95" step="0.05" value="0.25">
+      </label>
+    </div>
+
+    <section id="result" class="result">
+      <p class="muted">Noch keine Auswertung.</p>
+    </section>
+
+    <section id="install" class="install" hidden></section>
+
+    <footer>
+      <span id="model-info"></span>
+      <span>Alles läuft auf diesem Gerät. Es werden keine Bilder hochgeladen.</span>
+    </footer>
+  </main>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>
