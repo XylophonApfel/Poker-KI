@@ -1,1 +1,3 @@
-kreuz_8 -> kreuz_9: 1x
+pik_5 -> pik_7: 1x
+kreuz_5 -> kreuz_7: 1x
+pik_5 -> herz_5: 1x

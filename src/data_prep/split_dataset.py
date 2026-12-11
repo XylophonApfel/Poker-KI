@@ -179,6 +179,8 @@ def main():
     ap.add_argument("--max-side", type=int, default=MAX_SIDE, help="laengste Bildseite in Pixel (0 = Original)")
     ap.add_argument("--seed", type=int, default=SEED)
     ap.add_argument("--neues-test", action="store_true", help="auch das Test-Set komplett neu mischen")
+    ap.add_argument("--fix-train", nargs="*", default=["serie_15_webcam"],
+                    help="Serien, die fest im Trainings-Split bleiben sollen (z. B. Webcam-Serie)")
     args = ap.parse_args()
     MAX_SIDE = args.max_side
 
@@ -211,9 +213,12 @@ def main():
     total = sum(n_img.values())
 
     fixed_test = set() if args.neues_test else load_fixed_test_series(series)
+    fixed_train = {s for s in (args.fix_train or []) if s in series and s not in fixed_test}
     if fixed_test:
         print(f"Behalte bestehendes Test-Set ({len(fixed_test)} Serien) fuer 1:1-Vergleichbarkeit.")
-    movable = sorted(s for s in series if s not in fixed_test)
+    if fixed_train:
+        print(f"Fixiere im Trainings-Set ({len(fixed_train)} Serie(n)): {', '.join(sorted(fixed_train))}")
+    movable = sorted(s for s in series if s not in fixed_test and s not in fixed_train)
     active_parts = ("train", "val") if fixed_test else tuple(RATIOS)
 
     # viele zufaellige Serien-Aufteilungen ausprobieren, die beste behalten
@@ -222,9 +227,13 @@ def main():
     for _ in range(TRIES):
         rng.shuffle(movable)
         assign = {s: "test" for s in fixed_test}
+        for s in fixed_train:
+            assign[s] = "train"
         filled = {k: 0 for k in RATIOS}
         for s in fixed_test:
             filled["test"] += n_img[s]
+        for s in fixed_train:
+            filled["train"] += n_img[s]
         for s in movable:
             # Serie in den Teil legen, der relativ am weitesten unter seinem Ziel liegt
             part = min(active_parts, key=lambda k: filled[k] / (RATIOS[k] * total))

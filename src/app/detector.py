@@ -19,8 +19,8 @@ DEFAULT_MODEL = MODELS_DIR / "best.pt"
 # Klare Anzeigenamen & Kurzinfos fuer bekannte Trainingsstaende (aus Training/Evaluation)
 KNOWN_MODELS: dict[str, tuple[str, str, int]] = {
     "best.pt": (
-        "Final · YOLO11m 1280px",
-        "05.12. · Bestes Modell · mAP50 74 %",
+        "Final · YOLO11m 1280px (+Webcam)",
+        "10.12. · 307 Bilder inkl. Webcam · mAP50 75 %",
         0,
     ),
     "v1_yolov8n_640_lokal_27-11.pt": (
@@ -35,8 +35,13 @@ KNOWN_MODELS: dict[str, tuple[str, str, int]] = {
     ),
     "v3_yolo11m_1280_split-test_05-12.pt": (
         "V3 · YOLO11m 1280px (Split-Test)",
-        "05.12. · Vergleich v3-3 · mAP50 68 %",
+        "05.12. · Vergleichslauf · mAP50 68 %",
         3,
+    ),
+    "v4_yolo11m_1280_05-12.pt": (
+        "V4 · YOLO11m 1280px (ohne Webcam)",
+        "05.12. · 263 Bilder · mAP50 74 %",
+        4,
     ),
 }
 
