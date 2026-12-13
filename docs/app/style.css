@@ -86,3 +86,9 @@ main { max-width: 720px; margin: 0 auto; padding: 0 12px 24px; }
 .install { margin-top: 14px; border: 1px dashed rgba(255,255,255,.3); border-radius: var(--radius); padding: 10px 14px; font-size: .9rem; }
 .install button { margin-top: 8px; }
 footer { margin-top: 16px; display: flex; flex-direction: column; gap: 4px; font-size: .75rem; color: var(--muted); text-align: center; }
+
+.settings { margin-top: 14px; background: rgba(0,0,0,.2); border-radius: var(--radius); padding: 10px 14px; font-size: .9rem; }
+.settings summary { cursor: pointer; font-weight: 600; }
+.settings label { display: flex; flex-direction: column; gap: 4px; margin: 10px 0; }
+.settings select { font-size: 1rem; padding: 8px; border-radius: 8px; background: #123; color: var(--text); border: 1px solid rgba(255,255,255,.25); }
+.settings .btn { width: 100%; }

@@ -2,6 +2,7 @@
   "title": "best.pt",
   "source": "best.pt",
   "imgsz": 1280,
+  "dynamic": true,
   "names": [
     "herz_10",
     "herz_2",
@@ -56,6 +57,6 @@
     "pik_dame",
     "pik_koenig"
   ],
-  "version": "20261211-091508",
+  "version": "20261213-192722",
   "size_mb": 81.1
 }

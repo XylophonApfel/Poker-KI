@@ -3,7 +3,7 @@
 // 2. Tempo: setzt COOP/COEP-Header, damit die KI mehrere Prozessor-Threads nutzen darf
 //    (GitHub Pages kann diese Header selbst nicht setzen).
 
-const VERSION = "v1";
+const VERSION = "v2";
 const SHELL_CACHE = `poker-ki-shell-${VERSION}`;
 const BIG_CACHE = "poker-ki-big"; // Modell + ONNX Runtime (gross, aendert sich selten)
 
@@ -36,11 +36,25 @@ self.addEventListener("activate", (event) => {
   );
 });
 
+// Soll die Seite fuer mehrere Threads isoliert werden? Die App legt das in "poker-ki-settings" ab
+// (auf dem iPhone standardmaessig aus, weil das dort viel Speicher kostet).
+let coiEnabled = !/iphone|ipad|ipod/i.test(self.navigator.userAgent);
+async function refreshCoiSetting() {
+  try {
+    const res = await (await caches.open("poker-ki-settings")).match("coi");
+    if (res) coiEnabled = (await res.text()) === "1";
+  } catch { /* Standard behalten */ }
+}
+
 self.addEventListener("fetch", (event) => {
   const req = event.request;
   if (req.method !== "GET") return;
   const url = new URL(req.url);
   if (url.origin !== self.location.origin) return;
+  if (req.mode === "navigate") {
+    event.respondWith(refreshCoiSetting().then(() => staleWhileRevalidate(req, event)));
+    return;
+  }
 
   const isBig = url.pathname.includes("/ort/") || url.pathname.endsWith(".onnx");
   event.respondWith(isBig ? cacheFirst(req, url) : staleWhileRevalidate(req, event));
@@ -88,7 +102,7 @@ async function staleWhileRevalidate(req, event) {
 }
 
 function withIsolation(res) {
-  if (!res || res.status === 0 || res.type === "opaque") return res;
+  if (!coiEnabled || !res || res.status === 0 || res.type === "opaque") return res;
   const headers = new Headers(res.headers);
   headers.set("Cross-Origin-Opener-Policy", "same-origin");
   headers.set("Cross-Origin-Embedder-Policy", "require-corp");

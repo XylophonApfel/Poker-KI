@@ -5,10 +5,6 @@
 import * as ort from "./ort/ort.webgpu.min.mjs";
 
 ort.env.wasm.wasmPaths = new URL("./ort/", import.meta.url).href;
-// Mehrere Threads gehen nur, wenn die Seite "cross-origin isolated" ist (macht sw.js).
-ort.env.wasm.numThreads = self.crossOriginIsolated
-  ? Math.min(4, navigator.hardwareConcurrency || 2)
-  : 1;
 
 export class CardDetector {
   constructor() {
@@ -20,39 +16,35 @@ export class CardDetector {
     this.ctx = this.canvas.getContext("2d", { willReadFrequently: true });
   }
 
-  /** Laedt model.json + model.onnx. onProgress(anteil 0..1) fuer die Ladeanzeige. */
-  async load(baseUrl, onProgress = () => {}) {
+  /**
+   * Laedt model.json + model.onnx.
+   * opts.backend: "webgpu" oder "wasm", opts.threads: Prozessor-Threads (nur mit wasm),
+   * opts.imgsz: Bildgroesse (nur wirksam, wenn das Modell mit flexibler Groesse exportiert wurde).
+   * onProgress(anteil 0..1) fuer die Ladeanzeige.
+   */
+  async load(baseUrl, opts = {}, onProgress = () => {}) {
     const meta = await (await fetch(`${baseUrl}model.json`, { cache: "no-cache" })).json();
-    this.imgsz = meta.imgsz;
-    this.names = meta.names;
     this.meta = meta;
+    this.names = meta.names;
+    this.dynamic = !!meta.dynamic;
+    this.maxImgsz = meta.imgsz;
+    this.imgsz = this.dynamic && opts.imgsz ? Math.min(opts.imgsz, meta.imgsz) : meta.imgsz;
 
-    const bytes = await fetchWithProgress(`${baseUrl}model.onnx?v=${encodeURIComponent(meta.version)}`, onProgress);
+    const threads = self.crossOriginIsolated ? Math.max(1, opts.threads ?? 1) : 1;
+    ort.env.wasm.numThreads = threads;
+    let backend = opts.backend === "webgpu" && "gpu" in navigator ? "webgpu" : "wasm";
 
-    const attempts = [];
-    if ("gpu" in navigator) attempts.push(["webgpu", "WebGPU (Grafikchip)"]);
-    attempts.push(["wasm", `WASM (Prozessor, ${ort.env.wasm.numThreads} Thread${ort.env.wasm.numThreads > 1 ? "s" : ""})`]);
-
-    let lastError = null;
-    for (const [ep, label] of attempts) {
-      try {
-        this.session = await ort.InferenceSession.create(bytes, {
-          executionProviders: [ep],
-          graphOptimizationLevel: "all",
-        });
-        this.backend = label;
-        // Testlauf, damit WebGPU-Fehler sofort auffallen (und nicht erst beim ersten Foto)
-        if (ep === "webgpu") await this.session.run({
-          [this.session.inputNames[0]]: new ort.Tensor("float32", new Float32Array(3 * this.imgsz * this.imgsz), [1, 3, this.imgsz, this.imgsz]),
-        });
-        return;
-      } catch (e) {
-        console.warn(`Backend ${ep} nicht nutzbar:`, e);
-        lastError = e;
-        this.session = null;
-      }
+    let bytes = await fetchWithProgress(`${baseUrl}model.onnx?v=${encodeURIComponent(meta.version)}`, onProgress);
+    try {
+      this.session = await ort.InferenceSession.create(bytes, { executionProviders: [backend], graphOptimizationLevel: "all" });
+    } catch (e) {
+      if (backend !== "webgpu") throw e;
+      console.warn("WebGPU nicht nutzbar, nehme WASM:", e);
+      backend = "wasm";
+      this.session = await ort.InferenceSession.create(bytes, { executionProviders: ["wasm"], graphOptimizationLevel: "all" });
     }
-    throw lastError ?? new Error("Kein Backend verfügbar");
+    bytes = null; // Speicher freigeben, das Modell liegt jetzt in ONNX Runtime
+    this.backend = backend === "webgpu" ? "WebGPU (Grafikchip)" : `WASM (Prozessor, ${threads} Thread${threads > 1 ? "s" : ""})`;
   }
 
   /**
@@ -79,7 +71,8 @@ export class CardDetector {
     const { data } = this.ctx.getImageData(0, 0, s, s);
 
     const area = s * s;
-    const input = new Float32Array(3 * area);
+    if (!this.input || this.input.length !== 3 * area) this.input = new Float32Array(3 * area);
+    const input = this.input; // wiederverwenden statt jedes Mal neu anlegen (spart Speicher)
     for (let i = 0, p = 0; i < area; i++, p += 4) {
       input[i] = data[p] / 255;
       input[i + area] = data[p + 1] / 255;

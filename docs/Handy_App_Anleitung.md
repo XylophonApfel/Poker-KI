@@ -19,7 +19,7 @@ python src/tools/export_onnx.py
 
 Das nimmt `models/best.pt` mit der Bildgröße aus dem Training (bei uns 1280 px) und legt `model.onnx` (YOLO11m ca. 80 MB) und `model.json` (Klassennamen in der Reihenfolge des Modells) in `docs/app/model/` ab.
 
-Wenn die App auf dem Handy zu langsam ist, kann man kleiner exportieren, z. B. `--imgsz 960`. Das ist schneller, erkennt kleine Karten aber eventuell schlechter. Die Dateigröße bleibt gleich.
+Das Modell wird mit **flexibler Bildgröße** exportiert. In der App kann man dann unter ⚙ Einstellungen 640, 960 oder 1280 px wählen. Kleiner ist schneller und braucht weniger Arbeitsspeicher, erkennt kleine Karten aber eventuell schlechter. Auf dem iPhone startet die App mit 960 px.
 
 ## 2. Committen und pushen
 
@@ -49,6 +49,18 @@ Nur jemand mit Admin-Rechten am Repository kann das (Besitzer von `XylophonApfel
 - **🖼 Bild wählen:** Foto aus der Galerie auswerten (oder direkt eines aufnehmen).
 - **Live-Erkennung:** erkennt fortlaufend, so schnell das Handy es schafft.
 - **Mindest-Sicherheit:** wie der Schieberegler der Desktop-App (Standard 25 %).
+- **⚙ Einstellungen:** Rechen-Modus und Bildgröße.
+
+## Rechen-Modi und iPhone
+
+| Modus | Was passiert | Standard für |
+| :--- | :--- | :--- |
+| Schnell (WebGPU) | rechnet auf dem Grafikchip | Android/PC mit WebGPU |
+| Normal | Prozessor, mehrere Threads | Android/PC ohne WebGPU |
+| Sparsam | Prozessor, 1 Thread, weniger Speicher | iPhone |
+| Sehr sparsam | wie Sparsam, Bildgröße 640 px | nach einem Absturz im Sparsam-Modus |
+
+Safari beendet Seiten, die zu viel Arbeitsspeicher brauchen („Auf … ist wiederholt ein Problem aufgetreten“). Die App merkt sich so einen Absturz und startet beim nächsten Öffnen automatisch im nächst sparsameren Modus. Auf dem iPhone kann man „Schnell (WebGPU)“ in den Einstellungen ausprobieren. Stürzt die App dabei ab, schaltet sie von selbst zurück.
 
 Angezeigt werden die erkannten Karten mit Sicherheit in %, die Spielphase, Board und Spieler (gleiche Gruppierung wie `src/app/poker_logic.py`) und die beste Pokerhand. Doppelt erkannte Karten werden wie in `detector.py` gemeldet und nur einmal gezählt.
 
@@ -56,7 +68,7 @@ Angezeigt werden die erkannten Karten mit Sicherheit in %, die Spielphase, Board
 
 - **ONNX:** dasselbe trainierte Modell in einem Format, das der Browser ausführen kann.
 - **ONNX Runtime Web:** rechnet mit dem Grafikchip (WebGPU), wenn das Handy es kann, sonst mit dem Prozessor (WASM).
-- **Service Worker (`sw.js`):** speichert App und Modell auf dem Handy (offline) und erlaubt mehrere Rechen-Threads.
+- **Service Worker (`sw.js`):** speichert App und Modell auf dem Handy (offline) und erlaubt mehrere Rechen-Threads (außer auf dem iPhone, dort kostet das zu viel Speicher).
 - **Gleiche Regeln wie die Desktop-App:** Letterbox-Vorverarbeitung, Agnostic-NMS (IoU 0,45), Duplikatprüfung und Handbewertung sind aus `detector.py` und `poker_logic.py` übertragen.
 
 ## Probleme
@@ -66,4 +78,6 @@ Angezeigt werden die erkannten Karten mit Sicherheit in %, die Spielphase, Board
 | „Modell konnte nicht geladen werden“ | `export_onnx.py` ausgeführt und `docs/app/model/` gepusht? |
 | Kamera geht nicht | Kamera-Erlaubnis im Browser erteilen. Funktioniert nur über `https://` (GitHub Pages) |
 | Neues Modell wird nicht angezeigt | App einmal schließen und neu öffnen (lädt beim nächsten Start nach) |
-| Sehr langsam | `--imgsz 960` exportieren oder „Foto auswerten“ statt Live nutzen |
+| Sehr langsam | in ⚙ Einstellungen eine kleinere Bildgröße wählen oder „Foto auswerten“ statt Live nutzen |
+| iPhone: „wiederholt ein Problem aufgetreten“ | Seite neu laden, die App wechselt dann in einen sparsameren Modus. Hilft das nicht: andere Apps schließen, in ⚙ Einstellungen 640 px wählen |
+| Nach einem Update noch die alte App | App schließen und neu öffnen. Notfalls in Safari unter Einstellungen → Apps → Safari → Erweitert → Websitedaten die Daten von github.io löschen |

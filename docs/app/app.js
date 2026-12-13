@@ -19,29 +19,99 @@ const state = {
   stream: null,
 };
 
+// ---------- Rechen-Modi ----------
+// Von schnell bis sparsam. Stuerzt die Seite ab (z. B. Speicher voll auf dem iPhone),
+// merkt sich die App das und nimmt beim naechsten Start automatisch den naechst sparsameren Modus.
+const MODES = [
+  { name: "Schnell (Grafikchip, WebGPU)", backend: "webgpu", threads: 4, coi: true },
+  { name: "Normal (Prozessor, mehrere Threads)", backend: "wasm", threads: 4, coi: true },
+  { name: "Sparsam (Prozessor, 1 Thread)", backend: "wasm", threads: 1, coi: false },
+  { name: "Sehr sparsam (1 Thread, kleines Bild)", backend: "wasm", threads: 1, coi: false, imgsz: 640 },
+];
+const IS_IOS = /iphone|ipad|ipod/i.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+const DEFAULT_MODE = IS_IOS ? 2 : "gpu" in navigator ? 0 : 1;
+const store = {
+  get: (k, d) => { try { const v = localStorage.getItem(k); return v === null ? d : JSON.parse(v); } catch { return d; } },
+  set: (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch { /* egal */ } },
+  del: (k) => { try { localStorage.removeItem(k); } catch { /* egal */ } },
+};
+let modeIndex = store.get("pk-mode", DEFAULT_MODE);
+
+/** Vor riskanten Schritten merken, was gerade passiert. Kommt die App nach einem Absturz
+ *  wieder, steht der Eintrag noch da. */
+const markRisky = () => store.set("pk-pending", modeIndex);
+const clearRisky = () => store.del("pk-pending");
+
+// Normales Schliessen/Wechseln ist kein Absturz
+addEventListener("pagehide", clearRisky);
+
+function checkPreviousCrash() {
+  const pending = store.get("pk-pending", null);
+  if (pending === null) return;
+  clearRisky();
+  if (pending < MODES.length - 1) {
+    modeIndex = Math.max(modeIndex, pending + 1);
+    store.set("pk-mode", modeIndex);
+    store.set("pk-note", `Die App ist beim letzten Mal abgestürzt (wahrscheinlich zu wenig Speicher). Sie nutzt jetzt den Modus „${MODES[modeIndex].name}“.`);
+  } else {
+    store.set("pk-note", "Die App ist auch im sparsamsten Modus abgestürzt. Schließe andere Apps/Tabs und versuche es erneut.");
+  }
+}
+
 // ---------- Start ----------
 boot();
 
 async function boot() {
-  await ensureServiceWorker();
-  setStatus(self.crossOriginIsolated ? "Startet (mehrere Threads) …" : "Startet …");
+  checkPreviousCrash();
+  const mode = MODES[modeIndex];
+  await ensureServiceWorker(mode.coi);
+  setStatus("Startet …");
+  const imgsz = mode.imgsz ?? store.get("pk-imgsz", IS_IOS ? 960 : null);
   try {
-    await detector.load(new URL("./model/", location.href).href, (p) => {
+    await detector.load(new URL("./model/", location.href).href, { backend: mode.backend, threads: mode.threads, imgsz }, (p) => {
       $("bar-fill").style.width = `${Math.round(p * 100)}%`;
       $("loader-text").textContent = p < 1 ? `Modell wird geladen … ${Math.round(p * 100)} %` : "Modell wird vorbereitet …";
+      if (p >= 1) markRisky(); // Download fertig, jetzt kommt der speicherintensive Teil
     });
   } catch (e) {
+    clearRisky();
     console.error(e);
     $("loader-text").innerHTML = `<span class="error">Modell konnte nicht geladen werden.</span>`;
     $("loader-hint").textContent = String(e.message || e);
     setStatus("Fehler");
+    setupSettings();
     return;
   }
+  clearRisky();
   $("loader").hidden = true;
   const m = detector.meta;
-  $("model-info").textContent = `Modell: ${m.title || "best.onnx"} · ${m.imgsz}px · ${detector.names.length} Klassen · ${detector.backend}`;
+  $("model-info").textContent = `Modell: ${m.title || "best.onnx"} · ${detector.imgsz}px · ${detector.names.length} Klassen · ${detector.backend}`;
+  const note = store.get("pk-note", "");
+  if (note) {
+    $("result").innerHTML = `<p class="warn">${note}</p>`;
+    store.del("pk-note");
+  }
   updateOfflineStatus();
   setupInstallHint();
+  setupSettings();
+}
+
+function setupSettings() {
+  const sel = $("set-mode");
+  sel.innerHTML = MODES.map((m, i) => `<option value="${i}" ${i === modeIndex ? "selected" : ""}>${m.name}</option>`).join("");
+  const sizeSel = $("set-size");
+  if (detector.dynamic) {
+    const sizes = [640, 960, 1280, 1600].filter((v) => v <= detector.maxImgsz);
+    if (!sizes.includes(detector.maxImgsz)) sizes.push(detector.maxImgsz);
+    sizeSel.innerHTML = sizes.map((v) => `<option value="${v}" ${v === detector.imgsz ? "selected" : ""}>${v} px${v === detector.maxImgsz ? " (wie im Training)" : ""}</option>`).join("");
+    $("size-row").hidden = false;
+  }
+  $("set-apply").onclick = () => {
+    store.set("pk-mode", Number(sel.value));
+    if (detector.dynamic) store.set("pk-imgsz", Number(sizeSel.value));
+    sessionStorage.removeItem("sw-reloaded");
+    location.reload();
+  };
 }
 
 function setStatus(text) {
@@ -56,24 +126,35 @@ async function updateOfflineStatus() {
   setStatus(`${detector.backend.split(" ")[0]} · ${offline ? "offline bereit ✓" : "nur online"}`);
 }
 
-/** Service Worker registrieren. Beim allerersten Besuch einmal neu laden,
- *  damit der Service Worker die Seite kontrolliert (Offline + schnellere Threads). */
-async function ensureServiceWorker() {
+/** Service Worker registrieren und ihm sagen, ob er die Seite fuer mehrere Threads
+ *  isolieren soll (COOP/COEP). Wenn sich dadurch etwas aendert, einmal neu laden. */
+async function ensureServiceWorker(wantCoi) {
   if (!("serviceWorker" in navigator) || !window.isSecureContext) return;
+  try {
+    const cache = await caches.open("poker-ki-settings");
+    await cache.put("coi", new Response(wantCoi ? "1" : "0"));
+  } catch { /* egal */ }
   try {
     await navigator.serviceWorker.register("sw.js");
   } catch (e) {
     console.warn("Service Worker nicht registriert:", e);
     return;
   }
-  if (navigator.serviceWorker.controller) return;
-  if (sessionStorage.getItem("sw-reloaded")) return; // nie in einer Schleife neu laden
+  const reloadOnce = () => {
+    if (sessionStorage.getItem("sw-reloaded")) return false; // nie in einer Schleife neu laden
+    sessionStorage.setItem("sw-reloaded", "1");
+    location.reload();
+    return true;
+  };
+  if (navigator.serviceWorker.controller) {
+    if (!!self.crossOriginIsolated !== !!wantCoi && reloadOnce()) await new Promise(() => {});
+    return;
+  }
   await new Promise((resolve) => {
     const t = setTimeout(resolve, 4000);
     navigator.serviceWorker.addEventListener("controllerchange", () => {
       clearTimeout(t);
-      sessionStorage.setItem("sw-reloaded", "1");
-      location.reload();
+      if (!reloadOnce()) resolve();
     });
   });
 }
@@ -212,7 +293,9 @@ async function analyze(source, showBusy) {
   if (showBusy) $("busy").hidden = false;
   await sleep(16); // Anzeige von "KI rechnet" zulassen
   try {
+    markRisky();
     const res = await detector.detect(source, { conf: state.conf });
+    clearRisky();
     res.analysis = groupAndEvaluate(res.detections);
     // Bei Live-Ansicht nur uebernehmen, wenn noch Kamera aktiv ist
     if (source === still || state.mode === "camera") {
@@ -221,8 +304,16 @@ async function analyze(source, showBusy) {
       if (source === still) render();
     }
   } catch (e) {
+    clearRisky();
     console.error(e);
     alertBox(`Fehler bei der Erkennung: ${e.message || e}`);
+    if (MODES[modeIndex].backend === "webgpu") {
+      // WebGPU klappt auf diesem Geraet nicht: dauerhaft auf Prozessor wechseln
+      store.set("pk-mode", 1);
+      alertBox("Der Grafikchip-Modus funktioniert auf diesem Gerät nicht. Die App lädt neu im Prozessor-Modus …");
+      sessionStorage.removeItem("sw-reloaded");
+      setTimeout(() => location.reload(), 1500);
+    }
   } finally {
     state.busy = false;
     $("busy").hidden = true;
