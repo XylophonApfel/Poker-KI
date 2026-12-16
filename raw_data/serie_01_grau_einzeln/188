@@ -1,0 +1,191 @@
+{
+  "id": 188,
+  "result": [
+    {
+      "original_width": 5712,
+      "original_height": 4284,
+      "image_rotation": 0,
+      "value": {
+        "x": 41.591,
+        "y": 5.198,
+        "width": 11.619,
+        "height": 20.417,
+        "rotation": 0,
+        "rectanglelabels": [
+          "pik_7"
+        ]
+      },
+      "id": "aE3TPxWhoD",
+      "from_name": "label",
+      "to_name": "image",
+      "type": "rectanglelabels",
+      "origin": "prediction"
+    },
+    {
+      "original_width": 5712,
+      "original_height": 4284,
+      "image_rotation": 0,
+      "value": {
+        "x": 7.709,
+        "y": 9.407,
+        "width": 12.026,
+        "height": 21.456,
+        "rotation": 0,
+        "rectanglelabels": [
+          "pik_9"
+        ]
+      },
+      "id": "EdizWV662-",
+      "from_name": "label",
+      "to_name": "image",
+      "type": "rectanglelabels",
+      "origin": "prediction"
+    },
+    {
+      "original_width": 5712,
+      "original_height": 4284,
+      "image_rotation": 0,
+      "value": {
+        "x": 56.092,
+        "y": 5.779,
+        "width": 10.648,
+        "height": 20.437,
+        "rotation": 0,
+        "rectanglelabels": [
+          "pik_4"
+        ]
+      },
+      "id": "yq6dAVHd4t",
+      "from_name": "label",
+      "to_name": "image",
+      "type": "rectanglelabels",
+      "origin": "prediction"
+    },
+    {
+      "original_width": 5712,
+      "original_height": 4284,
+      "image_rotation": 0,
+      "value": {
+        "x": 45.967,
+        "y": 56.137,
+        "width": 18.595,
+        "height": 26.057,
+        "rotation": 0,
+        "rectanglelabels": [
+          "pik_5"
+        ]
+      },
+      "id": "2IT846aNYd",
+      "from_name": "label",
+      "to_name": "image",
+      "type": "rectanglelabels",
+      "origin": "prediction"
+    },
+    {
+      "original_width": 5712,
+      "original_height": 4284,
+      "image_rotation": 0,
+      "value": {
+        "x": 67.573,
+        "y": 7.306,
+        "width": 12.191,
+        "height": 22.181,
+        "rotation": 0,
+        "rectanglelabels": [
+          "kreuz_6"
+        ]
+      },
+      "id": "DiuUs9q6Vi",
+      "from_name": "label",
+      "to_name": "image",
+      "type": "rectanglelabels",
+      "origin": "prediction"
+    },
+    {
+      "original_width": 5712,
+      "original_height": 4284,
+      "image_rotation": 0,
+      "value": {
+        "x": 23.91107690513885,
+        "y": 65.63738057084385,
+        "width": 13.116860792163425,
+        "height": 24.647044436739748,
+        "rotation": 322.7919239575104,
+        "rectanglelabels": [
+          "kreuz_5"
+        ]
+      },
+      "id": "BQfmEBBcZj",
+      "from_name": "label",
+      "to_name": "image",
+      "type": "rectanglelabels",
+      "origin": "manual"
+    },
+    {
+      "original_width": 5712,
+      "original_height": 4284,
+      "image_rotation": 0,
+      "value": {
+        "x": 24.17883211678832,
+        "y": 5.474452554744526,
+        "width": 12.13503649635036,
+        "height": 23.60097323600973,
+        "rotation": 0,
+        "rectanglelabels": [
+          "kreuz_7"
+        ]
+      },
+      "id": "qQtFAcXVbG",
+      "from_name": "label",
+      "to_name": "image",
+      "type": "rectanglelabels",
+      "origin": "manual"
+    }
+  ],
+  "created_username": " ixhweiss@gmail.com, 1",
+  "created_ago": "0\u00a0minutes",
+  "completed_by": {
+    "id": 1,
+    "first_name": "",
+    "last_name": "",
+    "email": "ixhweiss@gmail.com"
+  },
+  "task": {
+    "id": 188,
+    "data": {
+      "image": "/data/local-files/?d=serie_09_poker_layout_abstand_bild/20261128_110702975_iOS.jpg"
+    },
+    "meta": {},
+    "created_at": "2026-11-28T12:52:45.174504Z",
+    "updated_at": "2026-11-28T12:52:45.174504Z",
+    "is_labeled": true,
+    "allow_skip": true,
+    "overlap": 1,
+    "inner_id": 188,
+    "total_annotations": 1,
+    "cancelled_annotations": 0,
+    "total_predictions": 1,
+    "precomputed_agreement": null,
+    "comment_count": 0,
+    "unresolved_comment_count": 0,
+    "last_comment_updated_at": null,
+    "project": 1,
+    "updated_by": null,
+    "file_upload": 144,
+    "comment_authors": []
+  },
+  "was_cancelled": false,
+  "ground_truth": false,
+  "created_at": "2026-11-29T14:30:16.659974Z",
+  "updated_at": "2026-11-29T14:30:16.659974Z",
+  "draft_created_at": "2026-11-29T14:29:49.123019Z",
+  "lead_time": 49.484,
+  "import_id": null,
+  "last_action": null,
+  "bulk_created": false,
+  "project": 1,
+  "updated_by": 1,
+  "parent_prediction": 323,
+  "parent_annotation": null,
+  "last_created_by": null
+}

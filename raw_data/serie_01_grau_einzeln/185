@@ -1,0 +1,251 @@
+{
+  "id": 185,
+  "result": [
+    {
+      "original_width": 4284,
+      "original_height": 5712,
+      "image_rotation": 0,
+      "value": {
+        "x": 0,
+        "y": 85.123,
+        "width": 8.712,
+        "height": 13.066,
+        "rotation": 0,
+        "rectanglelabels": [
+          "pik_2"
+        ]
+      },
+      "id": "IW5HJ8vk2I",
+      "from_name": "label",
+      "to_name": "image",
+      "type": "rectanglelabels",
+      "origin": "prediction"
+    },
+    {
+      "original_width": 4284,
+      "original_height": 5712,
+      "image_rotation": 0,
+      "value": {
+        "x": 57.26,
+        "y": 21.436,
+        "width": 14.788,
+        "height": 7.725,
+        "rotation": 0,
+        "rectanglelabels": [
+          "kreuz_koenig"
+        ]
+      },
+      "id": "EefenmxuUh",
+      "from_name": "label",
+      "to_name": "image",
+      "type": "rectanglelabels",
+      "origin": "prediction"
+    },
+    {
+      "original_width": 4284,
+      "original_height": 5712,
+      "image_rotation": 0,
+      "value": {
+        "x": 16.319,
+        "y": 53.888,
+        "width": 16.409,
+        "height": 8.829,
+        "rotation": 0,
+        "rectanglelabels": [
+          "herz_6"
+        ]
+      },
+      "id": "Sv6gTboJ8Y",
+      "from_name": "label",
+      "to_name": "image",
+      "type": "rectanglelabels",
+      "origin": "prediction"
+    },
+    {
+      "original_width": 4284,
+      "original_height": 5712,
+      "image_rotation": 0,
+      "value": {
+        "x": 58.71810727388277,
+        "y": 31.876982765324012,
+        "width": 14.301837449213302,
+        "height": 7.85593888055379,
+        "rotation": 0,
+        "rectanglelabels": [
+          "herz_ass"
+        ]
+      },
+      "id": "VUuuTTHjVK",
+      "from_name": "label",
+      "to_name": "image",
+      "type": "rectanglelabels",
+      "origin": "manual"
+    },
+    {
+      "original_width": 4284,
+      "original_height": 5712,
+      "image_rotation": 0,
+      "value": {
+        "x": 62.041773723347845,
+        "y": 43.58535321230322,
+        "width": 14.805423274889819,
+        "height": 7.704863132850832,
+        "rotation": 0,
+        "rectanglelabels": [
+          "kreuz_4"
+        ]
+      },
+      "id": "mmemrQEzNl",
+      "from_name": "label",
+      "to_name": "image",
+      "type": "rectanglelabels",
+      "origin": "manual"
+    },
+    {
+      "original_width": 4284,
+      "original_height": 5712,
+      "image_rotation": 0,
+      "value": {
+        "x": 17.625503898678364,
+        "y": 38.902005033511536,
+        "width": 11.783908320830676,
+        "height": 11.255143203870333,
+        "rotation": 0,
+        "rectanglelabels": [
+          "karo_6"
+        ]
+      },
+      "id": "6nKLXiYSaH",
+      "from_name": "label",
+      "to_name": "image",
+      "type": "rectanglelabels",
+      "origin": "manual"
+    },
+    {
+      "original_width": 4284,
+      "original_height": 5712,
+      "image_rotation": 0,
+      "value": {
+        "x": 30.279527896134184,
+        "y": 16.173721375566046,
+        "width": 9.366696357583383,
+        "height": 10.5753023392071,
+        "rotation": 319.3985392930588,
+        "rectanglelabels": [
+          "karo_koenig"
+        ]
+      },
+      "id": "mbrwKXRTi5",
+      "from_name": "label",
+      "to_name": "image",
+      "type": "rectanglelabels",
+      "origin": "manual"
+    },
+    {
+      "original_width": 4284,
+      "original_height": 5712,
+      "image_rotation": 0,
+      "value": {
+        "x": 21.18686911581655,
+        "y": 23.682638930952642,
+        "width": 9.628564135190787,
+        "height": 10.24293723632428,
+        "rotation": 306.8697091009185,
+        "rectanglelabels": [
+          "herz_5"
+        ]
+      },
+      "id": "y-XXxa7jUV",
+      "from_name": "label",
+      "to_name": "image",
+      "type": "rectanglelabels",
+      "origin": "manual"
+    },
+    {
+      "original_width": 4284,
+      "original_height": 5712,
+      "image_rotation": 0,
+      "value": {
+        "x": 50.761451228193685,
+        "y": 64.8870336384202,
+        "width": 10.172433678665797,
+        "height": 12.539287059345483,
+        "rotation": 0,
+        "rectanglelabels": [
+          "karo_dame"
+        ]
+      },
+      "id": "CEVCWLY35M",
+      "from_name": "label",
+      "to_name": "image",
+      "type": "rectanglelabels",
+      "origin": "manual"
+    },
+    {
+      "original_width": 4284,
+      "original_height": 5712,
+      "image_rotation": 0,
+      "value": {
+        "x": 66.99535577259755,
+        "y": 64.43376206449113,
+        "width": 12.013401989240473,
+        "height": 12.236728641899674,
+        "rotation": 17.338198842683255,
+        "rectanglelabels": [
+          "pik_ass"
+        ]
+      },
+      "id": "V3gpq5d3Ke",
+      "from_name": "label",
+      "to_name": "image",
+      "type": "rectanglelabels",
+      "origin": "manual"
+    }
+  ],
+  "created_username": " ixhweiss@gmail.com, 1",
+  "created_ago": "0\u00a0minutes",
+  "completed_by": {
+    "id": 1,
+    "first_name": "",
+    "last_name": "",
+    "email": "ixhweiss@gmail.com"
+  },
+  "task": {
+    "id": 185,
+    "data": {
+      "image": "/data/local-files/?d=serie_09_poker_layout_abstand_bild/20261128_110545491_iOS.jpg"
+    },
+    "meta": {},
+    "created_at": "2026-11-28T12:52:45.174504Z",
+    "updated_at": "2026-11-28T12:52:45.174504Z",
+    "is_labeled": true,
+    "allow_skip": true,
+    "overlap": 1,
+    "inner_id": 185,
+    "total_annotations": 1,
+    "cancelled_annotations": 0,
+    "total_predictions": 1,
+    "precomputed_agreement": null,
+    "comment_count": 0,
+    "unresolved_comment_count": 0,
+    "last_comment_updated_at": null,
+    "project": 1,
+    "updated_by": null,
+    "file_upload": 144,
+    "comment_authors": []
+  },
+  "was_cancelled": false,
+  "ground_truth": false,
+  "created_at": "2026-11-29T14:26:42.034856Z",
+  "updated_at": "2026-11-29T14:26:42.034856Z",
+  "draft_created_at": "2026-11-29T14:24:39.087355Z",
+  "lead_time": 142.129,
+  "import_id": null,
+  "last_action": null,
+  "bulk_created": false,
+  "project": 1,
+  "updated_by": 1,
+  "parent_prediction": 320,
+  "parent_annotation": null,
+  "last_created_by": null
+}

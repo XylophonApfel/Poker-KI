@@ -1,0 +1,3 @@
+Diese Dateien stammen unveraendert aus onnxruntime-web 1.31.1 (npm, Ordner dist/).
+Herausgeber: Microsoft, Lizenz: MIT (https://github.com/microsoft/onnxruntime/blob/main/LICENSE).
+Sie liegen hier, damit die App ohne Internet (ohne CDN) laeuft.

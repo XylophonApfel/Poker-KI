@@ -1,0 +1,71 @@
+{
+  "id": 38,
+  "result": [
+    {
+      "original_width": 3024,
+      "original_height": 4032,
+      "image_rotation": 0,
+      "value": {
+        "x": 29.809628840281622,
+        "y": 29.324374249070885,
+        "width": 44.330775788576254,
+        "height": 47.598224950234716,
+        "rotation": 2.023743839232111,
+        "rectanglelabels": [
+          "karo_10"
+        ]
+      },
+      "id": "P3NE0i0KFC",
+      "from_name": "label",
+      "to_name": "image",
+      "type": "rectanglelabels",
+      "origin": "manual"
+    }
+  ],
+  "created_username": " ixhweiss@gmail.com, 1",
+  "created_ago": "1\u00a0day, 23\u00a0hours",
+  "completed_by": {
+    "id": 1,
+    "first_name": "",
+    "last_name": "",
+    "email": "ixhweiss@gmail.com"
+  },
+  "task": {
+    "id": 38,
+    "data": {
+      "image": "/data/upload/1/dc9cbd70-IMG_3802.jpeg"
+    },
+    "meta": {},
+    "created_at": "2026-11-26T11:47:00.454924Z",
+    "updated_at": "2026-11-26T13:02:54.942066Z",
+    "is_labeled": true,
+    "allow_skip": true,
+    "overlap": 1,
+    "inner_id": 38,
+    "total_annotations": 1,
+    "cancelled_annotations": 0,
+    "total_predictions": 0,
+    "precomputed_agreement": null,
+    "comment_count": 0,
+    "unresolved_comment_count": 0,
+    "last_comment_updated_at": null,
+    "project": 1,
+    "updated_by": 1,
+    "file_upload": 38,
+    "comment_authors": []
+  },
+  "was_cancelled": false,
+  "ground_truth": false,
+  "created_at": "2026-11-26T13:02:54.872303Z",
+  "updated_at": "2026-11-26T13:02:54.872389Z",
+  "draft_created_at": "2026-11-26T13:02:50.944391Z",
+  "lead_time": 361.123,
+  "import_id": null,
+  "last_action": null,
+  "bulk_created": false,
+  "project": 1,
+  "updated_by": 1,
+  "parent_prediction": null,
+  "parent_annotation": null,
+  "last_created_by": null
+}

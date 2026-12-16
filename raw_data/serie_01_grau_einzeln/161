@@ -1,0 +1,251 @@
+{
+  "id": 161,
+  "result": [
+    {
+      "original_width": 4284,
+      "original_height": 5712,
+      "image_rotation": 0,
+      "value": {
+        "x": 25.654333345632246,
+        "y": 15.524076118951882,
+        "width": 23.248999999999945,
+        "height": 11.739228719530306,
+        "rotation": 333.85208137550393,
+        "rectanglelabels": [
+          "herz_6"
+        ]
+      },
+      "id": "t6vS4KejW_",
+      "from_name": "label",
+      "to_name": "image",
+      "type": "rectanglelabels",
+      "origin": "prediction-changed"
+    },
+    {
+      "original_width": 4284,
+      "original_height": 5712,
+      "image_rotation": 0,
+      "value": {
+        "x": 53.272,
+        "y": 45.228,
+        "width": 16.158,
+        "height": 16.617,
+        "rotation": 0,
+        "rectanglelabels": [
+          "karo_dame"
+        ]
+      },
+      "id": "Y75gFSoKTJ",
+      "from_name": "label",
+      "to_name": "image",
+      "type": "rectanglelabels",
+      "origin": "prediction"
+    },
+    {
+      "original_width": 4284,
+      "original_height": 5712,
+      "image_rotation": 0,
+      "value": {
+        "x": 33.953,
+        "y": 60.063,
+        "width": 16.502,
+        "height": 16.636,
+        "rotation": 0,
+        "rectanglelabels": [
+          "pik_bube"
+        ]
+      },
+      "id": "DEYjnb5OMv",
+      "from_name": "label",
+      "to_name": "image",
+      "type": "rectanglelabels",
+      "origin": "prediction"
+    },
+    {
+      "original_width": 4284,
+      "original_height": 5712,
+      "image_rotation": 0,
+      "value": {
+        "x": 8.554,
+        "y": 60.425,
+        "width": 23.338,
+        "height": 16.355,
+        "rotation": 0,
+        "rectanglelabels": [
+          "herz_4"
+        ]
+      },
+      "id": "KSTJXhpMwK",
+      "from_name": "label",
+      "to_name": "image",
+      "type": "rectanglelabels",
+      "origin": "prediction"
+    },
+    {
+      "original_width": 4284,
+      "original_height": 5712,
+      "image_rotation": 0,
+      "value": {
+        "x": 31.76141972502179,
+        "y": 29.809628541283594,
+        "width": 24.168694241686907,
+        "height": 10.833063013354527,
+        "rotation": 346.32862952262127,
+        "rectanglelabels": [
+          "herz_5"
+        ]
+      },
+      "id": "GzilQM-mi7",
+      "from_name": "label",
+      "to_name": "image",
+      "type": "rectanglelabels",
+      "origin": "manual"
+    },
+    {
+      "original_width": 4284,
+      "original_height": 5712,
+      "image_rotation": 0,
+      "value": {
+        "x": 61.28925155812035,
+        "y": 16.808027917273964,
+        "width": 15.303043955175944,
+        "height": 16.452096930079417,
+        "rotation": 348.4653287428753,
+        "rectanglelabels": [
+          "karo_5"
+        ]
+      },
+      "id": "oqiVXdUgZa",
+      "from_name": "label",
+      "to_name": "image",
+      "type": "rectanglelabels",
+      "origin": "manual"
+    },
+    {
+      "original_width": 4284,
+      "original_height": 5712,
+      "image_rotation": 0,
+      "value": {
+        "x": 6.672443958295389,
+        "y": 15.844232415995025,
+        "width": 20.564840907347804,
+        "height": 11.813428447525805,
+        "rotation": 12.116917682294343,
+        "rectanglelabels": [
+          "herz_dame"
+        ]
+      },
+      "id": "8sv3wf3OIB",
+      "from_name": "label",
+      "to_name": "image",
+      "type": "rectanglelabels",
+      "origin": "manual"
+    },
+    {
+      "original_width": 4284,
+      "original_height": 5712,
+      "image_rotation": 0,
+      "value": {
+        "x": 9.429167051483068,
+        "y": 39.99131786625673,
+        "width": 15.733982157339806,
+        "height": 16.301703163017088,
+        "rotation": 25.191315814579866,
+        "rectanglelabels": [
+          "pik_ass"
+        ]
+      },
+      "id": "Em-Zj0-hH-",
+      "from_name": "label",
+      "to_name": "image",
+      "type": "rectanglelabels",
+      "origin": "manual"
+    },
+    {
+      "original_width": 4284,
+      "original_height": 5712,
+      "image_rotation": 0,
+      "value": {
+        "x": 14.436334144363341,
+        "y": 79.683698296837,
+        "width": 24.168694241686943,
+        "height": 13.260340632603402,
+        "rotation": 0,
+        "rectanglelabels": [
+          "pik_2"
+        ]
+      },
+      "id": "OBG-Sspe1K",
+      "from_name": "label",
+      "to_name": "image",
+      "type": "rectanglelabels",
+      "origin": "manual"
+    },
+    {
+      "original_width": 4284,
+      "original_height": 5712,
+      "image_rotation": 0,
+      "value": {
+        "x": 63.98644336813557,
+        "y": 69.92628025841205,
+        "width": 14.741088594514776,
+        "height": 16.48349393658907,
+        "rotation": 37.87185812914794,
+        "rectanglelabels": [
+          "kreuz_dame"
+        ]
+      },
+      "id": "ovxlr7d0y8",
+      "from_name": "label",
+      "to_name": "image",
+      "type": "rectanglelabels",
+      "origin": "manual"
+    }
+  ],
+  "created_username": " ixhweiss@gmail.com, 1",
+  "created_ago": "0\u00a0minutes",
+  "completed_by": {
+    "id": 1,
+    "first_name": "",
+    "last_name": "",
+    "email": "ixhweiss@gmail.com"
+  },
+  "task": {
+    "id": 161,
+    "data": {
+      "image": "/data/local-files/?d=serie_07_licht_schatten/20261128_105012389_iOS.jpg"
+    },
+    "meta": {},
+    "created_at": "2026-11-28T12:52:45.169629Z",
+    "updated_at": "2026-11-28T12:52:45.169629Z",
+    "is_labeled": true,
+    "allow_skip": true,
+    "overlap": 1,
+    "inner_id": 161,
+    "total_annotations": 1,
+    "cancelled_annotations": 0,
+    "total_predictions": 1,
+    "precomputed_agreement": null,
+    "comment_count": 0,
+    "unresolved_comment_count": 0,
+    "last_comment_updated_at": null,
+    "project": 1,
+    "updated_by": null,
+    "file_upload": 144,
+    "comment_authors": []
+  },
+  "was_cancelled": false,
+  "ground_truth": false,
+  "created_at": "2026-11-28T14:35:24.046476Z",
+  "updated_at": "2026-11-28T14:35:24.046476Z",
+  "draft_created_at": "2026-11-28T14:32:07.205380Z",
+  "lead_time": 214.375,
+  "import_id": null,
+  "last_action": null,
+  "bulk_created": false,
+  "project": 1,
+  "updated_by": 1,
+  "parent_prediction": 296,
+  "parent_annotation": null,
+  "last_created_by": null
+}

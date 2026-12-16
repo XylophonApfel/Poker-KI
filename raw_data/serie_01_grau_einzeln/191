@@ -1,0 +1,211 @@
+{
+  "id": 191,
+  "result": [
+    {
+      "original_width": 5712,
+      "original_height": 4284,
+      "image_rotation": 0,
+      "value": {
+        "x": 74.401,
+        "y": 45.012,
+        "width": 10.661,
+        "height": 16.329,
+        "rotation": 0,
+        "rectanglelabels": [
+          "kreuz_4"
+        ]
+      },
+      "id": "sZY5woZ8cS",
+      "from_name": "label",
+      "to_name": "image",
+      "type": "rectanglelabels",
+      "origin": "prediction"
+    },
+    {
+      "original_width": 5712,
+      "original_height": 4284,
+      "image_rotation": 0,
+      "value": {
+        "x": 55.885,
+        "y": 47.168,
+        "width": 13.453,
+        "height": 18.683,
+        "rotation": 0,
+        "rectanglelabels": [
+          "herz_2"
+        ]
+      },
+      "id": "3VyMEW0sG9",
+      "from_name": "label",
+      "to_name": "image",
+      "type": "rectanglelabels",
+      "origin": "prediction"
+    },
+    {
+      "original_width": 5712,
+      "original_height": 4284,
+      "image_rotation": 0,
+      "value": {
+        "x": 5.198,
+        "y": 42.844,
+        "width": 16.771,
+        "height": 19.365,
+        "rotation": 0,
+        "rectanglelabels": [
+          "karo_10"
+        ]
+      },
+      "id": "A7x22HsrLB",
+      "from_name": "label",
+      "to_name": "image",
+      "type": "rectanglelabels",
+      "origin": "prediction"
+    },
+    {
+      "original_width": 5712,
+      "original_height": 4284,
+      "image_rotation": 0,
+      "value": {
+        "x": 61.40510948905109,
+        "y": 9.732360097323602,
+        "width": 10.218978102189787,
+        "height": 13.503649635036494,
+        "rotation": 0,
+        "rectanglelabels": [
+          "herz_5"
+        ]
+      },
+      "id": "PZNiSSV_m1",
+      "from_name": "label",
+      "to_name": "image",
+      "type": "rectanglelabels",
+      "origin": "manual"
+    },
+    {
+      "original_width": 5712,
+      "original_height": 4284,
+      "image_rotation": 0,
+      "value": {
+        "x": 50.09124087591241,
+        "y": 9.975669099756692,
+        "width": 9.58029197080291,
+        "height": 13.86861313868613,
+        "rotation": 0,
+        "rectanglelabels": [
+          "herz_6"
+        ]
+      },
+      "id": "G_be3z50n9",
+      "from_name": "label",
+      "to_name": "image",
+      "type": "rectanglelabels",
+      "origin": "manual"
+    },
+    {
+      "original_width": 5712,
+      "original_height": 4284,
+      "image_rotation": 0,
+      "value": {
+        "x": 26.642335766423358,
+        "y": 13.503649635036496,
+        "width": 8.850364963503651,
+        "height": 13.017031630170319,
+        "rotation": 0,
+        "rectanglelabels": [
+          "karo_6"
+        ]
+      },
+      "id": "GgwO8YsCsM",
+      "from_name": "label",
+      "to_name": "image",
+      "type": "rectanglelabels",
+      "origin": "manual"
+    },
+    {
+      "original_width": 5712,
+      "original_height": 4284,
+      "image_rotation": 0,
+      "value": {
+        "x": 36.77007299270073,
+        "y": 11.922141119221411,
+        "width": 10.948905109489047,
+        "height": 13.017031630170315,
+        "rotation": 0,
+        "rectanglelabels": [
+          "karo_koenig"
+        ]
+      },
+      "id": "ISYsA75Uxo",
+      "from_name": "label",
+      "to_name": "image",
+      "type": "rectanglelabels",
+      "origin": "manual"
+    },
+    {
+      "original_width": 5712,
+      "original_height": 4284,
+      "image_rotation": 0,
+      "value": {
+        "x": 25.22705608310834,
+        "y": 48.69784005112812,
+        "width": 10.186923068112517,
+        "height": 20.07299270073,
+        "rotation": 18.936981285315994,
+        "rectanglelabels": [
+          "pik_dame"
+        ]
+      },
+      "id": "_25gKug9PL",
+      "from_name": "label",
+      "to_name": "image",
+      "type": "rectanglelabels",
+      "origin": "manual"
+    }
+  ],
+  "created_username": " ixhweiss@gmail.com, 1",
+  "created_ago": "0\u00a0minutes",
+  "completed_by": {
+    "id": 1,
+    "first_name": "",
+    "last_name": "",
+    "email": "ixhweiss@gmail.com"
+  },
+  "task": {
+    "id": 191,
+    "data": {
+      "image": "/data/local-files/?d=serie_09_poker_layout_abstand_bild/20261128_110804427_iOS.jpg"
+    },
+    "meta": {},
+    "created_at": "2026-11-28T12:52:45.175536Z",
+    "updated_at": "2026-11-28T12:52:45.175536Z",
+    "is_labeled": true,
+    "allow_skip": true,
+    "overlap": 1,
+    "inner_id": 191,
+    "total_annotations": 1,
+    "cancelled_annotations": 0,
+    "total_predictions": 1,
+    "precomputed_agreement": null,
+    "comment_count": 0,
+    "unresolved_comment_count": 0,
+    "last_comment_updated_at": null,
+    "project": 1,
+    "updated_by": null,
+    "file_upload": 144,
+    "comment_authors": []
+  },
+  "was_cancelled": false,
+  "ground_truth": false,
+  "created_at": "2026-11-29T14:34:52.232167Z",
+  "updated_at": "2026-11-29T14:34:52.232167Z",
+  "draft_created_at": "2026-11-29T14:33:52.648949Z",
+  "lead_time": 69.912,
+  "import_id": null,
+  "last_action": null,
+  "bulk_created": false,
+  "project": 1,
+  "updated_by": 1,
+  "parent_prediction": 326,
+  "parent_annotation": null,
+  "last_created_by": null
+}
